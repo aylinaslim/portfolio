@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>Aylin Aslı Altınkılıç // Interaction Designer & UI Architect</title>
+  <meta name="description" content="Portfolio of Aylin Aslı Altınkılıç. Highly technical interaction designer specializing in UI/UX, physical prototyping, and front-end development.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Antigravity Design System & Modular Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/reset.css?v=3">
+  <link rel="stylesheet" href="css/layout.css?v=3">
+  <link rel="stylesheet" href="css/components/button.css?v=3">
+  <link rel="stylesheet" href="css/components/nav.css?v=3">
+  <link rel="stylesheet" href="css/components/behance-grid.css?v=3">
+</head>
+<body>
+
+  <!-- Accessible Skip Navigation Link -->
+  <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
+
+  <!-- Layout Shell (CSS Grid Driven) -->
+  <div class="site-layout">
+
+    <!-- ====================================================================
+         HEADER LANDMARK
+         ==================================================================== -->
+    <header class="site-header" role="banner">
+      <div class="site-header__container">
+        
+        <!-- Brand Signature -->
+        <a href="#" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+          <div class="brand__name-group">
+            <span class="brand__title">
+              <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+            </span>
+          </div>
+          <span class="brand__role">
+            <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+          </span>
+        </a>
+
+        <!-- Semantic Navigation (Desktop) -->
+        <nav class="site-nav" role="navigation" aria-label="Main Navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a href="#work" class="site-nav__link site-nav__link--active">
+                <span class="site-nav__bracket">[</span>01 // WORK<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#lab" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>02 // RESUME<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#specs" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>03 // SPECS<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>04 // CONTACT<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Quick Interaction Actions (Desktop) -->
+        <div class="site-header__actions">
+          <!-- LinkedInButton (Cool Purple Accent) -->
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--sm" aria-label="View LinkedIn Profile">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+            </svg>
+            <span>LINKEDIN</span>
+          </a>
+
+          <!-- ContactButton (Cyber Pink Accent) -->
+          <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--sm" aria-label="Send direct message">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+
+        <!-- Tactile Hamburger Menu Toggle Button (Mobile Breakpoint) -->
+        <button type="button" 
+                class="hamburger-btn" 
+                id="hamburger-btn" 
+                aria-label="Toggle navigation menu" 
+                aria-expanded="false" 
+                aria-controls="mobile-nav">
+          <span class="hamburger-btn__bracket" aria-hidden="true">[</span>
+          <span class="hamburger-btn__icon" aria-hidden="true">
+            <span class="hamburger-btn__line hamburger-btn__line--top"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--mid"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--bot"></span>
+          </span>
+          <span class="hamburger-btn__label">MENU</span>
+          <span class="hamburger-btn__bracket" aria-hidden="true">]</span>
+        </button>
+
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         FULLSCREEN MOBILE NAVIGATION MODAL (Antigravity Mobile Shell)
+         ==================================================================== -->
+    <div id="mobile-nav" 
+         class="mobile-nav" 
+         role="dialog" 
+         aria-modal="true" 
+         aria-label="Navigation Menu"
+         aria-hidden="true">
+      
+      <div class="mobile-nav__overlay">
+        <!-- Topbar inside fullscreen mobile menu -->
+        <div class="mobile-nav__topbar">
+          <a href="#" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+            <div class="brand__name-group">
+              <span class="brand__title">
+                <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+              </span>
+            </div>
+            <span class="brand__role">
+              <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+            </span>
+          </a>
+
+          <button type="button" 
+                  class="mobile-nav__close-btn" 
+                  id="mobile-nav-close" 
+                  aria-label="Close navigation menu">
+            <span class="mobile-nav__close-bracket">[</span>
+            <span class="mobile-nav__close-icon" aria-hidden="true">&times;</span>
+            <span class="mobile-nav__close-text">CLOSE</span>
+            <span class="mobile-nav__close-bracket">]</span>
+          </button>
+        </div>
+
+        <!-- Main Navigation Items in fullscreen menu -->
+        <div class="mobile-nav__content">
+          <div class="mobile-nav__section-header">
+            <span class="mobile-nav__section-tag">// DIRECTORY NAVIGATION</span>
+            <span class="mobile-nav__section-line"></span>
+          </div>
+
+          <nav class="mobile-nav__nav" role="navigation" aria-label="Mobile Navigation">
+            <ul class="mobile-nav__list">
+              <li class="mobile-nav__item">
+                <a href="#work" class="mobile-nav__link site-nav__link--active" data-nav-target="#work">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">01 //</span>
+                  <span class="mobile-nav__link-title">WORK</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#lab" class="mobile-nav__link" data-nav-target="#lab">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">02 //</span>
+                  <span class="mobile-nav__link-title">RESUME</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#specs" class="mobile-nav__link" data-nav-target="#specs">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">03 //</span>
+                  <span class="mobile-nav__link-title">SPECS</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#contact" class="mobile-nav__link" data-nav-target="#contact">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">04 //</span>
+                  <span class="mobile-nav__link-title">CONTACT</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Action Buttons inside Mobile Menu -->
+          <div class="mobile-nav__actions-group">
+            <div class="mobile-nav__section-header">
+              <span class="mobile-nav__section-tag">// SECURE TRANSMISSIONS</span>
+              <span class="mobile-nav__section-line"></span>
+            </div>
+            <div class="mobile-nav__actions">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin mobile-nav__action-btn" aria-label="View LinkedIn Profile">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+                </svg>
+                <span>LINKEDIN</span>
+              </a>
+
+              <a href="mailto:designaylina@gmail.com" class="btn btn--contact mobile-nav__action-btn" aria-label="Send direct message">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>CONTACT</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Status Bar inside Mobile Menu -->
+        <div class="mobile-nav__footer">
+          <div class="mobile-nav__status">
+          
+              
+          </div>
+          <div class="mobile-nav__protocol">
+            [ MILANO - VARESE // ITALY]
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MAIN CONTENT LANDMARK (CSS Grid Container)
+         ==================================================================== -->
+    <main class="site-main" id="main-content" role="main">
+
+      <!-- HERO SECTION -->
+      <section class="hero" aria-label="Introduction & System Overview">
+        <div class="hero__content">
+          <div class="hero__status-line">
+            <span aria-hidden="true">//</span>
+            <span>HARDWARE-MEETS-SOFTWARE INTERACTION DESIGN</span>
+          </div>
+
+          <h1 class="hero__headline" aria-label="Designing tactile interfaces, physical prototypes, and resilient UI architectures.">
+            <span class="hero__word" style="--word-index: 0;">Designing</span>
+            <span class="hero__headline-accent">
+              <span class="hero__word hero__word--accent" style="--word-index: 1;">tactile</span>
+              <span class="hero__word hero__word--accent" style="--word-index: 2;">interfaces,</span>
+            </span>
+            <span class="hero__word" style="--word-index: 3;">physical</span>
+            <span class="hero__word" style="--word-index: 4;">prototypes,</span>
+            <span class="hero__word" style="--word-index: 5;">and</span>
+            <span class="hero__word" style="--word-index: 6;">resilient</span>
+            <span class="hero__word" style="--word-index: 7;">UI</span>
+            <span class="hero__word" style="--word-index: 8;">architectures.</span>
+          </h1>
+
+          <p class="hero__bio">
+            I am Aylin Aslı Altınkılıç — a technical interaction designer bridging human sensory touch with computational systems. Specializing in high-fidelity interactions, fluid front-end systems, consistent design systems and accessible interfaces.
+          </p>
+
+          <div class="hero__actions">
+            <!-- ContactButton -->
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--lg">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <span>INITIATE CONTACT</span>
+            </a>
+
+            <!-- LinkedInButton -->
+            <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--lg">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+              </svg>
+              <span>CONNECT ON LINKEDIN</span>
+            </a>
+
+            <a href="#work" class="btn btn--ghost btn--lg">
+              <span>EXPLORE WORK [ ↓ ]</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tactical Telemetry HUD Card -->
+        <aside class="hero-telemetry" aria-label="System Telemetry & Capabilities">
+          <div class="hero-telemetry__header">
+            <span class="hero-telemetry__title">[ SYSTEM SPECIFICATIONS ]</span>
+            <span class="status-badge">
+              <span class="status-badge__dot"></span>
+              <span>LIVE</span>
+            </span>
+          </div>
+
+          <div class="hero-telemetry__grid">
+            <div class="telemetry-item">
+              <span class="telemetry-item__key">Role</span>
+              <span class="telemetry-item__val">UX/UI & Interaction Designer</span>
+            </div>
+
+            <div class="telemetry-item">
+              <span class="telemetry-item__key">Disciplines</span>
+              <div class="telemetry-item__tags">
+                <span class="telemetry-tag">UX Design</span>
+                <span class="telemetry-tag">Interface Design</span>
+                <span class="telemetry-tag">Physical Prototyping</span>
+                <span class="telemetry-tag">Design Systems</span>
+                <span class="telemetry-tag">Tangible Interactions</span>
+                <span class="telemetry-tag">Vibe Coding</span>
+              </div>
+            </div>
+
+            
+
+            <div class="telemetry-item">
+              <span class="telemetry-item__key">Software Stack</span>
+              <div class="telemetry-item__tags">
+                <span class="telemetry-tag">Figma</span>
+                <span class="telemetry-tag">Adobe CC</span>
+                <span class="telemetry-tag">VS Code</span>
+                <span class="telemetry-tag">Microsoft Suite</span>
+              </div>
+            </div>
+
+<div class="telemetry-item">
+              <span class="telemetry-item__key">Hardware Stack</span>
+              <div class="telemetry-item__tags">
+                <span class="telemetry-tag">Arduino / RaspberryPi</span>
+                <span class="telemetry-tag">3D Fab</span>
+              </div>
+            </div>
+
+            <div class="telemetry-item">
+              <span class="telemetry-item__key">Location</span>
+              <span class="telemetry-item__val">Milano - Varese // Italy (Remote Globally)</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ==================================================================
+           PORTFOLIO / BEHANCE EMBEDS SECTION
+           ================================================================== -->
+      <section class="section section-portfolio" id="work" aria-labelledby="portfolio-title">
+        <div class="section-header">
+          <span class="section-header__tag">[ 01 // SELECTED WORK &amp; CASE STUDIES ]</span>
+          <h2 class="section-header__title" id="portfolio-title">Engineered Interactions &amp; Digital Products</h2>
+          <p class="section-header__desc">
+            Direct Behance project embeds highlighting spatial UI models, custom hardware enclosures, and responsive interface architectures.
+          </p>
+        </div>
+
+        <!-- BehanceGrid Component -->
+        <div class="behance-grid" role="region" aria-label="Behance Projects Showcase">
+          
+          <!-- Project Card 01: Data-Driven UX Redesign -->
+          <article class="behance-card">
+            <header class="behance-card__header">
+              <span class="behance-card__id">[ PRJ_01 // DATA-DRIVEN UX ]</span>
+              <a href="https://www.behance.net/gallery/252043679/Data-Driven-UX-Redesign-for-Productive-Hackathon" target="_blank" rel="noopener noreferrer" class="behance-card__link" title="Open full project on Behance">
+                <span>BEHANCE ↗</span>
+              </a>
+            </header>
+
+            <!-- Clean Project Thumbnail (No avatar, account name, or project title on thumbnail) -->
+            <div class="behance-card__viewer" id="viewer-1">
+              <a href="https://www.behance.net/gallery/252043679/Data-Driven-UX-Redesign-for-Productive-Hackathon" target="_blank" rel="noopener noreferrer" class="behance-card__thumb-link" aria-label="View Data-Driven UX Redesign case study on Behance">
+                <img 
+                  class="behance-card__image" 
+                  src="assets/images/BS9.png" 
+                  alt="Data-Driven UX Redesign for Productive Hackathon Project Preview"
+                  loading="lazy"
+                  width="1280"
+                  height="800"
+                >
+                <div class="behance-card__overlay" aria-hidden="true">
+                
+                </div>
+              </a>
+            </div>
+
+            <div class="behance-card__footer">
+              <h3 class="behance-card__title">Data-Driven UX Redesign for Productive Hackathon</h3>
+              <p class="behance-card__desc">
+                A comprehensive UX optimization and interface restructuring under 24 hours during First Design Marathon 2026 by Bending Spoons, involving live project submission during high-intensity individual hackathon environment.
+              </p>
+              <div class="behance-card__tags">
+                <span class="behance-tag">First Design Marathon 2026</span>
+                <span class="behance-tag">Data-Driven UX</span>
+                <span class="behance-tag">User Research</span>
+                <span class="behance-tag">Interaction Design</span>
+                <span class="behance-tag">Figma Systems</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 02: Post-Utopian Light Production -->
+          <article class="behance-card">
+            <header class="behance-card__header">
+              <span class="behance-card__id">[ PRJ_02 // USER AGENCY &amp; REAFFIRMING DESIGN ]</span>
+              <a href="https://www.behance.net/gallery/246087673/Post-Utopian-Light-Production" target="_blank" rel="noopener noreferrer" class="behance-card__link" title="Open full project on Behance">
+                <span>BEHANCE ↗</span>
+              </a>
+            </header>
+
+            <!-- Clean Project Thumbnail (No avatar, account name, or project title on thumbnail) -->
+            <div class="behance-card__viewer" id="viewer-2">
+              <a href="https://www.behance.net/gallery/246087673/Post-Utopian-Light-Production" target="_blank" rel="noopener noreferrer" class="behance-card__thumb-link" aria-label="View Post-Utopian Light Production case study on Behance">
+                <img 
+                  class="behance-card__image" 
+                  src="assets/images/PU_LP.png" 
+                  alt="Post-Utopian Light Production Physical Computing Installation Preview"
+                  loading="lazy"
+                  width="1280"
+                  height="800"
+                >
+                <div class="behance-card__overlay" aria-hidden="true">
+              
+                </div>
+              </a>
+            </div>
+
+            <div class="behance-card__footer">
+              <h3 class="behance-card__title">Post-Utopian Light Production</h3>
+              <p class="behance-card__desc">
+                Speculative industrial design and tangible lighting installation exhibited at Milan Design Week 2025 exploring urban furniture waste, materiality, user agency, and tangible interactions in a post-utopian context.
+              </p>
+              <div class="behance-card__tags">
+                <span class="behance-tag">Milan Design Week 2025</span>
+                <span class="behance-tag">Product Design</span>
+                <span class="behance-tag">Lighting Design</span>
+                <span class="behance-tag">Physical Prototyping</span>
+                <span class="behance-tag">Tangible Interaction</span>
+                <span class="behance-tag">Installation</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 03: Nexus -->
+          <article class="behance-card">
+            <header class="behance-card__header">
+              <span class="behance-card__id">[ PRJ_03 // B2B SAAS &amp; ASSISTED INTELLIGENCE ]</span>
+              <a href="https://www.behance.net/gallery/246087081/Nexus" target="_blank" rel="noopener noreferrer" class="behance-card__link" title="Open full project on Behance">
+                <span>BEHANCE ↗</span>
+              </a>
+            </header>
+
+            <!-- Clean Project Thumbnail (No avatar, account name, or project title on thumbnail) -->
+            <div class="behance-card__viewer" id="viewer-3">
+              <a href="https://www.behance.net/gallery/246087081/Nexus" target="_blank" rel="noopener noreferrer" class="behance-card__thumb-link" aria-label="View Nexus case study on Behance">
+                <img 
+                  class="behance-card__image" 
+                  src="assets/images/PMR_Visualisations.png" 
+                  alt="Nexus Humanizing Enterprise Intelligence Case Study Preview"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                >
+                <div class="behance-card__overlay" aria-hidden="true">
+                 
+                </div>
+              </a>
+            </div>
+
+            <div class="behance-card__footer">
+              <h3 class="behance-card__title">Nexus: Humanizing Enterprise Intelligence</h3>
+              <p class="behance-card__desc">
+                A comprehensive UX redesign of enterprise People Metrics Reporting (PMR) transitioning from passive high-density data tables to an active AI co-pilot model and multi-layered spatial information architecture.
+              </p>
+              <div class="behance-card__tags">
+                <span class="behance-tag">B2B SaaS</span>
+                <span class="behance-tag">AI Co-pilot</span>
+                <span class="behance-tag">Data Visualization</span>
+                <span class="behance-tag">Design Systems</span>
+                <span class="behance-tag">Information Architecture</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 04: LUMEN -->
+          <article class="behance-card">
+            <header class="behance-card__header">
+              <span class="behance-card__id">[ PRJ_04 // AI INTEGRATION & EDGE COMPUTING ]</span>
+              <a href="https://www.behance.net/gallery/246087453/LUMEN" target="_blank" rel="noopener noreferrer" class="behance-card__link" title="Open full project on Behance">
+                <span>BEHANCE ↗</span>
+              </a>
+            </header>
+
+            <!-- Clean Project Thumbnail (No avatar, account name, or project title on thumbnail) -->
+            <div class="behance-card__viewer" id="viewer-4">
+              <a href="https://www.behance.net/gallery/246087453/LUMEN" target="_blank" rel="noopener noreferrer" class="behance-card__thumb-link" aria-label="View LUMEN case study on Behance">
+                <img 
+                  class="behance-card__image" 
+                  src="assets/images/mayhemkitty_aerial_night_view_of_a_futuristic_European_city_pla_40d349d5-284a-4c3b-85dd-6c8e9dbe86d6 1.png" 
+                  alt="LŪMEN Light as Intelligence Urban Infrastructure Preview"
+                  loading="lazy"
+                  width="1920"
+                  height="1080"
+                >
+                <div class="behance-card__overlay" aria-hidden="true">
+              
+                </div>
+              </a>
+            </div>
+
+            <div class="behance-card__footer">
+              <h3 class="behance-card__title">LŪMEN: Light as Intelligence</h3>
+              <p class="behance-card__desc">
+                An ethical, resilient urban infrastructure project employing decentralized on-device AI luminaires and cooperative mesh networking to create adaptive guidance paths while preserving citizen privacy.
+              </p>
+              <div class="behance-card__tags">
+                <span class="behance-tag">Smart City</span>
+                <span class="behance-tag">Edge Computing</span>
+                <span class="behance-tag">Urban Infrastructure</span>
+                <span class="behance-tag">Lighting Design</span>
+                <span class="behance-tag">Ethical AI</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PHYSICAL COMPUTING LAB SECTION
+           ================================================================== -->
+      <section class="section section-lab" id="lab" aria-labelledby="lab-title">
+        <div class="section-header">
+          <span class="section-header__tag">[ 02 // RESUME ]</span>
+          <h2 class="section-header__title" id="lab-title">Work Experience</h2>
+          <div class="section-header__desc-row">
+            <p class="section-header__desc">
+              Work experience including freelance and contract work.
+            </p>
+            <a href="assets/docs/AylinAsliAltinkilic_Resume.pdf" 
+               download="AylinAsliAltinkilic_Resume.pdf" 
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn--download"
+               aria-label="Download Aylin Aslı Altınkılıç Resume PDF">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+              </svg>
+              <span>DOWNLOAD RESUME</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card">
+            <span class="lab-card__tag">[ W_EXP_2026 // UX & UI DESIGNER ]</span>
+            <h3 class="lab-card__title">Clastix</h3>
+            <p class="lab-card__desc">
+              Rebuilt the whole webpage as the sole designer, working closely with the developer and service designer. Built the design library and information architecture.
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ W_EXP_2025 // JR UX & UI DESIGNER ]</span>
+            <h3 class="lab-card__title">Systemzero</h3>
+            <p class="lab-card__desc">
+              Worked across UX/UI, design systems, and client demos in a fast-growing fintech startup. Contributed to role-based
+access flows, dashboard design, and usability improvements.
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ W_EXP_03 // SOCIAL MEDIA ]</span>
+            <h3 class="lab-card__title">Standby Creative</h3>
+            <p class="lab-card__desc">
+              Social media planning, moderation and monthly data reporting of John Frieda, Frosch, Dynavit, Selin Kolonya, Selpak and Tuvalete Merhaba brands. Graphic design for social media channels specifically for John Frieda.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           TECHNICAL SPECIFICATIONS SECTION
+           ================================================================== -->
+      <section class="section section-specs" id="specs" aria-labelledby="specs-title">
+        <div class="section-header">
+          <span class="section-header__tag">[ 03 // ACADEMIC SPECIFICATIONS ]</span>
+          <h2 class="section-header__title" id="specs-title">Academics &amp; Certifications</h2>
+          <p class="section-header__desc">
+            Degrees and certifications obtained.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card">
+            <span class="lab-card__tag">[ BACHELOR'S DEGREE ]</span>
+            <h3 class="lab-card__title">BA in Visual Communication Design</h3>
+            <p class="lab-card__desc">
+              Istanbul Kadir Has University [ 2019 - 2024 ]
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ MASTER'S DEGREE ]</span>
+            <h3 class="lab-card__title">Master in Interaction Design</h3>
+            <p class="lab-card__desc">
+              Domus Academy Milano [ 2024 - 2025 ]
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ MASTER OF ARTS DEGREE ]</span>
+            <h3 class="lab-card__title">MA in Interaction Design</h3>
+            <p class="lab-card__desc">
+              Regent's University London [ 2024 - 2025 ]
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ CERTIFICATION ]</span>
+            <h3 class="lab-card__title">Google UX Design</h3>
+            <p class="lab-card__desc">
+              Issued by Google in 2026
+            </p>
+          </article>
+
+           <article class="lab-card">
+            <span class="lab-card__tag">[ CERTIFICATION ]</span>
+            <h3 class="lab-card__title">How To Design for Accessibility: for UX Designers (WCAG 2.2)</h3>
+            <p class="lab-card__desc">
+              Issued by Udemy in 2026
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ CERTIFICATION ]</span>
+            <h3 class="lab-card__title">McKinsey Forward Program</h3>
+            <p class="lab-card__desc">
+              Issued by McKinsey in 2024
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ CERTIFICATION ]</span>
+            <h3 class="lab-card__title">Google AI</h3>
+            <p class="lab-card__desc">
+              Issued by Google in 2026
+            </p>
+          </article>
+
+          <article class="lab-card">
+            <span class="lab-card__tag">[ CERTIFICATION ]</span>
+            <h3 class="lab-card__title">Foundations: Data, Data, Everywhere</h3>
+            <p class="lab-card__desc">
+              Issued by Google in 2026
+            </p>
+          </article>
+          
+<article class="lab-card">
+            <span class="lab-card__tag">[ LANGUAGE ]</span>
+            <h3 class="lab-card__title">toefl iBT 116/120 </h3>
+            <p class="lab-card__desc">
+              Issued by ets in 2024
+            </p>
+          </article>
+
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ====================================================================
+         FOOTER LANDMARK (CSS Grid)
+         ==================================================================== -->
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="site-footer__container">
+        
+        <!-- Column 1: Identity & Statement -->
+        <div class="site-footer__col">
+          <div class="site-footer__brand-title">[ AYLİN ASLI ALTINKILIÇ ]</div>
+          <p class="site-footer__text">
+            Specializing in interaction design, tangible interactions, physical prototyping, and creative front-end architecture. Available for collaborations and technical design direction.
+          </p>
+          <div class="site-footer__meta">
+            <span>LOCATION: MILANO // VARESE</span>
+          </div>
+        </div>
+
+        <!-- Column 2: System Navigation -->
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ DIRECTORY INDEX ]</div>
+          <ul class="site-footer__list">
+            <li><a href="#work" class="site-footer__link">[ 01 ] Selected Portfolio</a></li>
+            <li><a href="#lab" class="site-footer__link">[ 02 ] Work Experience</a></li>
+            <li><a href="#specs" class="site-footer__link">[ 03 ] Certifications</a></li>
+            <li><a href="#main-content" class="site-footer__link">[ ↑ ] Back To Top</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Communication Channels -->
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ SECURE CHANNELS ]</div>
+          <p class="site-footer__text">
+            Initiate communication for collaborations and work:
+          </p>
+          <div class="site-header__actions" style="margin-top: var(--space-xs);">
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <span>EMAIL TRANSMISSION</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+              </svg>
+              <span>LINKEDIN</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Telemetry Bottom Bar -->
+      <div class="site-footer__bottom">
+        <div>
+          &copy; 2026 AYLİN ASLI ALTINKILIÇ. ALL RIGHTS RESERVED.
+        </div>
+        <div>
+          [ ARCHITECTURE AND WEBSITE: DESIGNED // VIBE CODED BY ME ]
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Ensure headline animation replays seamlessly if page is restored from bfcache
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        document.querySelectorAll('.hero__word').forEach(function (el) {
+          el.style.animation = 'none';
+          el.offsetHeight; // trigger reflow
+          el.style.animation = '';
+        });
+      }
+    });
+
+    // --------------------------------------------------------------------------
+    // TACTILE FULLSCREEN MOBILE NAVIGATION & INTERACTION ARCHITECTURE
+    // --------------------------------------------------------------------------
+    (function () {
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileNavClose = document.getElementById('mobile-nav-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav__link');
+      const desktopLinks = document.querySelectorAll('.site-nav__link');
+      const hamburgerLabel = hamburgerBtn ? hamburgerBtn.querySelector('.hamburger-btn__label') : null;
+
+      function openMobileNav() {
+        if (!mobileNav || !hamburgerBtn) return;
+        mobileNav.classList.add('is-open');
+        mobileNav.setAttribute('aria-hidden', 'false');
+        hamburgerBtn.classList.add('is-active');
+        hamburgerBtn.setAttribute('aria-expanded', 'true');
+        hamburgerBtn.setAttribute('aria-label', 'Close navigation menu');
+        if (hamburgerLabel) hamburgerLabel.textContent = 'CLOSE';
+        document.body.style.overflow = 'hidden';
+        if (mobileNavClose) {
+          mobileNavClose.focus();
+        }
+      }
+
+      function closeMobileNav() {
+        if (!mobileNav || !hamburgerBtn) return;
+        mobileNav.classList.remove('is-open');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        hamburgerBtn.classList.remove('is-active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.setAttribute('aria-label', 'Toggle navigation menu');
+        if (hamburgerLabel) hamburgerLabel.textContent = 'MENU';
+        document.body.style.overflow = '';
+      }
+
+      // Synchronize active select state between desktop & mobile navigation
+      function setActiveNav(targetHref) {
+        if (!targetHref) return;
+
+        mobileLinks.forEach(function (link) {
+          const href = link.getAttribute('href') || link.getAttribute('data-nav-target');
+          if (href === targetHref) {
+            link.classList.add('site-nav__link--active');
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.classList.remove('site-nav__link--active');
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        desktopLinks.forEach(function (link) {
+          const href = link.getAttribute('href');
+          if (href === targetHref) {
+            link.classList.add('site-nav__link--active');
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.classList.remove('site-nav__link--active');
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', function () {
+          const isOpen = mobileNav && mobileNav.classList.contains('is-open');
+          if (isOpen) {
+            closeMobileNav();
+          } else {
+            openMobileNav();
+          }
+        });
+      }
+
+      if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', function () {
+          closeMobileNav();
+          if (hamburgerBtn) hamburgerBtn.focus();
+        });
+      }
+
+      // Keyboard accessibility: ESC key closes modal
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('is-open')) {
+          closeMobileNav();
+          if (hamburgerBtn) hamburgerBtn.focus();
+        }
+      });
+
+      // Item selection on mobile menu: immediate tactile select color feedback, then navigate
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const targetHref = this.getAttribute('href') || this.getAttribute('data-nav-target');
+          if (targetHref) {
+            setActiveNav(targetHref);
+          }
+          // Snappy delay so user perceives the tactile select color state transition before closing
+          setTimeout(function () {
+            closeMobileNav();
+          }, 140);
+        });
+      });
+
+      // Desktop link selection synchronization
+      desktopLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          const targetHref = this.getAttribute('href');
+          if (targetHref) {
+            setActiveNav(targetHref);
+          }
+        });
+      });
+
+      // Scroll Spy: Update active select state dynamically during page scroll
+      if ('IntersectionObserver' in window) {
+        const sectionIds = ['work', 'lab', 'specs', 'contact'];
+        const sectionElements = sectionIds
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        const observerOptions = {
+          root: null,
+          rootMargin: '-20% 0px -55% 0px',
+          threshold: 0
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveNav('#' + entry.target.id);
+            }
+          });
+        }, observerOptions);
+
+        sectionElements.forEach(function (section) {
+          observer.observe(section);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
