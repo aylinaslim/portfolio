@@ -318,12 +318,28 @@
   backface-visibility: hidden;
 }
 
-/* Cyber Pink to Cool Purple gradient for highlighted accent words */
+/* Cyber Pink ↔ Cool Purple spectrum for highlighted accent words */
 .hero__word--accent {
-  background: linear-gradient(135deg, var(--color-accent-pink) 0%, var(--color-accent-purple) 100%);
+  background-image: linear-gradient(
+    135deg,
+    #F472B6 0%,
+    #C084FC 25%,
+    #A78BFA 50%,
+    #EC4899 75%,
+    #F472B6 100%
+  );
+  background-size: 250% 250%;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation:
+    heroWordFadeInOut 0.75s cubic-bezier(0.42, 0, 0.58, 1) both,
+    movingGradient 6s ease-in-out infinite;
+  animation-delay:
+    calc(var(--word-index, 0) * 0.085s + 0.12s),
+    0s;
+  will-change: transform, opacity, filter, background-position;
 }
 
 .hero__headline-accent {
@@ -344,6 +360,17 @@
   }
 }
 
+/* Liquid-smooth back-and-forth gradient glide */
+@keyframes movingGradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 /* Accessibility: Respect user motion preference */
 @media (prefers-reduced-motion: reduce) {
   .hero__word {
@@ -351,6 +378,12 @@
     transform: none !important;
     filter: none !important;
     animation: none !important;
+  }
+
+  .hero__word--accent {
+    animation: none !important;
+    background-position: 0% 50%;
+    will-change: auto;
   }
 }
 

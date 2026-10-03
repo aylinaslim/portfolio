@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data-Driven UX Redesign // Case Study // Aylin Aslı Altınkılıç</title>
+  <meta name="description" content="A comprehensive UX optimization and interface restructuring under 24 hours during First Design Marathon 2026 by Bending Spoons, involving live project submission during a high-intensity individual hackathon.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css?v=5">
+  <link rel="stylesheet" href="../css/reset.css?v=5">
+  <link rel="stylesheet" href="../css/layout.css?v=5">
+  <link rel="stylesheet" href="../css/components/button.css?v=5">
+  <link rel="stylesheet" href="../css/components/nav.css?v=5">
+  <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
+  <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+</head>
+<body>
+  <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
+  <div class="site-layout">
+    <header class="site-header" role="banner">
+      <div class="site-header__container">
+        <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+          <div class="brand__name-group">
+            <span class="brand__title">
+              <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+            </span>
+          </div>
+          <span class="brand__role">
+            <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+          </span>
+        </a>
+        <nav class="site-nav" role="navigation" aria-label="Main Navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a href="../index.html#work" class="site-nav__link site-nav__link--active" aria-current="page">
+                <span class="site-nav__bracket">[</span>01 // WORK<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#lab" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>02 // RESUME<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#specs" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>03 // SPECS<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>04 // CONTACT<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--sm" aria-label="View LinkedIn Profile">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+          <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--sm" aria-label="Send direct message">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-btn__bracket" aria-hidden="true">[</span>
+          <span class="hamburger-btn__icon" aria-hidden="true">
+            <span class="hamburger-btn__line hamburger-btn__line--top"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--mid"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--bot"></span>
+          </span>
+          <span class="hamburger-btn__label">MENU</span>
+          <span class="hamburger-btn__bracket" aria-hidden="true">]</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
+      <div class="mobile-nav__overlay">
+        <div class="mobile-nav__topbar">
+          <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+            <div class="brand__name-group">
+              <span class="brand__title"><span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span></span>
+            </div>
+            <span class="brand__role"><span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span></span>
+          </a>
+          <button type="button" class="mobile-nav__close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+            <span class="mobile-nav__close-bracket">[</span>
+            <span class="mobile-nav__close-icon" aria-hidden="true">&times;</span>
+            <span class="mobile-nav__close-text">CLOSE</span>
+            <span class="mobile-nav__close-bracket">]</span>
+          </button>
+        </div>
+        <div class="mobile-nav__content">
+          <div class="mobile-nav__section-header">
+            <span class="mobile-nav__section-tag">// DIRECTORY NAVIGATION</span>
+            <span class="mobile-nav__section-line"></span>
+          </div>
+          <nav class="mobile-nav__nav" role="navigation" aria-label="Mobile Navigation">
+            <ul class="mobile-nav__list">
+              <li class="mobile-nav__item">
+                <a href="../index.html#work" class="mobile-nav__link site-nav__link--active" data-nav-target="#work">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">01 //</span>
+                  <span class="mobile-nav__link-title">WORK</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#lab" class="mobile-nav__link" data-nav-target="#lab">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">02 //</span>
+                  <span class="mobile-nav__link-title">RESUME</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#specs" class="mobile-nav__link" data-nav-target="#specs">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">03 //</span>
+                  <span class="mobile-nav__link-title">SPECS</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#contact" class="mobile-nav__link" data-nav-target="#contact">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">04 //</span>
+                  <span class="mobile-nav__link-title">CONTACT</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mobile-nav__footer">
+          <div class="mobile-nav__status"></div>
+          <div class="mobile-nav__protocol">[ MILANO - VARESE // ITALY]</div>
+        </div>
+      </div>
+    </div>
+
+    <main class="site-main site-main--case" id="main-content" role="main">
+      <article class="case-study">
+        <nav class="case-study__crumb" aria-label="Breadcrumb">
+          <a href="../index.html">[ HOME ]</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">[ 01 // WORK ]</a>
+          <span aria-hidden="true">/</span>
+          <span>[ PRJ_01 // DATA-DRIVEN UX ]</span>
+        </nav>
+
+        <header class="case-study__hero">
+          <p class="case-study__kicker">[ PRJ_01 // DATA-DRIVEN UX ]</p>
+          <h1 class="case-study__title">Data-Driven UX Redesign for Productive Hackathon</h1>
+          <p class="case-study__lede">A comprehensive UX optimization and interface restructuring under 24 hours during First Design Marathon 2026 by Bending Spoons, involving live project submission during a high-intensity individual hackathon.</p>
+          <div class="case-study__tags">
+            <span class="behance-tag">First Design Marathon 2026</span>
+            <span class="behance-tag">Data-Driven UX</span>
+            <span class="behance-tag">User Research</span>
+            <span class="behance-tag">Interaction Design</span>
+            <span class="behance-tag">Figma Systems</span>
+          </div>
+          <div class="case-study__actions">
+            <a href="../index.html#work" class="btn btn--ghost">[ ← BACK TO WORK ]</a>
+            <a href="https://www.behance.net/gallery/252043679/Data-Driven-UX-Redesign-for-Productive-Hackathon" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ SOURCE ON BEHANCE ↗ ]</a>
+          </div>
+        </header>
+
+        <div class="case-study__meta">
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Role</span>
+            <span class="case-study__meta-val">UX / UI Designer</span>
+          </div>
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Context</span>
+            <span class="case-study__meta-val">First Design Marathon 2026</span>
+          </div>
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Host</span>
+            <span class="case-study__meta-val">Bending Spoons</span>
+          </div>
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Duration</span>
+            <span class="case-study__meta-val">24 hours</span>
+          </div>
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Tools</span>
+            <span class="case-study__meta-val">Figma, Photoshop</span>
+          </div>
+          <div class="case-study__meta-item">
+            <span class="case-study__meta-key">Fields</span>
+            <span class="case-study__meta-val">Interaction Design, Mobile App</span>
+          </div>
+        </div>
+
+        <div class="case-study__body">
+          <section aria-labelledby="overview-title">
+            <p class="case-study__section-title">[ 01 // OVERVIEW ]</p>
+            <h2 id="overview-title">Project framing</h2>
+            <p>Productive is a focus and productivity product that needed a data-driven UX pass under extreme time pressure. The brief asked for a redesigned mobile experience that could be submitted live during the marathon.</p>
+            <p>The case boards from Behance document the research-to-interface arc: problem framing, interaction restructuring, and the high-fidelity screens delivered before the 24-hour cutoff.</p>
+          </section>
+          <section aria-labelledby="approach-title">
+            <p class="case-study__section-title">[ 02 // APPROACH ]</p>
+            <h2 id="approach-title">How the system was built</h2>
+            <p>The work compressed user research, information architecture, and UI systems into a single sprint. Decisions were grounded in productive-task data rather than decorative redesign.</p>
+            <p>Figma carried the interface system; Photoshop supported presentation boards. The resulting boards keep the original project narrative intact as a dedicated local case study.</p>
+          </section>
+        </div>
+
+        <section class="case-study__gallery" aria-label="Project boards from Behance">
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/01.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 1 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 01 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/02.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 2 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 02 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/03.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 3 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 03 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/04.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 4 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 04 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/05.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 5 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 05 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/06.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 6 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 06 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/hackathon/07.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 7 of 7" loading="lazy">
+            <figcaption class="case-study__caption">[ BOARD 07 // DATA-DRIVEN UX ]</figcaption>
+          </figure>
+        </section>
+
+        <nav class="case-study__pager" aria-label="Adjacent case studies">
+        <span></span>
+        <a class="case-study__pager-link case-study__pager-link--next" href="post-utopian-light.html">
+          <span class="case-study__pager-label">[ NEXT → ]</span>
+          <span class="case-study__pager-title">Post-Utopian Light Production</span>
+        </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="site-footer__container">
+        <div class="site-footer__col">
+          <div class="site-footer__brand-title">[ AYLİN ASLI ALTINKILIÇ ]</div>
+          <p class="site-footer__text">Specializing in interaction design, tangible interactions, physical prototyping, and creative front-end architecture.</p>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ DIRECTORY INDEX ]</div>
+          <ul class="site-footer__list">
+            <li><a href="../index.html#work" class="site-footer__link">[ 01 ] Selected Portfolio</a></li>
+            <li><a href="../index.html#lab" class="site-footer__link">[ 02 ] Work Experience</a></li>
+            <li><a href="../index.html#specs" class="site-footer__link">[ 03 ] Certifications</a></li>
+            <li><a href="../index.html" class="site-footer__link">[ ↑ ] Home</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ SECURE CHANNELS ]</div>
+          <div class="site-header__actions" style="margin-top: var(--space-xs);">
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact"><span>EMAIL TRANSMISSION</span></a>
+            <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin"><span>LINKEDIN</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div>&copy; 2026 AYLİN ASLI ALTINKILIÇ. ALL RIGHTS RESERVED.</div>
+        <div>[ ARCHITECTURE AND WEBSITE: DESIGNED // VIBE CODED BY ME ]</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/site.js"></script>
+</body>
+</html>
