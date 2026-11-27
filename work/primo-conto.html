@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primo Conto // Intesa Sanpaolo Concept // Aylin Aslı Altınkılıç</title>
+  <meta name="description" content="Unofficial Intesa Sanpaolo concept: a newcomer’s first Italian bank account in one branch visit or none, and readable login errors on payday. Live bilingual prototype, WCAG 2.1 AA.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css?v=5">
+  <link rel="stylesheet" href="../css/reset.css?v=5">
+  <link rel="stylesheet" href="../css/layout.css?v=5">
+  <link rel="stylesheet" href="../css/components/button.css?v=5">
+  <link rel="stylesheet" href="../css/components/nav.css?v=5">
+  <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
+  <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <script src="../js/lang-toggle.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
+  <div class="site-layout">
+    <header class="site-header" role="banner">
+      <div class="site-header__container">
+        <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+          <div class="brand__name-group">
+            <span class="brand__title">
+              <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+            </span>
+          </div>
+          <span class="brand__role">
+            <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+          </span>
+        </a>
+        <nav class="site-nav" role="navigation" aria-label="Main Navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a href="../index.html#work" class="site-nav__link site-nav__link--active" aria-current="page">
+                <span class="site-nav__bracket">[</span>01 // WORK<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#lab" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>02 // RESUME<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#specs" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>03 // SPECS<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>04 // CONTACT<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--sm" aria-label="View LinkedIn Profile">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+          <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--sm" aria-label="Send direct message">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-btn__bracket" aria-hidden="true">[</span>
+          <span class="hamburger-btn__icon" aria-hidden="true">
+            <span class="hamburger-btn__line hamburger-btn__line--top"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--mid"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--bot"></span>
+          </span>
+          <span class="hamburger-btn__label">MENU</span>
+          <span class="hamburger-btn__bracket" aria-hidden="true">]</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
+      <div class="mobile-nav__overlay">
+        <div class="mobile-nav__topbar">
+          <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+            <div class="brand__name-group">
+              <span class="brand__title"><span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span></span>
+            </div>
+            <span class="brand__role"><span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span></span>
+          </a>
+          <button type="button" class="mobile-nav__close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+            <span class="mobile-nav__close-bracket">[</span>
+            <span class="mobile-nav__close-icon" aria-hidden="true">&times;</span>
+            <span class="mobile-nav__close-text">CLOSE</span>
+            <span class="mobile-nav__close-bracket">]</span>
+          </button>
+        </div>
+        <div class="mobile-nav__content">
+          <div class="mobile-nav__section-header">
+            <span class="mobile-nav__section-tag">// DIRECTORY NAVIGATION</span>
+            <span class="mobile-nav__section-line"></span>
+          </div>
+          <nav class="mobile-nav__nav" role="navigation" aria-label="Mobile Navigation">
+            <ul class="mobile-nav__list">
+              <li class="mobile-nav__item">
+                <a href="../index.html#work" class="mobile-nav__link site-nav__link--active" data-nav-target="#work">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">01 //</span>
+                  <span class="mobile-nav__link-title">WORK</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#lab" class="mobile-nav__link" data-nav-target="#lab">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">02 //</span>
+                  <span class="mobile-nav__link-title">RESUME</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#specs" class="mobile-nav__link" data-nav-target="#specs">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">03 //</span>
+                  <span class="mobile-nav__link-title">SPECS</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#contact" class="mobile-nav__link" data-nav-target="#contact">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">04 //</span>
+                  <span class="mobile-nav__link-title">CONTACT</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mobile-nav__footer">
+          <div class="mobile-nav__status"></div>
+          <div class="mobile-nav__protocol">[ MILANO - VARESE // ITALY]</div>
+        </div>
+      </div>
+    </div>
+
+    <main class="site-main site-main--case" id="main-content" role="main">
+      <article class="case-study">
+        <nav class="case-study__crumb" aria-label="Breadcrumb">
+          <a href="../index.html">[ HOME ]</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">[ 01 // WORK ]</a>
+          <span aria-hidden="true">/</span>
+          <span>[ PRJ_05 // FINTECH &amp; SERVICE DESIGN ]</span>
+        </nav>
+
+        <header class="case-study__hero">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <p class="case-study__kicker">[ PRJ_05 // FINTECH &amp; SERVICE DESIGN ]</p>
+            <div class="lang-toggle" role="group" aria-label="Language / Lingua">
+              <span aria-hidden="true">[</span>
+              <button type="button" class="lang-toggle__btn" data-set-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-toggle__btn" data-set-lang="it" aria-pressed="false">IT</button>
+              <span aria-hidden="true">]</span>
+            </div>
+          </div>
+          <h1 class="case-study__title">Primo Conto // Intesa Sanpaolo Concept</h1>
+          <p class="case-study__lede" data-l="en">An unofficial concept for Intesa Sanpaolo: a newcomer’s first Italian bank account in one branch visit or none, and login errors that explain themselves on the busiest days. Researched, designed and built end to end as a live, bilingual prototype.</p>
+          <p class="case-study__lede" data-l="it">Un concept non ufficiale per Intesa Sanpaolo: il primo conto italiano di chi arriva in Italia, con una sola visita in filiale o nessuna, ed errori di accesso che si spiegano da soli nei giorni di maggior traffico. Ricerca, design e sviluppo end to end, in un prototipo live e bilingue.</p>
+          <div class="case-study__tags">
+            <span class="behance-tag">Fintech</span>
+            <span class="behance-tag">Service Design</span>
+            <span class="behance-tag">Onboarding</span>
+            <span class="behance-tag">Error States</span>
+            <span class="behance-tag">Design Engineering</span>
+            <span class="behance-tag">WCAG 2.1 AA</span>
+          </div>
+          <div class="case-study__actions">
+            <a href="../index.html#work" class="btn btn--ghost">[ ← <span data-l="en">BACK TO WORK</span><span data-l="it">TORNA AI LAVORI</span> ]</a>
+            <a href="primo-conto-prototype/index.html" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ <span data-l="en">OPEN LIVE PROTOTYPE</span><span data-l="it">APRI IL PROTOTIPO</span> ↗ ]</a>
+          </div>
+        </header>
+
+        <div class="case-study__meta">
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Role</span><span class="case-study__meta-val">Product Designer + Design Engineer</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Type</span><span class="case-study__meta-val">Unofficial concept</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Domain</span><span class="case-study__meta-val">Retail banking / Italy</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Stack</span><span class="case-study__meta-val">Next.js, TypeScript, Tailwind</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Languages</span><span class="case-study__meta-val">Italiano / English</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Accessibility</span><span class="case-study__meta-val">WCAG 2.0 + 2.1 AA</span></div>
+        </div>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pc-problem">
+            <p class="case-study__section-title">[ 01 // PROBLEM ]</p>
+            <h2 id="pc-problem"><span data-l="en">People get stuck getting in, not banking</span><span data-l="it">Ci si blocca all’ingresso, non usando la banca</span></h2>
+            <p data-l="en">The Intesa Sanpaolo app rates well (4.6 from about 769K App Store ratings). The complaints cluster around the front door: opening an account, activating a login, and what happens when the app fails.</p>
+            <p data-l="it">L’app di Intesa Sanpaolo ha buone valutazioni (4,6 su circa 769.000 voti sull’App Store). Le lamentele si concentrano all’ingresso: aprire il conto, attivare l’accesso e cosa succede quando l’app non funziona.</p>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Onboarding dead-ends.</strong> A returning customer could not activate My Key and made five branch visits over about six weeks (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/preobema-con-la-vostra-app-my-/1a2b97f779d417c8c0" target="_blank" rel="noopener noreferrer">Altroconsumo, May 2026</a>).</li>
+              <li><strong>Rules you learn by failing.</strong> App onboarding needs Italian residence and an Italian codice fiscale; residents abroad must go to a branch (<a href="https://www.intesasanpaolo.com/it/common/mobile-app/my-key.html" target="_blank" rel="noopener noreferrer">bank’s My Key page</a>).</li>
+              <li><strong>Bare codes on payday.</strong> On pension-credit day, 7,000+ outage reports in a few hours; users saw only “Generic error” or “LO0023” (<a href="https://www.altroconsumo.it/soldi/conti-correnti/news/problemi-intesa-san-paolo" target="_blank" rel="noopener noreferrer">Altroconsumo, Dec 2024</a>).</li>
+              <li><strong>“Contact us” as the only next step.</strong> Since March 2026 older phones can’t run the app; the SMS fallback costs €10 a year plus each SMS (<a href="https://www.hwupgrade.it/news/telefonia/intesa-sanpaolo-stop-all-app-mobile-su-vecchi-smartphone-android-e-iphone-ecco-da-quando_145083.html" target="_blank" rel="noopener noreferrer">hwupgrade.it, Oct 2025</a>).</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Apertura senza uscita.</strong> Un ex cliente non riusciva ad attivare My Key ed è andato in filiale cinque volte in circa sei settimane (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/preobema-con-la-vostra-app-my-/1a2b97f779d417c8c0" target="_blank" rel="noopener noreferrer">Altroconsumo, maggio 2026</a>).</li>
+              <li><strong>Regole che scopri sbagliando.</strong> L’apertura in app richiede residenza e codice fiscale italiani; chi risiede all’estero deve andare in filiale (<a href="https://www.intesasanpaolo.com/it/common/mobile-app/my-key.html" target="_blank" rel="noopener noreferrer">pagina My Key della banca</a>).</li>
+              <li><strong>Solo codici nel giorno di paga.</strong> Nel giorno delle pensioni, oltre 7.000 segnalazioni in poche ore; gli utenti vedevano solo “Generic error” o “LO0023” (<a href="https://www.altroconsumo.it/soldi/conti-correnti/news/problemi-intesa-san-paolo" target="_blank" rel="noopener noreferrer">Altroconsumo, dicembre 2024</a>).</li>
+              <li><strong>“Contattaci” come unico passo.</strong> Da marzo 2026 i telefoni più vecchi non usano più l’app; l’alternativa via SMS costa 10 € l’anno più ogni SMS (<a href="https://www.hwupgrade.it/news/telefonia/intesa-sanpaolo-stop-all-app-mobile-su-vecchi-smartphone-android-e-iphone-ecco-da-quando_145083.html" target="_blank" rel="noopener noreferrer">hwupgrade.it, ottobre 2025</a>).</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="pc-users">
+            <p class="case-study__section-title">[ 02 // USERS ]</p>
+            <h2 id="pc-users"><span data-l="en">Two people, two worst days</span><span data-l="it">Due persone, due giornate peggiori</span></h2>
+            <p data-l="en"><strong>Deniz, 27</strong>, just moved from Istanbul to Milan for a design job. She has a codice fiscale and a permesso di soggiorno receipt, isn’t registered at the anagrafe yet, and needs an Italian IBAN before her first payslip. <strong>Marco, 58</strong>, a long-time customer in Turin, opens the app on pension day and sees “LO0023”. Is his money safe? Should he call?</p>
+            <p data-l="it"><strong>Deniz, 27 anni</strong>, si è appena trasferita da Istanbul a Milano per un lavoro da designer. Ha codice fiscale e ricevuta del permesso di soggiorno, non è ancora iscritta all’anagrafe e le serve un IBAN italiano prima del primo stipendio. <strong>Marco, 58 anni</strong>, cliente storico a Torino, apre l’app nel giorno delle pensioni e vede “LO0023”. I suoi soldi sono al sicuro? Deve chiamare?</p>
+            <p data-l="en">This one is personal: I went through the newcomer route myself, from permesso receipt to first Italian account.</p>
+            <p data-l="it">Questo progetto mi riguarda: ho vissuto io stessa il percorso da nuova arrivata, dalla ricevuta del permesso al primo conto italiano.</p>
+          </section>
+
+          <section aria-labelledby="pc-solution">
+            <p class="case-study__section-title">[ 03 // SOLUTION ]</p>
+            <h2 id="pc-solution"><span data-l="en">Decide the route first, then make every failure readable</span><span data-l="it">Prima il percorso, poi ogni errore leggibile</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Four-question eligibility check</strong> with a live route preview: all in the app, app + video call, or one branch visit. You know before you start, not after you fail.</li>
+              <li><strong>One document checklist</strong> that says where to get each item, with real upload states, including a blurry photo that explains how to fix it.</li>
+              <li><strong>Booking that never dead-ends</strong>: loading, taken slots and a “no slots this week” state that offers the next free slot or a nearby branch.</li>
+              <li><strong>Readable errors</strong>: a plain headline, auto-retry so people don’t hammer the server, what still works (cards, ATM, salary credits), a status timeline, and the code last, for support.</li>
+              <li><strong>Old phone, honest options</strong>: update for free, use web banking with the SMS cost shown up front, or a branch.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Verifica in quattro domande</strong> con anteprima del percorso in tempo reale: tutto in app, app + videochiamata o una sola visita in filiale. Lo sai prima di iniziare, non dopo aver sbagliato.</li>
+              <li><strong>Un’unica lista di documenti</strong> che dice dove ottenere ognuno, con stati di caricamento reali, compresa una foto sfocata che spiega come rimediare.</li>
+              <li><strong>Prenotazione senza vicoli ciechi</strong>: caricamento, orari occupati e uno stato “nessun posto questa settimana” che propone il primo orario libero o una filiale vicina.</li>
+              <li><strong>Errori leggibili</strong>: un titolo chiaro, nuovi tentativi automatici per non sovraccaricare il servizio, cosa funziona ancora (carte, bancomat, accrediti), una timeline dello stato e il codice per ultimo, per l’assistenza.</li>
+              <li><strong>Telefono vecchio, opzioni oneste</strong>: aggiornare gratis, usare l’home banking con il costo degli SMS indicato subito, oppure la filiale.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="prototype-embed" aria-labelledby="pc-embed-cap">
+          <iframe class="prototype-embed__frame" src="primo-conto-prototype/index.html" title="Primo Conto live prototype" loading="lazy"></iframe>
+          <figcaption class="prototype-embed__bar" id="pc-embed-cap">
+            <span>[ <span data-l="en">LIVE PROTOTYPE // TRY THE DENIZ AND MARCO SCENARIOS</span><span data-l="it">PROTOTIPO LIVE // PROVA GLI SCENARI DI DENIZ E MARCO</span> ]</span>
+            <a href="primo-conto-prototype/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ <span data-l="en">FULL SCREEN</span><span data-l="it">SCHERMO INTERO</span> ↗ ]</a>
+          </figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pc-craft">
+            <p class="case-study__section-title">[ 04 // CRAFT &amp; ACCESSIBILITY ]</p>
+            <h2 id="pc-craft"><span data-l="en">Built like a product, not a mockup</span><span data-l="it">Costruito come un prodotto, non come un mockup</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Every state designed and built</strong>: empty, partial, loading, failed, recovered, confirmed. A scenario panel lets reviewers inject an outage, a blurry upload or full booking slots.</li>
+              <li><strong>Modernized Intesa palette</strong>: the bank’s green (deepened one step to #1F7A00 so small text passes 4.5:1) and orange reserved for the single next action, in Open Sans, the typeface intesasanpaolo.com uses. No logo, own product name.</li>
+              <li><strong>WCAG 2.0 and 2.1 AA</strong>: axe-core reports no issues across all 9 screens, Italian and English, light and dark. Visible keyboard focus, reduced motion respected.</li>
+              <li><strong>Fully bilingual</strong>: one switch changes the page, the scenario panel and the app.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Ogni stato progettato e sviluppato</strong>: vuoto, parziale, caricamento, errore, ripristino, conferma. Un pannello scenari permette di simulare un disservizio, una foto sfocata o una filiale piena.</li>
+              <li><strong>Palette Intesa modernizzata</strong>: il verde della banca (scurito di un passo a #1F7A00 perché il testo piccolo superi 4,5:1) e l’arancione riservato all’unica azione successiva, in Open Sans, il carattere usato da intesasanpaolo.com. Nessun logo, nome di prodotto proprio.</li>
+              <li><strong>WCAG 2.0 e 2.1 AA</strong>: axe-core non rileva problemi su tutte le 9 schermate, in italiano e inglese, tema chiaro e scuro. Focus visibile da tastiera, movimento ridotto rispettato.</li>
+              <li><strong>Completamente bilingue</strong>: un solo interruttore cambia pagina, pannello scenari e app.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="pc-metrics">
+            <p class="case-study__section-title">[ 05 // METRICS ]</p>
+            <h2 id="pc-metrics"><span data-l="en">What success would look like</span><span data-l="it">Come si misura il successo</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Branch visits per new account</strong>: from 5 in the documented case to 0 or 1.</li>
+              <li><strong>Onboarding dead-ends</strong>: under 10%, because the route is known before any form.</li>
+              <li><strong>Support contacts per login error</strong>: halved, because each error says what still works.</li>
+              <li><strong>Time to understand an error</strong>: under 10 seconds.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Visite in filiale per nuovo conto</strong>: da 5 nel caso documentato a 0 o 1.</li>
+              <li><strong>Aperture bloccate</strong>: sotto il 10%, perché il percorso è chiaro prima di ogni modulo.</li>
+              <li><strong>Contatti all’assistenza per errore di accesso</strong>: dimezzati, perché ogni errore dice cosa funziona ancora.</li>
+              <li><strong>Tempo per capire un errore</strong>: meno di 10 secondi.</li>
+            </ul>
+            <p data-l="en">Next I’d run a five-person usability test with newcomers to Italy on two tasks: “find out if you need a branch visit” and “decide whether your money is safe during an outage”.</p>
+            <p data-l="it">Il prossimo passo: un test di usabilità con cinque persone appena arrivate in Italia, su due compiti: “scopri se devi andare in filiale” e “decidi se i tuoi soldi sono al sicuro durante un disservizio”.</p>
+          </section>
+        </div>
+
+        <section class="case-study__gallery" aria-label="Prototype screens">
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/primo-conto/01.jpg" alt="Eligibility check with four questions and a live route preview" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 01 // <span data-l="en">ELIGIBILITY CHECK</span><span data-l="it">VERIFICA REQUISITI</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/primo-conto/02.jpg" alt="Route result: app plus video call, with the reasons" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 02 // <span data-l="en">YOUR ROUTE, AND WHY</span><span data-l="it">IL TUO PERCORSO, E PERCHÉ</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/primo-conto/03.jpg" alt="Document checklist with a blurry photo error and how to fix it" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 03 // <span data-l="en">DOCUMENTS, WITH RECOVERY</span><span data-l="it">DOCUMENTI, CON RECUPERO</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/primo-conto/04.jpg" alt="Payday outage screen in Italian with auto-retry, what still works and a status timeline" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 04 // <span data-l="en">READABLE OUTAGE ERROR</span><span data-l="it">ERRORE DI DISSERVIZIO LEGGIBILE</span> ]</figcaption>
+          </figure>
+        </section>
+
+        <p class="case-study__caption" style="border:0;padding:0;" data-l="en">Concept project by Aylin. Not affiliated with, or endorsed by, Intesa Sanpaolo. All data in the prototype is fictional.</p>
+        <p class="case-study__caption" style="border:0;padding:0;" data-l="it">Progetto concept di Aylin. Non affiliato né approvato da Intesa Sanpaolo. Tutti i dati del prototipo sono fittizi.</p>
+
+        <nav class="case-study__pager" aria-label="Adjacent case studies">
+          <span></span>
+          <a class="case-study__pager-link case-study__pager-link--next" href="data-driven-ux.html">
+            <span class="case-study__pager-label">[ NEXT → ]</span>
+            <span class="case-study__pager-title">Data-Driven UX Redesign</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="site-footer__container">
+        <div class="site-footer__col">
+          <div class="site-footer__brand-title">[ AYLİN ASLI ALTINKILIÇ ]</div>
+          <p class="site-footer__text">Specializing in interaction design, tangible interactions, physical prototyping, and creative front-end architecture.</p>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ DIRECTORY INDEX ]</div>
+          <ul class="site-footer__list">
+            <li><a href="../index.html#work" class="site-footer__link">[ 01 ] Selected Portfolio</a></li>
+            <li><a href="../index.html#lab" class="site-footer__link">[ 02 ] Work Experience</a></li>
+            <li><a href="../index.html#specs" class="site-footer__link">[ 03 ] Certifications</a></li>
+            <li><a href="../index.html" class="site-footer__link">[ ↑ ] Home</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ SECURE CHANNELS ]</div>
+          <div class="site-header__actions" style="margin-top: var(--space-xs);">
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact"><span>EMAIL TRANSMISSION</span></a>
+            <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin"><span>LINKEDIN</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div>&copy; 2026 AYLİN ASLI ALTINKILIÇ. ALL RIGHTS RESERVED.</div>
+        <div>[ ARCHITECTURE AND WEBSITE: DESIGNED // VIBE CODED BY ME ]</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/site.js"></script>
+</body>
+</html>
