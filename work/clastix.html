@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clastix // Enterprise Kubernetes Website // Aylin Aslı Altınkılıç</title>
+  <meta name="description" content="Sole designer of clastix.io: every page, product UI for the kMetal platform before it had an interface, and the component library the site is built from. Live component explorer.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css?v=5">
+  <link rel="stylesheet" href="../css/reset.css?v=5">
+  <link rel="stylesheet" href="../css/layout.css?v=5">
+  <link rel="stylesheet" href="../css/components/button.css?v=5">
+  <link rel="stylesheet" href="../css/components/nav.css?v=5">
+  <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
+  <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <link rel="stylesheet" href="../css/components/component-explorer.css?v=2">
+  <link rel="stylesheet" href="../css/components/roi-calculator.css?v=1">
+</head>
+<body>
+  <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
+  <div class="site-layout">
+    <header class="site-header" role="banner">
+      <div class="site-header__container">
+        <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+          <div class="brand__name-group">
+            <span class="brand__title">
+              <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+            </span>
+          </div>
+          <span class="brand__role">
+            <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+          </span>
+        </a>
+        <nav class="site-nav" role="navigation" aria-label="Main Navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a href="../index.html#work" class="site-nav__link site-nav__link--active" aria-current="page">
+                <span class="site-nav__bracket">[</span>01 // WORK<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#lab" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>02 // RESUME<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#specs" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>03 // SPECS<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>04 // CONTACT<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--sm" aria-label="View LinkedIn Profile">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+          <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--sm" aria-label="Send direct message">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-btn__bracket" aria-hidden="true">[</span>
+          <span class="hamburger-btn__icon" aria-hidden="true">
+            <span class="hamburger-btn__line hamburger-btn__line--top"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--mid"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--bot"></span>
+          </span>
+          <span class="hamburger-btn__label">MENU</span>
+          <span class="hamburger-btn__bracket" aria-hidden="true">]</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
+      <div class="mobile-nav__overlay">
+        <div class="mobile-nav__topbar">
+          <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+            <div class="brand__name-group">
+              <span class="brand__title"><span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span></span>
+            </div>
+            <span class="brand__role"><span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span></span>
+          </a>
+          <button type="button" class="mobile-nav__close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+            <span class="mobile-nav__close-bracket">[</span>
+            <span class="mobile-nav__close-icon" aria-hidden="true">&times;</span>
+            <span class="mobile-nav__close-text">CLOSE</span>
+            <span class="mobile-nav__close-bracket">]</span>
+          </button>
+        </div>
+        <div class="mobile-nav__content">
+          <div class="mobile-nav__section-header">
+            <span class="mobile-nav__section-tag">// DIRECTORY NAVIGATION</span>
+            <span class="mobile-nav__section-line"></span>
+          </div>
+          <nav class="mobile-nav__nav" role="navigation" aria-label="Mobile Navigation">
+            <ul class="mobile-nav__list">
+              <li class="mobile-nav__item">
+                <a href="../index.html#work" class="mobile-nav__link site-nav__link--active" data-nav-target="#work">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">01 //</span>
+                  <span class="mobile-nav__link-title">WORK</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#lab" class="mobile-nav__link" data-nav-target="#lab">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">02 //</span>
+                  <span class="mobile-nav__link-title">RESUME</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#specs" class="mobile-nav__link" data-nav-target="#specs">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">03 //</span>
+                  <span class="mobile-nav__link-title">SPECS</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#contact" class="mobile-nav__link" data-nav-target="#contact">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">04 //</span>
+                  <span class="mobile-nav__link-title">CONTACT</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mobile-nav__footer">
+          <div class="mobile-nav__status"></div>
+          <div class="mobile-nav__protocol">[ MILANO - VARESE // ITALY]</div>
+        </div>
+      </div>
+    </div>
+
+    <main class="site-main site-main--case" id="main-content" role="main">
+      <article class="case-study">
+        <nav class="case-study__crumb" aria-label="Breadcrumb">
+          <a href="../index.html">[ HOME ]</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">[ 01 // WORK ]</a>
+          <span aria-hidden="true">/</span>
+          <span>[ PRJ_07 // B2B WEBSITE &amp; DESIGN SYSTEM ]</span>
+        </nav>
+
+        <header class="case-study__hero">
+          <p class="case-study__kicker">[ PRJ_07 // B2B WEBSITE &amp; DESIGN SYSTEM // CLIENT WORK ]</p>
+          <h1 class="case-study__title">Clastix // Enterprise Kubernetes website</h1>
+          <p class="case-study__lede">Clastix builds Kubernetes infrastructure for platform teams, with Mistral AI, Fastweb and NVIDIA on its customer wall. As the sole designer, I redesigned every page of clastix.io, designed the product screens for a platform that had no interface yet, and built the component library the whole site is assembled from. Live since September 2026.</p>
+          <div class="case-study__tags">
+            <span class="behance-tag">B2B SaaS</span>
+            <span class="behance-tag">Developer Tools</span>
+            <span class="behance-tag">Information Architecture</span>
+            <span class="behance-tag">Product UI</span>
+            <span class="behance-tag">Design Systems</span>
+            <span class="behance-tag">Shipped</span>
+          </div>
+          <div class="case-study__actions">
+            <a href="../index.html#work" class="btn btn--ghost">[ ← BACK TO WORK ]</a>
+            <a href="https://clastix.io" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ VISIT LIVE SITE ↗ ]</a>
+            <a href="#cx-system" class="btn btn--ghost">[ EXPLORE THE COMPONENTS ↓ ]</a>
+            <a href="#cx-roi" class="btn btn--ghost">[ TRY THE ROI CALCULATOR ↓ ]</a>
+          </div>
+        </header>
+
+        <div class="case-study__meta">
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Role</span><span class="case-study__meta-val">Sole UI/UX Designer</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Client</span><span class="case-study__meta-val">Clastix, Naples</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Timeline</span><span class="case-study__meta-val">Jul – Sep 2026</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Team</span><span class="case-study__meta-val">Michelle (copy), Nairi (frontend)</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Scope</span><span class="case-study__meta-val">All pages, product UI, library</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Status</span><span class="case-study__meta-val">Live</span></div>
+        </div>
+
+        <div class="case-study__body">
+          <section aria-labelledby="cx-brief">
+            <p class="case-study__section-title">[ 01 // BRIEF ]</p>
+            <h2 id="cx-brief">Three products, one story missing</h2>
+            <p>Clastix grew out of two open-source projects: Kamaji, for hosted Kubernetes control planes, and Capsule, for multi-tenancy. It was now launching kMetal, an enterprise platform that combines both on the bare metal and GPUs a company already owns. The site had to sell kMetal to platform, AI and service-provider teams without losing the open-source community that found Clastix through GitHub.</p>
+            <p>The audience is technical and sceptical. A platform engineer will close the tab at the first vague claim, while the person signing the contract needs cost, risk and proof. Every page had to work for both.</p>
+          </section>
+
+          <section aria-labelledby="cx-ia">
+            <p class="case-study__section-title">[ 02 // STRUCTURE ]</p>
+            <h2 id="cx-ia">An information architecture for engineers and buyers</h2>
+            <ul class="case-study__list">
+              <li><strong>Offerings with a sentence each.</strong> The mega-menu gives every product and resource a one-line description (“Kamaji: hosted control planes”), so nobody has to know the product names before they arrive.</li>
+              <li><strong>Problem before product.</strong> With Michelle’s copy, the homepage names three costs teams already feel (idle control planes, hypervisor licences, a DIY stack of fifteen tools) before kMetal appears as the answer.</li>
+              <li><strong>A path from free to enterprise.</strong> One section lets a visitor start with open-source Kamaji, add paid support, then move to kMetal. The open-source audience isn’t pushed away; it becomes the top of the funnel.</li>
+              <li><strong>Proof for the buyer.</strong> Customer logos, quotes with names and titles, an ROI calculator, docs, and a resource hub sit one click from any page.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="cx-product">
+            <p class="case-study__section-title">[ 03 // PRODUCT UI ]</p>
+            <h2 id="cx-product">Designing a console before it existed</h2>
+            <p>kMetal had no interface I could screenshot, but a platform site without product shots reads as vapourware. So I designed the screens myself: a namespace view with its Deployments, Jobs and DaemonSets, resource cards, a quota card, a table of tenant VPCs, and a twelve-month traffic chart.</p>
+            <p>They had to survive the scrutiny of people who run Kubernetes every day. That meant real object names, plausible subnets and IP ranges, honest status states, and numbers that add up. The panels now carry the homepage’s four promises (faster, leaner, centralised, reliable) and double as a first vision of what the product could look like.</p>
+          </section>
+
+          <section aria-labelledby="cx-hero">
+            <p class="case-study__section-title">[ 04 // VISUAL STORY ]</p>
+            <h2 id="cx-hero">Turning an illustration into an explanation</h2>
+            <p>The homepage hero began as a flat vector illustration by Clastix’s previous graphic designer. We split it into layers (server racks, data-centre floor, three tenant platforms, floating management screens, a glow) so the picture explains the product: separate, isolated tenants running on one shared base of hardware you own.</p>
+          </section>
+        </div>
+
+        <div class="case-study__body" id="cx-system">
+          <section aria-labelledby="cx-lib">
+            <p class="case-study__section-title">[ 05 // DESIGN SYSTEM ]</p>
+            <h2 id="cx-lib">One library behind every page</h2>
+            <p>I built the website’s full component library: brand tokens first, then components, then page sections. Every page is assembled from it, which is how one designer could cover the whole site in three months, and why Nairi received a system rather than a stack of one-off screens.</p>
+            <ul class="case-study__list">
+              <li><strong>A proven foundation, rebranded.</strong> I started from the Untitled UI kit and Tailwind v4.2 colours, so tokens map one-to-one to code, then replaced the brand layer with four Clastix scales: Dark Blue, Magenta, Secondary Blue and Gray.</li>
+              <li><strong>One job per colour.</strong> Magenta is for action, Dark Blue for structure, and Tailwind red, yellow and green only for error, warning and success. WCAG contrast is checked on every swatch.</li>
+              <li><strong>States as part of the component.</strong> Every button exists in two hierarchies, five sizes and five states (default, hover, focus, disabled, submitting), with an icon-only form. Cards and tables have loading, empty and error designed alongside the default.</li>
+              <li><strong>Built to reflow.</strong> Data-dense parts like tables have a defined narrow layout, not just a smaller one.</li>
+            </ul>
+          </section>
+
+          <div class="cx-scales" aria-label="Clastix brand colour scales with WCAG contrast of the label text">
+            <div class="cx-scale"><span class="cx-scale__name">Brand Dark Blue</span><div class="cx-scale__row">
+              <div class="cx-sw" style="background:#E6E6F2;color:#111827" title="Brand Dark Blue 50 #E6E6F2: 14.33:1"><b>50</b><span>AAA 14.3</span></div>
+              <div class="cx-sw" style="background:#CCCCE6;color:#111827" title="Brand Dark Blue 100 #CCCCE6: 11.28:1"><b>100</b><span>AAA 11.3</span></div>
+              <div class="cx-sw" style="background:#9999CC;color:#111827" title="Brand Dark Blue 200 #9999CC: 6.57:1"><b>200</b><span>AA 6.6</span></div>
+              <div class="cx-sw" style="background:#6666B3;color:#FFFFFF" title="Brand Dark Blue 300 #6666B3: 5.10:1"><b>300</b><span>AA 5.1</span></div>
+              <div class="cx-sw" style="background:#333399;color:#FFFFFF" title="Brand Dark Blue 400 #333399: 10.12:1"><b>400</b><span>AAA 10.1</span></div>
+              <div class="cx-sw" style="background:#000080;color:#FFFFFF" title="Brand Dark Blue 500 #000080: 16.01:1"><b>500</b><span>AAA 16.0</span></div>
+              <div class="cx-sw" style="background:#000066;color:#FFFFFF" title="Brand Dark Blue 600 #000066: 17.62:1"><b>600</b><span>AAA 17.6</span></div>
+              <div class="cx-sw" style="background:#00004D;color:#FFFFFF" title="Brand Dark Blue 700 #00004D: 18.97:1"><b>700</b><span>AAA 19.0</span></div>
+              <div class="cx-sw" style="background:#000033;color:#FFFFFF" title="Brand Dark Blue 800 #000033: 20.04:1"><b>800</b><span>AAA 20.0</span></div>
+            </div></div>
+            <div class="cx-scale"><span class="cx-scale__name">Brand Magenta</span><div class="cx-scale__row">
+              <div class="cx-sw" style="background:#FBE8EE;color:#111827" title="Brand Magenta 50 #FBE8EE: 15.10:1"><b>50</b><span>AAA 15.1</span></div>
+              <div class="cx-sw" style="background:#F7D2DD;color:#111827" title="Brand Magenta 100 #F7D2DD: 12.86:1"><b>100</b><span>AAA 12.9</span></div>
+              <div class="cx-sw" style="background:#EFA5BB;color:#111827" title="Brand Magenta 200 #EFA5BB: 9.10:1"><b>200</b><span>AAA 9.1</span></div>
+              <div class="cx-sw" style="background:#E77999;color:#111827" title="Brand Magenta 300 #E77999: 6.41:1"><b>300</b><span>AA 6.4</span></div>
+              <div class="cx-sw" style="background:#E04C78;color:#111827" title="Brand Magenta 400 #E04C78: 4.62:1"><b>400</b><span>AA 4.6</span></div>
+              <div class="cx-sw" style="background:#D81D56;color:#FFFFFF" title="Brand Magenta 500 #D81D56: 4.96:1"><b>500</b><span>AA 5.0</span></div>
+              <div class="cx-sw" style="background:#AD1745;color:#FFFFFF" title="Brand Magenta 600 #AD1745: 7.03:1"><b>600</b><span>AAA 7.0</span></div>
+              <div class="cx-sw" style="background:#821134;color:#FFFFFF" title="Brand Magenta 700 #821134: 10.10:1"><b>700</b><span>AAA 10.1</span></div>
+              <div class="cx-sw" style="background:#560C22;color:#FFFFFF" title="Brand Magenta 800 #560C22: 14.27:1"><b>800</b><span>AAA 14.3</span></div>
+            </div></div>
+            <div class="cx-scale"><span class="cx-scale__name">Brand Secondary Blue</span><div class="cx-scale__row">
+              <div class="cx-sw" style="background:#EEF3F7;color:#111827" title="Brand Secondary Blue 50 #EEF3F7: 15.88:1"><b>50</b><span>AAA 15.9</span></div>
+              <div class="cx-sw" style="background:#DDE6EE;color:#111827" title="Brand Secondary Blue 100 #DDE6EE: 14.05:1"><b>100</b><span>AAA 14.0</span></div>
+              <div class="cx-sw" style="background:#BBCDDE;color:#111827" title="Brand Secondary Blue 200 #BBCDDE: 10.90:1"><b>200</b><span>AAA 10.9</span></div>
+              <div class="cx-sw" style="background:#99B4CD;color:#111827" title="Brand Secondary Blue 300 #99B4CD: 8.25:1"><b>300</b><span>AAA 8.2</span></div>
+              <div class="cx-sw" style="background:#779BBD;color:#111827" title="Brand Secondary Blue 400 #779BBD: 6.09:1"><b>400</b><span>AA 6.1</span></div>
+              <div class="cx-sw" style="background:#5582AA;color:#111827" title="Brand Secondary Blue 500 #5582AA: 4.36:1"><b>500</b><span>AA18 4.4</span></div>
+              <div class="cx-sw" style="background:#44688B;color:#FFFFFF" title="Brand Secondary Blue 600 #44688B: 5.84:1"><b>600</b><span>AA 5.8</span></div>
+              <div class="cx-sw" style="background:#334E66;color:#FFFFFF" title="Brand Secondary Blue 700 #334E66: 8.67:1"><b>700</b><span>AAA 8.7</span></div>
+              <div class="cx-sw" style="background:#223444;color:#FFFFFF" title="Brand Secondary Blue 800 #223444: 12.78:1"><b>800</b><span>AAA 12.8</span></div>
+            </div></div>
+            <div class="cx-scale"><span class="cx-scale__name">Brand Gray</span><div class="cx-scale__row">
+              <div class="cx-sw" style="background:#FBFBFB;color:#111827" title="Brand Gray 50 #FBFBFB: 17.14:1"><b>50</b><span>AAA 17.1</span></div>
+              <div class="cx-sw" style="background:#F8F8F8;color:#111827" title="Brand Gray 100 #F8F8F8: 16.70:1"><b>100</b><span>AAA 16.7</span></div>
+              <div class="cx-sw" style="background:#F1F1F1;color:#111827" title="Brand Gray 200 #F1F1F1: 15.71:1"><b>200</b><span>AAA 15.7</span></div>
+              <div class="cx-sw" style="background:#E9EAEA;color:#111827" title="Brand Gray 300 #E9EAEA: 14.72:1"><b>300</b><span>AAA 14.7</span></div>
+              <div class="cx-sw" style="background:#E2E3E2;color:#111827" title="Brand Gray 400 #E2E3E2: 13.79:1"><b>400</b><span>AAA 13.8</span></div>
+              <div class="cx-sw" style="background:#DBDCDB;color:#111827" title="Brand Gray 500 #DBDCDB: 12.90:1"><b>500</b><span>AAA 12.9</span></div>
+              <div class="cx-sw" style="background:#AFB0AF;color:#111827" title="Brand Gray 600 #AFB0AF: 8.15:1"><b>600</b><span>AAA 8.2</span></div>
+              <div class="cx-sw" style="background:#838483;color:#111827" title="Brand Gray 700 #838483: 4.72:1"><b>700</b><span>AA 4.7</span></div>
+              <div class="cx-sw" style="background:#585858;color:#FFFFFF" title="Brand Gray 800 #585858: 7.11:1"><b>800</b><span>AAA 7.1</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <figure class="cx-explorer" data-cx-explorer aria-labelledby="cx-explorer-cap">
+          <div class="cx-explorer__toolbar" role="toolbar" aria-label="Component explorer controls">
+            <div class="cx-explorer__group" role="group" aria-labelledby="cx-g1">
+              <span class="cx-explorer__label" id="cx-g1">Component</span>
+              <div class="cx-explorer__options">
+                <button type="button" class="cx-chip" data-cx-component="quota" aria-pressed="true">QUOTA CARD</button>
+                <button type="button" class="cx-chip" data-cx-component="table" aria-pressed="false">VPC TABLE</button>
+                <button type="button" class="cx-chip" data-cx-component="button" aria-pressed="false">BUTTON</button>
+              </div>
+            </div>
+            <div class="cx-explorer__group" role="group" aria-labelledby="cx-g2">
+              <span class="cx-explorer__label" id="cx-g2">State</span>
+              <div class="cx-explorer__options" data-cx-states></div>
+            </div>
+            <div class="cx-explorer__group" role="group" aria-labelledby="cx-g3">
+              <span class="cx-explorer__label" id="cx-g3">Theme</span>
+              <div class="cx-explorer__options">
+                <button type="button" class="cx-chip" data-cx-theme="light" aria-pressed="true">LIGHT</button>
+                <button type="button" class="cx-chip" data-cx-theme="dark" aria-pressed="false">DARK</button>
+              </div>
+            </div>
+            <div class="cx-explorer__group" role="group" aria-labelledby="cx-g4">
+              <span class="cx-explorer__label" id="cx-g4">Width</span>
+              <div class="cx-explorer__options">
+                <button type="button" class="cx-chip" data-cx-width="desktop" aria-pressed="true">640</button>
+                <button type="button" class="cx-chip" data-cx-width="mobile" aria-pressed="false">360</button>
+              </div>
+            </div>
+            <div class="cx-explorer__group" role="group" aria-labelledby="cx-g5">
+              <span class="cx-explorer__label" id="cx-g5">Tokens</span>
+              <div class="cx-explorer__options">
+                <button type="button" class="cx-chip cx-chip--inspect" data-cx-inspect aria-pressed="false">INSPECT</button>
+              </div>
+            </div>
+          </div>
+          <div class="cx-explorer__stage">
+            <div class="cx-canvas" data-theme="light" data-width="desktop" data-inspect="false" aria-live="polite"></div>
+          </div>
+          <figcaption class="cx-explorer__bar" id="cx-explorer-cap">
+            <span>[ LIVE REBUILD // SWITCH STATE, THEME AND WIDTH, OR INSPECT THE TOKENS ]</span>
+            <code class="cx-explorer__readout"></code>
+          </figcaption>
+        </figure>
+        <p class="case-study__caption" style="border:0;padding:0;">Rebuilt in HTML, CSS and JS for this page with the library’s own tokens and button specs. Data is fictional; the original library files stay with the client.</p>
+
+        <div class="case-study__body" id="cx-roi">
+          <section aria-labelledby="cx-roi-title">
+            <p class="case-study__section-title">[ 06 // INTERACTIVE TOOL ]</p>
+            <h2 id="cx-roi-title">An ROI calculator that makes the argument personal</h2>
+            <p>The homepage says control planes on dedicated servers are a hidden tax. The Kamaji ROI calculator puts a number on that tax for each visitor: how many clusters they run and what a server costs them. I designed the page around one idea: the visitor should see the result change as they move a single slider, before they touch any advanced setting.</p>
+            <ul class="case-study__list">
+              <li><strong>One input first.</strong> The number of clusters is a slider with the value shown large. Every cost field has a sensible default, so the first result appears without typing anything.</li>
+              <li><strong>The answer before the breakdown.</strong> One-year savings lead, split into one-off hardware savings and recurring savings, then the server count.</li>
+              <li><strong>Advanced inputs on request.</strong> Power, cooling (PUE) and rack space sit behind a toggle, for the buyer who needs the datacentre case.</li>
+              <li><strong>A picture of the claim.</strong> “300 servers become 3” is easy to doubt as a sentence and hard to doubt as a grid.</li>
+            </ul>
+            <p>Below is a working rebuild using the same model as the live calculator. Try 300 clusters, or set VMs per host to 1 for dedicated hardware.</p>
+          </section>
+        </div>
+
+        <figure class="roi__frame" aria-labelledby="cx-roi-cap">
+          <div class="roi__stage">
+            <div class="cx-canvas roi" data-theme="dark" data-roi>
+              <div class="roi__head">
+                <h3 class="roi__title">Stop paying for control-plane servers you don’t need.</h3>
+                <p class="roi__sub">Compare dedicated control-plane nodes with hosted control planes running as HA pods on a shared Kamaji cluster.</p>
+              </div>
+
+              <div class="roi__grid">
+                <div class="roi__inputs">
+                  <div class="roi-field">
+                    <div class="roi-field__top">
+                      <label class="roi-field__label" for="roi-clusters">Number of clusters</label>
+                      <span class="roi-field__big" data-roi-clusters aria-hidden="true">100</span>
+                    </div>
+                    <input class="roi-range" id="roi-clusters" type="range" min="10" max="300" step="1" value="100">
+                    <div class="roi-range__scale" aria-hidden="true"><span>10</span><span>300</span></div>
+                  </div>
+
+                  <div class="roi__pair">
+                    <div class="roi-field">
+                      <label class="roi-field__label" for="roi-vm">Cost per VM / year</label>
+                      <div class="roi-input"><span class="roi-input__affix">$</span><input id="roi-vm" type="number" inputmode="decimal" min="0" step="100" value="3000"></div>
+                      <span class="roi-field__error">Enter 0 or more</span>
+                    </div>
+                    <div class="roi-field">
+                      <label class="roi-field__label" for="roi-host">Bare-metal host / year</label>
+                      <div class="roi-input"><span class="roi-input__affix">$</span><input id="roi-host" type="number" inputmode="decimal" min="0" step="500" value="8000"></div>
+                      <span class="roi-field__error">Enter 0 or more</span>
+                    </div>
+                  </div>
+
+                  <div class="roi-field">
+                    <label class="roi-field__label" for="roi-perhost">Control-plane VMs per physical host</label>
+                    <div class="roi-input"><input id="roi-perhost" type="number" inputmode="numeric" min="1" step="1" value="8" aria-describedby="roi-perhost-hint"><span class="roi-input__affix roi-input__affix--end">VMs</span></div>
+                    <span class="roi-field__hint" id="roi-perhost-hint">Set to 1 for dedicated hosts.</span>
+                    <span class="roi-field__error">Enter 1 or more</span>
+                  </div>
+
+                  <button type="button" class="roi-switch" role="switch" aria-checked="false" data-roi-power>
+                    <span class="roi-switch__track" aria-hidden="true"></span>
+                    Show space &amp; power savings
+                  </button>
+
+                  <div class="roi__more" hidden>
+                    <div class="roi__pair">
+                      <div class="roi-field">
+                        <label class="roi-field__label" for="roi-watts">Power per server</label>
+                        <div class="roi-input"><input id="roi-watts" type="number" inputmode="numeric" min="0" step="10" value="350"><span class="roi-input__affix roi-input__affix--end">W</span></div>
+                        <span class="roi-field__error">Enter 0 or more</span>
+                      </div>
+                      <div class="roi-field">
+                        <label class="roi-field__label" for="roi-pue">Cooling (PUE)</label>
+                        <div class="roi-input"><input id="roi-pue" type="number" inputmode="decimal" min="1" step="0.1" value="1.5"><span class="roi-input__affix roi-input__affix--end">×</span></div>
+                        <span class="roi-field__error">Enter 1.0 or more</span>
+                      </div>
+                    </div>
+                    <div class="roi-field">
+                      <label class="roi-field__label" for="roi-u">Rack space per server</label>
+                      <div class="roi-input"><input id="roi-u" type="number" inputmode="decimal" min="0" step="1" value="1"><span class="roi-input__affix roi-input__affix--end">U</span></div>
+                      <span class="roi-field__error">Enter 0 or more</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="roi__results" aria-live="polite">
+                  <p class="roi__invalid" role="alert">Fix the highlighted field to update the estimate.</p>
+
+                  <div class="roi-hero">
+                    <span class="roi-hero__label">One-year estimated savings</span>
+                    <span class="roi-hero__value" data-out="total">$0</span>
+                    <div class="roi-hero__split">
+                      <div><div class="roi-hero__k">Hardware (one-off)</div><div class="roi-hero__v" data-out="hardware">$0</div><div class="roi-hero__note" data-out="hardware-note"></div></div>
+                      <div><div class="roi-hero__k">Recurring (per year)</div><div class="roi-hero__v" data-out="recurring">$0</div><div class="roi-hero__note" data-out="recurring-note"></div></div>
+                    </div>
+                  </div>
+
+                  <div class="roi-stats">
+                    <div class="roi-stat roi-stat--accent"><div class="roi-stat__v" data-out="pct">0%</div><div class="roi-stat__k">fewer servers</div></div>
+                    <div class="roi-stat"><div class="roi-stat__v" data-out="before">0</div><div class="roi-stat__k">servers before</div></div>
+                    <div class="roi-stat"><div class="roi-stat__v" data-out="after">0</div><div class="roi-stat__k">with Kamaji</div></div>
+                  </div>
+
+                  <div class="roi-servers">
+                    <div class="roi-servers__head">
+                      <strong data-out="dots-label">Before</strong>
+                      <div class="roi-seg" role="group" aria-label="Server view">
+                        <button type="button" data-roi-view="before" aria-pressed="true">Before</button>
+                        <button type="button" data-roi-view="after" aria-pressed="false">After Kamaji</button>
+                      </div>
+                    </div>
+                    <div class="roi-dots" role="img" aria-label="Each square is one control-plane server"></div>
+                    <div class="roi-servers__legend">
+                      <span><i style="background:var(--cx-magenta-500)"></i><span data-out="kept"></span></span>
+                      <span><i class="roi-legend-gone"></i><span data-out="gone"></span></span>
+                    </div>
+                  </div>
+
+                  <div class="roi-stats roi-power" hidden>
+                    <div class="roi-stat"><div class="roi-stat__v" data-out="kw">0 kW</div><div class="roi-stat__k">power saved</div></div>
+                    <div class="roi-stat"><div class="roi-stat__v" data-out="kwh">0 kWh</div><div class="roi-stat__k">electricity / year, incl. cooling</div></div>
+                    <div class="roi-stat"><div class="roi-stat__v" data-out="rack">0U</div><div class="roi-stat__k" data-out="rack-note">rack space freed</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="roi__foot">Directional estimate. Assumes 3 HA control-plane nodes per cluster and a shared Kamaji management cluster of at least 3 servers (about 106 clusters per 3 servers).</p>
+            </div>
+          </div>
+          <figcaption class="cx-explorer__bar" id="cx-roi-cap">
+            <span>[ LIVE REBUILD // KAMAJI ROI CALCULATOR ]</span>
+            <a href="https://clastix.io/kamaji-roi-calculator/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ OPEN THE LIVE ONE ↗ ]</a>
+          </figcaption>
+        </figure>
+        <p class="case-study__caption" style="border:0;padding:0;">Rebuilt for this page with the same cost model as clastix.io. The savings figures are Clastix’s product estimates, not design outcomes.</p>
+
+        <div class="case-study__body">
+          <section aria-labelledby="cx-handoff">
+            <p class="case-study__section-title">[ 07 // DELIVERY ]</p>
+            <h2 id="cx-handoff">From library to live site</h2>
+            <p>Michelle wrote the copy and Nairi built the site in Astro, working from the same components, tokens and states. Because the library already answered most questions (spacing, breakpoints, what a table does on a phone), handoff was about details rather than missing screens. The site went live in September 2026.</p>
+          </section>
+
+          <section aria-labelledby="cx-next">
+            <p class="case-study__section-title">[ 08 // REFLECTION ]</p>
+            <h2 id="cx-next">What I’d do next</h2>
+            <ul class="case-study__list">
+              <li><strong>Measure the funnel.</strong> Track demo requests (“Talk to us”) per page and how many visitors move from Kamaji pages to kMetal.</li>
+              <li><strong>Test the console with engineers.</strong> Put the kMetal screens in front of five platform engineers and turn the mockups into a product spec.</li>
+              <li><strong>Publish the library.</strong> Document the components with usage rules, so the site can grow without a designer in every change.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Screenshots: export from the live site or your Figma file and save them with these names. Missing files hide themselves. -->
+        <section class="cx-gallery" aria-label="Screens from clastix.io">
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/clastix/01.jpg" alt="Clastix homepage hero: isolated tenant platforms floating above a data centre of server racks" loading="lazy" onerror="this.closest('figure').hidden=true">
+            <figcaption class="case-study__caption">[ 01 // HOMEPAGE: THE LAYERED HERO ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/clastix/02.jpg" alt="Offerings mega-menu listing kMetal, Kamaji, Capsule and Clastix Services, each with a one-line description" loading="lazy" onerror="this.closest('figure').hidden=true">
+            <figcaption class="case-study__caption">[ 02 // OFFERINGS MENU ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/clastix/03.jpg" alt="kMetal product panels: namespace view, quota card, tenant VPC table and traffic chart" loading="lazy" onerror="this.closest('figure').hidden=true">
+            <figcaption class="case-study__caption">[ 03 // KMETAL CONSOLE PANELS ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/clastix/04.jpg" alt="Component library overview with tokens, buttons, cards and page sections" loading="lazy" onerror="this.closest('figure').hidden=true">
+            <figcaption class="case-study__caption">[ 04 // COMPONENT LIBRARY ]</figcaption>
+          </figure>
+        </section>
+
+        <p class="case-study__caption" style="border:0;padding:0;">Client work for Clastix SRL, shown from the public website. Clastix names and brand colours belong to Clastix; source files are not shared.</p>
+
+        <nav class="case-study__pager" aria-label="Adjacent case studies">
+          <span></span>
+          <a class="case-study__pager-link case-study__pager-link--next" href="consegna-chiara.html">
+            <span class="case-study__pager-label">[ NEXT → ]</span>
+            <span class="case-study__pager-title">Consegna Chiara // Esselunga</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="site-footer__container">
+        <div class="site-footer__col">
+          <div class="site-footer__brand-title">[ AYLİN ASLI ALTINKILIÇ ]</div>
+          <p class="site-footer__text">Specializing in interaction design, tangible interactions, physical prototyping, and creative front-end architecture.</p>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ DIRECTORY INDEX ]</div>
+          <ul class="site-footer__list">
+            <li><a href="../index.html#work" class="site-footer__link">[ 01 ] Selected Portfolio</a></li>
+            <li><a href="../index.html#lab" class="site-footer__link">[ 02 ] Work Experience</a></li>
+            <li><a href="../index.html#specs" class="site-footer__link">[ 03 ] Certifications</a></li>
+            <li><a href="../index.html" class="site-footer__link">[ ↑ ] Home</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ SECURE CHANNELS ]</div>
+          <div class="site-header__actions" style="margin-top: var(--space-xs);">
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact"><span>EMAIL TRANSMISSION</span></a>
+            <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin"><span>LINKEDIN</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div>&copy; 2026 AYLİN ASLI ALTINKILIÇ. ALL RIGHTS RESERVED.</div>
+        <div>[ ARCHITECTURE AND WEBSITE: DESIGNED // VIBE CODED BY ME ]</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/site.js"></script>
+  <script src="../js/component-explorer.js?v=2"></script>
+  <script src="../js/roi-calculator.js?v=1"></script>
+</body>
+</html>
