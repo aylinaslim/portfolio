@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consegna chiara // Esselunga Concept // Aylin Aslı Altınkılıç</title>
+  <meta name="description" content="Unofficial Esselunga concept: grocery substitutions set once, a doorstep bag count, and missing-item claims refunded to card. Live bilingual prototype, WCAG 2.0 AA.">
+  <meta name="theme-color" content="#09090B">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/variables.css?v=5">
+  <link rel="stylesheet" href="../css/reset.css?v=5">
+  <link rel="stylesheet" href="../css/layout.css?v=5">
+  <link rel="stylesheet" href="../css/components/button.css?v=5">
+  <link rel="stylesheet" href="../css/components/nav.css?v=5">
+  <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
+  <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <script src="../js/lang-toggle.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
+  <div class="site-layout">
+    <header class="site-header" role="banner">
+      <div class="site-header__container">
+        <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+          <div class="brand__name-group">
+            <span class="brand__title">
+              <span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span>
+            </span>
+          </div>
+          <span class="brand__role">
+            <span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span>
+          </span>
+        </a>
+        <nav class="site-nav" role="navigation" aria-label="Main Navigation">
+          <ul class="site-nav__list">
+            <li>
+              <a href="../index.html#work" class="site-nav__link site-nav__link--active" aria-current="page">
+                <span class="site-nav__bracket">[</span>01 // WORK<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#lab" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>02 // RESUME<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="../index.html#specs" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>03 // SPECS<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="site-nav__link">
+                <span class="site-nav__bracket">[</span>04 // CONTACT<span class="site-nav__bracket">]</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin btn--sm" aria-label="View LinkedIn Profile">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9m1.39 9.74v-8.37H5.07v8.37h2.78z"/></svg>
+            <span>LINKEDIN</span>
+          </a>
+          <a href="mailto:designaylina@gmail.com" class="btn btn--contact btn--sm" aria-label="Send direct message">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>CONTACT</span>
+          </a>
+        </div>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-btn__bracket" aria-hidden="true">[</span>
+          <span class="hamburger-btn__icon" aria-hidden="true">
+            <span class="hamburger-btn__line hamburger-btn__line--top"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--mid"></span>
+            <span class="hamburger-btn__line hamburger-btn__line--bot"></span>
+          </span>
+          <span class="hamburger-btn__label">MENU</span>
+          <span class="hamburger-btn__bracket" aria-hidden="true">]</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
+      <div class="mobile-nav__overlay">
+        <div class="mobile-nav__topbar">
+          <a href="../index.html" class="brand" aria-label="Aylin Aslı Altınkılıç - Home">
+            <div class="brand__name-group">
+              <span class="brand__title"><span class="brand__bracket">[</span>AYLİN ASLI ALTINKILIÇ<span class="brand__bracket">]</span></span>
+            </div>
+            <span class="brand__role"><span class="brand__bracket">[</span>UX/UI &amp; INTERACTION DESIGNER<span class="brand__bracket">]</span></span>
+          </a>
+          <button type="button" class="mobile-nav__close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+            <span class="mobile-nav__close-bracket">[</span>
+            <span class="mobile-nav__close-icon" aria-hidden="true">&times;</span>
+            <span class="mobile-nav__close-text">CLOSE</span>
+            <span class="mobile-nav__close-bracket">]</span>
+          </button>
+        </div>
+        <div class="mobile-nav__content">
+          <div class="mobile-nav__section-header">
+            <span class="mobile-nav__section-tag">// DIRECTORY NAVIGATION</span>
+            <span class="mobile-nav__section-line"></span>
+          </div>
+          <nav class="mobile-nav__nav" role="navigation" aria-label="Mobile Navigation">
+            <ul class="mobile-nav__list">
+              <li class="mobile-nav__item">
+                <a href="../index.html#work" class="mobile-nav__link site-nav__link--active" data-nav-target="#work">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">01 //</span>
+                  <span class="mobile-nav__link-title">WORK</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#lab" class="mobile-nav__link" data-nav-target="#lab">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">02 //</span>
+                  <span class="mobile-nav__link-title">RESUME</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="../index.html#specs" class="mobile-nav__link" data-nav-target="#specs">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">03 //</span>
+                  <span class="mobile-nav__link-title">SPECS</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+              <li class="mobile-nav__item">
+                <a href="#contact" class="mobile-nav__link" data-nav-target="#contact">
+                  <span class="mobile-nav__link-bracket">[</span>
+                  <span class="mobile-nav__link-code">04 //</span>
+                  <span class="mobile-nav__link-title">CONTACT</span>
+                  <span class="mobile-nav__link-bracket">]</span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div class="mobile-nav__footer">
+          <div class="mobile-nav__status"></div>
+          <div class="mobile-nav__protocol">[ MILANO - VARESE // ITALY]</div>
+        </div>
+      </div>
+    </div>
+
+    <main class="site-main site-main--case" id="main-content" role="main">
+      <article class="case-study">
+        <nav class="case-study__crumb" aria-label="Breadcrumb">
+          <a href="../index.html">[ HOME ]</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#work">[ 01 // WORK ]</a>
+          <span aria-hidden="true">/</span>
+          <span>[ PRJ_06 // RETAIL &amp; SERVICE DESIGN ]</span>
+        </nav>
+
+        <header class="case-study__hero">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <p class="case-study__kicker">[ PRJ_06 // RETAIL &amp; SERVICE DESIGN ]</p>
+            <div class="lang-toggle" role="group" aria-label="Language / Lingua">
+              <span aria-hidden="true">[</span>
+              <button type="button" class="lang-toggle__btn" data-set-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-toggle__btn" data-set-lang="it" aria-pressed="false">IT</button>
+              <span aria-hidden="true">]</span>
+            </div>
+          </div>
+          <h1 class="case-study__title">Consegna chiara // Esselunga Concept</h1>
+          <p class="case-study__lede" data-l="en">An unofficial concept for Esselunga’s online grocery delivery: substitutions you set once, a doorstep check while the driver is still there, and a missing-item claim that ends in a card refund instead of an online-only voucher. Researched, designed and built as a live, bilingual prototype.</p>
+          <p class="case-study__lede" data-l="it">Un concept non ufficiale per la spesa online di Esselunga: sostituzioni decise una volta sola, un controllo alla porta finché il corriere è ancora lì e una segnalazione dei prodotti mancanti che si chiude con un rimborso sulla carta, non con un buono valido solo online. Ricerca, design e sviluppo, in un prototipo live e bilingue.</p>
+          <div class="case-study__tags">
+            <span class="behance-tag">Retail</span>
+            <span class="behance-tag">Service Design</span>
+            <span class="behance-tag">Post-purchase UX</span>
+            <span class="behance-tag">Design Systems</span>
+            <span class="behance-tag">Design Engineering</span>
+            <span class="behance-tag">WCAG 2.0 AA</span>
+          </div>
+          <div class="case-study__actions">
+            <a href="../index.html#work" class="btn btn--ghost">[ ← <span data-l="en">BACK TO WORK</span><span data-l="it">TORNA AI LAVORI</span> ]</a>
+            <a href="consegna-chiara-prototype/index.html" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ <span data-l="en">OPEN LIVE PROTOTYPE</span><span data-l="it">APRI IL PROTOTIPO</span> ↗ ]</a>
+          </div>
+        </header>
+
+        <div class="case-study__meta">
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Role</span><span class="case-study__meta-val">Product Designer + Design Engineer</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Type</span><span class="case-study__meta-val">Unofficial concept</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Domain</span><span class="case-study__meta-val">Online grocery / Italy</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Stack</span><span class="case-study__meta-val">HTML, CSS, vanilla JS</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Languages</span><span class="case-study__meta-val">Italiano / English</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Accessibility</span><span class="case-study__meta-val">WCAG 2.0 AA</span></div>
+        </div>
+
+        <div class="case-study__body">
+          <section aria-labelledby="cc-problem">
+            <p class="case-study__section-title">[ 01 // PROBLEM ]</p>
+            <h2 id="cc-problem"><span data-l="en">The trouble starts after the doorbell</span><span data-l="it">I problemi iniziano dopo il campanello</span></h2>
+            <p data-l="en">The shopping app itself rates 4.6 on the App Store. The delivery service doesn’t: Esselunga a Casa scores 1.7/5 on Trustpilot (974 reviews, 65% one-star) and 15/100 on Altroconsumo’s complaints board. The complaints cluster after checkout.</p>
+            <p data-l="it">L’app per fare la spesa ha 4,6 sull’App Store. Il servizio di consegna no: Esselunga a Casa ha 1,7/5 su Trustpilot (974 recensioni, 65% a una stella) e 15/100 sulla bacheca reclami di Altroconsumo. Le lamentele arrivano dopo il pagamento.</p>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Missing items, even whole bags</strong>, charged but not delivered, and noticed only after the driver has left (<a href="https://it.trustpilot.com/review/www.esselungaacasa.it?page=7" target="_blank" rel="noopener noreferrer">Trustpilot</a>).</li>
+              <li><strong>A voucher instead of a refund.</strong> A €6.28 refund arrived as a voucher usable only online, where delivery costs €7.50 (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/esselunga-problema-con-policy/d5f0f2d78184e694b1" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+              <li><strong>Silence after reporting.</strong> Over a month with no reply on a €24.43 claim (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/articoli-non-consegnati/7e615f4c752c0a611a" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+              <li><strong>“Our records say it was picked”</strong>, with no record shared with the customer (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/reclamo-formale-E2-80-93-consegna-inc/d900df88e78f4ad2b1" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Prodotti mancanti, a volte un intero sacchetto</strong>, addebitati ma non consegnati, e scoperti solo dopo che il corriere è ripartito (<a href="https://it.trustpilot.com/review/www.esselungaacasa.it?page=7" target="_blank" rel="noopener noreferrer">Trustpilot</a>).</li>
+              <li><strong>Un buono invece del rimborso.</strong> Un rimborso di 6,28 € è arrivato come buono valido solo online, dove la consegna costa 7,50 € (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/esselunga-problema-con-policy/d5f0f2d78184e694b1" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+              <li><strong>Silenzio dopo la segnalazione.</strong> Oltre un mese senza risposta per 24,43 € (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/articoli-non-consegnati/7e615f4c752c0a611a" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+              <li><strong>“Risulta prelevato dal magazzino”</strong>, senza mostrare nulla al cliente (<a href="https://www.altroconsumo.it/reclamare/bacheca-dei-reclami/reclamo-formale-E2-80-93-consegna-inc/d900df88e78f4ad2b1" target="_blank" rel="noopener noreferrer">Altroconsumo</a>).</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="cc-users">
+            <p class="case-study__section-title">[ 02 // USERS ]</p>
+            <h2 id="cc-users"><span data-l="en">People who can’t just pop back to the shop</span><span data-l="it">Chi non può fare un salto al supermercato</span></h2>
+            <p data-l="en"><strong>Giulia, 36</strong>, works full time and orders a €140 weekly shop for a family of four. She doesn’t have time to rebuild a missing bag from memory or to call support twice. <strong>Franco, 71</strong>, orders online because carrying shopping is hard for him. For him a voucher that only works online isn’t a refund at all. One Altroconsumo complainant said exactly this: she orders online because going to the shop is difficult.</p>
+            <p data-l="it"><strong>Giulia, 36 anni</strong>, lavora a tempo pieno e ordina una spesa settimanale da 140 € per quattro persone. Non ha tempo di ricostruire a memoria un sacchetto mancante né di chiamare due volte l’assistenza. <strong>Franco, 71 anni</strong>, ordina online perché portare la spesa per lui è faticoso. Per lui un buono valido solo online non è un rimborso. Una persona su Altroconsumo l’ha scritto proprio così: ordina online perché andare in negozio le è difficile.</p>
+          </section>
+
+          <section aria-labelledby="cc-solution">
+            <p class="case-study__section-title">[ 03 // SOLUTION ]</p>
+            <h2 id="cc-solution"><span data-l="en">Close the loop where it breaks</span><span data-l="it">Chiudere il cerchio dove si rompe</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Substitutions only where they matter.</strong> One default covers the cart; the app asks only about items likely to run out, and remembers the answer. In Baymard’s usability testing, per-item substitution forms led people to abandon their order.</li>
+              <li><strong>Count the bags at the door.</strong> The store knows how many bags left; confirming “7 of 7” takes five seconds and catches the most expensive problem first. Keep or return each substitute on the spot, with the total updating live.</li>
+              <li><strong>A missing bag becomes a list, not a memory test.</strong> The app shows what was packed in that bag; the customer unticks what they have.</li>
+              <li><strong>A claim with a clock and a choice.</strong> The two-day reporting window is visible, card refund is the default and the voucher is a real alternative that also works in store. The bag record is shared, so “it was picked” becomes evidence both sides can see.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Sostituzioni solo dove servono.</strong> Una scelta predefinita vale per tutto il carrello; l’app chiede solo dei prodotti che rischiano di esaurirsi e ricorda la risposta. Nei test di usabilità di Baymard, chiedere una preferenza per ogni prodotto ha portato ad abbandonare l’ordine.</li>
+              <li><strong>Contare i sacchetti alla porta.</strong> Il negozio sa quanti sacchetti sono partiti; confermare “7 di 7” richiede cinque secondi e intercetta per primo il problema più costoso. Ogni sostituzione si tiene o si restituisce sul momento, con il totale aggiornato in tempo reale.</li>
+              <li><strong>Un sacchetto mancante diventa una lista, non un esercizio di memoria.</strong> L’app mostra cosa conteneva quel sacchetto; il cliente deseleziona ciò che ha.</li>
+              <li><strong>Una segnalazione con una scadenza e una scelta.</strong> Il termine di due giorni è visibile, il rimborso sulla carta è predefinito e il buono è un’alternativa vera, valida anche in negozio. Il registro dei sacchetti è condiviso, così “risulta prelevato” diventa un dato che vedono entrambe le parti.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="prototype-embed" aria-labelledby="cc-embed-cap">
+          <iframe class="prototype-embed__frame" src="consegna-chiara-prototype/index.html" title="Consegna chiara live prototype" loading="lazy"></iframe>
+          <figcaption class="prototype-embed__bar" id="cc-embed-cap">
+            <span>[ <span data-l="en">LIVE PROTOTYPE // SET SUBSTITUTIONS, COUNT THE BAGS, CLAIM A REFUND</span><span data-l="it">PROTOTIPO LIVE // SCEGLI LE SOSTITUZIONI, CONTA I SACCHETTI, CHIEDI IL RIMBORSO</span> ]</span>
+            <a href="consegna-chiara-prototype/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ <span data-l="en">FULL SCREEN</span><span data-l="it">SCHERMO INTERO</span> ↗ ]</a>
+          </figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="cc-craft">
+            <p class="case-study__section-title">[ 04 // CRAFT &amp; ACCESSIBILITY ]</p>
+            <h2 id="cc-craft"><span data-l="en">Native to the app, with fewer variants</span><span data-l="it">Nativo nell’app, con meno varianti</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Visual audit first.</strong> Eight screens of the current app used three navies, two yellows, two reds, an off-brand link blue and four typefaces. The concept keeps the brand’s language (Montserrat, navy, pill buttons, circular nav) with one value per role: red only for money and problems, yellow only for “needs your attention”. No logo, own product name.</li>
+              <li><strong>Every state built</strong>: loading, empty (“found everything?”), network error with retry, partial delivery from one to three missing bags, card or voucher outcomes. A demo panel lets reviewers jump to any screen or inject a network error.</li>
+              <li><strong>WCAG 2.0 AA, self-assessed</strong>: text contrast measured on all 11 screens in both languages; the first pass found 10 failures, fixed by deepening red to #C8302A and green to #247A42. Full keyboard support with focus kept inside the sheet, screen titles announced, page language switched with the UI.</li>
+              <li><strong>Fully bilingual</strong>: prices, dates and copy switch between Italian and English, and the prototype follows this page’s language toggle.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Prima un’analisi visiva.</strong> Otto schermate dell’app attuale usavano tre blu, due gialli, due rossi, un blu per i link fuori marca e quattro caratteri. Il concept mantiene il linguaggio del marchio (Montserrat, blu, pulsanti a pillola, navigazione circolare) con un solo valore per ruolo: il rosso solo per soldi e problemi, il giallo solo per “serve la tua attenzione”. Nessun logo, nome di prodotto proprio.</li>
+              <li><strong>Ogni stato sviluppato</strong>: caricamento, vuoto (“hai ritrovato tutto?”), errore di rete con nuovo tentativo, consegna parziale da uno a tre sacchetti mancanti, esito con carta o buono. Un pannello demo permette di saltare a qualsiasi schermata o simulare un errore di rete.</li>
+              <li><strong>WCAG 2.0 AA, autovalutato</strong>: contrasto del testo misurato su tutte le 11 schermate in entrambe le lingue; la prima verifica ha trovato 10 problemi, risolti scurendo il rosso a #C8302A e il verde a #247A42. Uso completo da tastiera con il focus trattenuto nel pannello, titoli di schermata annunciati, lingua della pagina aggiornata con l’interfaccia.</li>
+              <li><strong>Completamente bilingue</strong>: prezzi, date e testi passano dall’italiano all’inglese, e il prototipo segue l’interruttore di lingua di questa pagina.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="cc-metrics">
+            <p class="case-study__section-title">[ 05 // METRICS ]</p>
+            <h2 id="cc-metrics"><span data-l="en">What success would look like</span><span data-l="it">Come si misura il successo</span></h2>
+            <ul class="case-study__list" data-l="en">
+              <li><strong>Missing bags caught at the door</strong>, before the driver leaves, instead of reported later.</li>
+              <li><strong>Time to report a missing item</strong>: under 60 seconds.</li>
+              <li><strong>Share of claims refunded to card</strong>, now that customers choose.</li>
+              <li><strong>Claims resolved without a call</strong>, and fewer repeat contacts per claim.</li>
+            </ul>
+            <ul class="case-study__list" data-l="it">
+              <li><strong>Sacchetti mancanti intercettati alla porta</strong>, prima che il corriere riparta, invece che segnalati dopo.</li>
+              <li><strong>Tempo per segnalare un prodotto mancante</strong>: meno di 60 secondi.</li>
+              <li><strong>Quota di rimborsi sulla carta</strong>, ora che sceglie il cliente.</li>
+              <li><strong>Segnalazioni risolte senza telefonare</strong>, e meno contatti ripetuti per pratica.</li>
+            </ul>
+            <p data-l="en">Next I’d check whether the current app shows unavailable items in the order screen or only in the email, and run five short interviews with regular Esselunga a Casa customers, including at least one who relies on delivery for access reasons.</p>
+            <p data-l="it">Il prossimo passo: verificare se l’app attuale mostra i prodotti non disponibili nella schermata dell’ordine o solo nell’email, e fare cinque brevi interviste a clienti abituali di Esselunga a Casa, tra cui almeno una persona che dipende dalla consegna per motivi di accessibilità.</p>
+          </section>
+        </div>
+
+        <section class="case-study__gallery" aria-label="Prototype screens">
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/consegna-chiara/01.jpg" alt="Substitution sheet asking what to do if the eggs are missing, with a picked alternative and its price" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 01 // <span data-l="en">SUBSTITUTIONS, ONLY WHERE THEY MATTER</span><span data-l="it">SOSTITUZIONI, SOLO DOVE SERVONO</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/consegna-chiara/02.jpg" alt="Doorstep check with keep or return buttons for each substitute and a live total" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 02 // <span data-l="en">DOORSTEP CHECK</span><span data-l="it">CONTROLLO ALLA PORTA</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/consegna-chiara/03.jpg" alt="Missing bag screen listing what the store packed in bag 5, with the amount to refund" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 03 // <span data-l="en">A MISSING BAG, AS A LIST</span><span data-l="it">UN SACCHETTO MANCANTE, COME LISTA</span> ]</figcaption>
+          </figure>
+          <figure class="case-study__figure">
+            <img src="../assets/images/work/consegna-chiara/04.jpg" alt="Claim status in Italian with a timeline and the shared bag record" loading="lazy" width="2880" height="1800">
+            <figcaption class="case-study__caption">[ 04 // <span data-l="en">CLAIM STATUS, SHARED RECORD</span><span data-l="it">STATO DELLA PRATICA, REGISTRO CONDIVISO</span> ]</figcaption>
+          </figure>
+        </section>
+
+        <p class="case-study__caption" style="border:0;padding:0;" data-l="en">Concept project by Aylin. Not affiliated with, or endorsed by, Esselunga S.p.A. No logos are used; products, prices and order data in the prototype are fictional.</p>
+        <p class="case-study__caption" style="border:0;padding:0;" data-l="it">Progetto concept di Aylin. Non affiliato né approvato da Esselunga S.p.A. Nessun logo utilizzato; prodotti, prezzi e dati dell’ordine nel prototipo sono fittizi.</p>
+
+        <nav class="case-study__pager" aria-label="Adjacent case studies">
+          <span></span>
+          <a class="case-study__pager-link case-study__pager-link--next" href="primo-conto.html">
+            <span class="case-study__pager-label">[ NEXT → ]</span>
+            <span class="case-study__pager-title">Primo Conto // Intesa Sanpaolo Concept</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contact" role="contentinfo">
+      <div class="site-footer__container">
+        <div class="site-footer__col">
+          <div class="site-footer__brand-title">[ AYLİN ASLI ALTINKILIÇ ]</div>
+          <p class="site-footer__text">Specializing in interaction design, tangible interactions, physical prototyping, and creative front-end architecture.</p>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ DIRECTORY INDEX ]</div>
+          <ul class="site-footer__list">
+            <li><a href="../index.html#work" class="site-footer__link">[ 01 ] Selected Portfolio</a></li>
+            <li><a href="../index.html#lab" class="site-footer__link">[ 02 ] Work Experience</a></li>
+            <li><a href="../index.html#specs" class="site-footer__link">[ 03 ] Certifications</a></li>
+            <li><a href="../index.html" class="site-footer__link">[ ↑ ] Home</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <div class="site-footer__nav-title">[ SECURE CHANNELS ]</div>
+          <div class="site-header__actions" style="margin-top: var(--space-xs);">
+            <a href="mailto:designaylina@gmail.com" class="btn btn--contact"><span>EMAIL TRANSMISSION</span></a>
+            <a href="https://www.linkedin.com/in/aslialtinkilic/" target="_blank" rel="noopener noreferrer" class="btn btn--linkedin"><span>LINKEDIN</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <div>&copy; 2026 AYLİN ASLI ALTINKILIÇ. ALL RIGHTS RESERVED.</div>
+        <div>[ ARCHITECTURE AND WEBSITE: DESIGNED // VIBE CODED BY ME ]</div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/site.js"></script>
+</body>
+</html>
