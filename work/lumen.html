@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LŪMEN // Case Study // Aylin Aslı Altınkılıç</title>
-  <meta name="description" content="An ethical, resilient urban infrastructure project using decentralized on-device AI luminaires and cooperative mesh networking to create adaptive guidance paths while preserving citizen privacy.">
+  <meta name="description" content="LŪMEN: an adaptive street lighting system where every luminaire senses, decides and coordinates on-device, without personal data leaving the lamp. Includes a live district simulation.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="../css/components/nav.css?v=5">
   <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
   <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <link rel="stylesheet" href="../css/components/device-mockup.css?v=2">
+  <link rel="stylesheet" href="../css/components/thesis.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
@@ -156,93 +159,202 @@
           <span aria-hidden="true">/</span>
           <a href="../index.html#work">[ 01 // WORK ]</a>
           <span aria-hidden="true">/</span>
-          <span>[ PRJ_04 // AI INTEGRATION & EDGE COMPUTING ]</span>
+          <span>[ PRJ_04 // EDGE AI &amp; URBAN SYSTEMS ]</span>
         </nav>
 
         <header class="case-study__hero">
-          <p class="case-study__kicker">[ PRJ_04 // AI INTEGRATION & EDGE COMPUTING ]</p>
-          <h1 class="case-study__title">LŪMEN: Light as Intelligence</h1>
-          <p class="case-study__lede">An ethical, resilient urban infrastructure project using decentralized on-device AI luminaires and cooperative mesh networking to create adaptive guidance paths while preserving citizen privacy.</p>
+          <p class="case-study__kicker">[ PRJ_04 // EDGE AI &amp; URBAN SYSTEMS ]</p>
+          <h1 class="case-study__title">LŪMEN: street light that responds, then steps back</h1>
+          <p class="case-study__lede">An adaptive urban lighting system where every luminaire senses, decides and coordinates on its own, without sending personal data to a central cloud. I designed the system architecture and the interaction language of the light itself, from everyday walks to emergency evacuation.</p>
           <div class="case-study__tags">
             <span class="behance-tag">Smart City</span>
-            <span class="behance-tag">Edge Computing</span>
-            <span class="behance-tag">Urban Infrastructure</span>
-            <span class="behance-tag">Lighting Design</span>
-            <span class="behance-tag">Ethical AI</span>
+            <span class="behance-tag">Edge AI</span>
+            <span class="behance-tag">System Design</span>
+            <span class="behance-tag">AI Ethics</span>
+            <span class="behance-tag">Live Simulation</span>
           </div>
           <div class="case-study__actions">
+            <a href="#lm-console" class="btn btn--contact">[ TRY THE LIVE CONSOLE ↓ ]</a>
+            <a href="#lm-thesis" class="btn btn--linkedin">[ READ THE THESIS ↓ ]</a>
             <a href="../index.html#work" class="btn btn--ghost">[ ← BACK TO WORK ]</a>
-            <a href="https://www.behance.net/gallery/246087453/LUMEN" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ SOURCE ON BEHANCE ↗ ]</a>
           </div>
         </header>
 
         <div class="case-study__meta">
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Role</span>
-            <span class="case-study__meta-val">Interaction Designer</span>
-          </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Domain</span>
-            <span class="case-study__meta-val">Smart City / Lighting</span>
-          </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Compute</span>
-            <span class="case-study__meta-val">On-device / Edge AI</span>
-          </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Network</span>
-            <span class="case-study__meta-val">Cooperative mesh</span>
-          </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Ethics</span>
-            <span class="case-study__meta-val">Privacy-preserving</span>
-          </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Output</span>
-            <span class="case-study__meta-val">System + interface vision</span>
-          </div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Type</span><span class="case-study__meta-val">Master’s thesis</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Team</span><span class="case-study__meta-val">Solo project</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">School</span><span class="case-study__meta-val">Domus Academy</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Compute</span><span class="case-study__meta-val">On-device edge AI</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Focus</span><span class="case-study__meta-val">System + interaction design</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Submitted</span><span class="case-study__meta-val">November 2025</span></div>
         </div>
 
-        <div class="case-study__body">
-          <section aria-labelledby="overview-title">
-            <p class="case-study__section-title">[ 01 // OVERVIEW ]</p>
-            <h2 id="overview-title">Project framing</h2>
-            <p>LŪMEN treats street light as a civic intelligence layer. Luminaires compute on-device, cooperate over a mesh, and draw guidance paths without shipping identifiable citizen data to a central cloud.</p>
-            <p>The published boards walk through the urban scenario, hardware logic, and the ethical stance: adaptive light that orients people without turning the city into a surveillance grid.</p>
-          </section>
-          <section aria-labelledby="approach-title">
-            <p class="case-study__section-title">[ 02 // APPROACH ]</p>
-            <h2 id="approach-title">How the system was built</h2>
-            <p>Edge computing is the interaction constraint. Decisions happen at the luminaire so latency stays low and privacy stays local.</p>
-            <p>The visual system is nocturnal and infrastructural — aerial urban scenes, mesh topologies, and lighting as a navigational interface rather than a decorative glow.</p>
-          </section>
-        </div>
-
-        <section class="case-study__gallery" aria-label="Project boards from Behance">
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/lumen/01.png" alt="LŪMEN: Light as Intelligence — board 1 of 4" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 01 // AI INTEGRATION & EDGE COMPUTING ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/lumen/02.png" alt="LŪMEN: Light as Intelligence — board 2 of 4" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 02 // AI INTEGRATION & EDGE COMPUTING ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/lumen/03.png" alt="LŪMEN: Light as Intelligence — board 3 of 4" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 03 // AI INTEGRATION & EDGE COMPUTING ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/lumen/04.png" alt="LŪMEN: Light as Intelligence — board 4 of 4" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 04 // AI INTEGRATION & EDGE COMPUTING ]</figcaption>
+        <section class="nx-live" id="lm-console" aria-labelledby="lm-live">
+          <div class="case-study__body">
+            <div>
+              <p class="case-study__section-title">[ LIVE SIMULATION // TRY IT FIRST ]</p>
+              <h2 id="lm-live">Watch a path of lamps think</h2>
+              <p>A night-time simulation of one park path with 14 luminaires. Click any lamp: the panel underneath is my “Light as Intelligence” workflow, filled with what that lamp is sensing, deciding and sharing right now. Switch scenarios, or take a lamp offline and watch its neighbours cover for it.</p>
+            </div>
+          </div>
+          <figure class="mock-stage">
+            <div class="mac mac--live" data-mac-live>
+              <div class="mac__lid"><div class="mac__screen" style="background:#05060D"><iframe src="lumen-prototype/index.html" title="LŪMEN district console, live simulation" loading="lazy"></iframe></div></div>
+              <div class="mac__base" aria-hidden="true"></div>
+            </div>
+            <figcaption class="mock-stage__cap">
+              <span>[ SIMULATED DATA // PICK A LAMP, A SCENARIO, OR TAKE A LAMP OFFLINE ]</span>
+              <a href="lumen-prototype/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ OPEN FULL SCREEN ↗ ]</a>
+            </figcaption>
           </figure>
         </section>
 
+        <section class="nx-live" id="lm-thesis" aria-labelledby="lm-thesis-title">
+          <div class="case-study__body">
+            <div>
+              <p class="case-study__section-title">[ MASTER’S THESIS // THE RESEARCH BEHIND IT ]</p>
+              <h2 id="lm-thesis-title">The thesis</h2>
+            </div>
+          </div>
+          <div class="thesis">
+            <a class="thesis__cover" href="../assets/docs/lumen-thesis.pdf" target="_blank" rel="noopener" data-thesis-link aria-label="Open the LŪMEN thesis (PDF)">
+              <span class="thesis__cover-glow" aria-hidden="true"></span>
+              <span class="thesis__cover-title">LŪMEN</span>
+              <span class="thesis__cover-sub">An Adaptive Urban Lighting Ecology for Safer, Healthier, and Darker Cities</span>
+              <span class="thesis__cover-meta">Master’s Thesis · Interaction Design<br>Aylin Aslı Altınkılıç<br>November 2025</span>
+            </a>
+            <div class="thesis__body">
+              <p class="thesis__meta"><b>Master’s thesis, Interaction Design</b> · Domus Academy, Milan · November 2025<br>Supervisors: Valerio Sommella, Giovanni Caruso, Karyna Thapa</p>
+              <h3 class="thesis__title">LŪMEN: An Adaptive Urban Lighting Ecology for Safer, Healthier, and Darker Cities</h3>
+              <p class="thesis__abstract">Public lighting shapes how cities work after dark, but it is energy-intensive and drives light pollution and disrupted circadian rhythms in people and other species. LEDs cut electricity use, yet most lighting is still static. The thesis proposes an adaptive lighting system that combines IoT sensing, edge AI and environmental data, and treats public lighting as a dynamic layer of urban interaction. It combines interaction design, product design and systems thinking, then weighs the system’s benefits and risks for sustainability, governance, privacy and public acceptance.</p>
+              <div class="thesis__actions">
+                <a href="../assets/docs/lumen-thesis.pdf" target="_blank" rel="noopener" class="btn btn--contact" data-thesis-link>[ READ THE THESIS (PDF) ↗ ]</a>
+                <button type="button" class="btn btn--ghost" data-copy-cite>[ COPY CITATION ]</button>
+              </div>
+              <p class="thesis__note" data-cite-text>Altınkılıç, A.A. (2025) LŪMEN: An Adaptive Urban Lighting Ecology for Safer, Healthier, and Darker Cities. Master’s thesis. Milan: Domus Academy.</p>
+              <div class="thesis__cols">
+                <div>
+                  <p class="thesis__h">[ RESEARCH QUESTIONS ]</p>
+                  <ol class="thesis__list thesis__list--q">
+                    <li>How can adaptive lighting reduce energy use while keeping streets safe and usable?</li>
+                    <li>How can IoT and AI support real-time decisions in lighting systems?</li>
+                    <li>How can lighting reduce the ecological and health impacts of artificial light at night?</li>
+                    <li>Which design approaches suit different urban contexts and night-time needs?</li>
+                  </ol>
+                </div>
+                <div>
+                  <p class="thesis__h">[ CHAPTERS ]</p>
+                  <ol class="thesis__list">
+                    <li>Introduction</li>
+                    <li>Literature review: energy, light pollution, circadian health, safety, edge AI</li>
+                    <li>Methodology: data analysis, night walks, speculative design</li>
+                    <li>Case studies: Oslo, Eindhoven, Tucson, Copenhagen</li>
+                    <li>System proposal: architecture, behaviours, interaction language</li>
+                    <li>Evaluation: wellbeing, ecology, resilience, governance</li>
+                    <li>Conclusion and future research</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="case-study__body">
+          <section aria-labelledby="lm-problem">
+            <p class="case-study__section-title">[ 01 // THE PROBLEM ]</p>
+            <h2 id="lm-problem">Cheaper light made cities brighter, not better</h2>
+            <p>LEDs cut the cost of street lighting, and cities responded with more of it. This rebound effect means over-illumination that disrupts circadian rhythms and nocturnal ecosystems. Most street lighting is still a static utility on a timer, disconnected from what is actually happening on the street.</p>
+            <p>LŪMEN treats public lighting as a layer of urban interaction instead: it brightens for safety when someone needs it, and withdraws so darkness and ecological balance can return.</p>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">LŪMEN — Thesis.key</span><span></span></div>
+            <img src="../assets/images/work/lumen/01.png" alt="Board: the rebound effect and context-aware intelligence, with an aerial view of a plaza lit by adaptive light paths" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 01 // THE REBOUND EFFECT ]</span><span>[ SCENES: MIDJOURNEY, ART-DIRECTED BY ME ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="lm-trust">
+            <p class="case-study__section-title">[ 02 // ARCHITECTURE OF TRUST ]</p>
+            <h2 id="lm-trust">Every lamp decides for itself</h2>
+            <p>The obvious smart-city answer is a central cloud watching every street. I designed the opposite: each luminaire is an autonomous edge node, so there is nothing central to leak or misuse.</p>
+            <ul class="case-study__list">
+              <li><strong>Sensing layer.</strong> Motion, ambient light and weather are read on the lamp. Phone signals and cameras give counts only; nothing identifiable is stored or sent.</li>
+              <li><strong>On-device AI.</strong> A lightweight model decides brightness and colour locally, without storing or transmitting personal data.</li>
+              <li><strong>Cooperative mesh.</strong> Neighbouring lamps exchange anonymous signals such as “someone is heading your way”, which is enough to form safety bubbles and guidance paths.</li>
+              <li><strong>Graceful degradation.</strong> Because no lamp depends on a server, the path keeps working when one node or the connection fails. Only aggregated patterns and maintenance health go up to the city.</li>
+            </ul>
+            <p>In the console above, each box of the workflow carries a label for exactly where its data goes: it stays on the lamp, goes to neighbours anonymously, or reaches the city as an hourly total.</p>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">LŪMEN — Thesis.key</span><span></span></div>
+            <img src="../assets/images/work/lumen/02.png" alt="Board: privacy-preserving edge intelligence, the Light as Intelligence workflow from urban inputs through edge processing and mesh to adaptive output" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 02 // THE ORIGINAL WORKFLOW, NOW LIVE IN THE CONSOLE ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="lm-rhythms">
+            <p class="case-study__section-title">[ 03 // INTERACTION LANGUAGE ]</p>
+            <h2 id="lm-rhythms">Light that follows human rhythms</h2>
+            <p>Chronobiology research shows that blue-rich LED light suppresses melatonin, affecting sleep for people and urban wildlife. So the light is designed as a situational medium that retreats when it isn’t needed.</p>
+            <ul class="case-study__list">
+              <li><strong>Circadian transition.</strong> After midnight, residential streets shift from neutral light to warm amber, reducing sky-glow. Try “After midnight” in the console.</li>
+              <li><strong>Pedestrian safety bubble.</strong> Instead of flooding the block, lamps form a gentle envelope of light around each person, then let the street return to dark.</li>
+              <li><strong>Ambient compensation.</strong> In heavy rain or fog, lamps raise brightness and warm the colour to cut glare for cyclists and drivers. Try “Fog”.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">LŪMEN — Thesis.key</span><span></span></div>
+            <img src="../assets/images/work/lumen/04.png" alt="Board: everyday rhythms, with a bedroom at night and a pedestrian walking inside a ring of light on a foggy street" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 03 // EVERYDAY RHYTHMS ]</span><span>[ SCENES: MIDJOURNEY, ART-DIRECTED BY ME ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="lm-emergency">
+            <p class="case-study__section-title">[ 04 // RESPONSIVE SAFETY ]</p>
+            <h2 id="lm-emergency">Calm guidance in a crisis</h2>
+            <p>The same network can become a navigation beacon during an emergency.</p>
+            <ul class="case-study__list">
+              <li><strong>Evacuation corridors.</strong> Lamps along the safe route pulse in sequence toward the assembly point: calm and highly visible, never a harsh strobe that could cause panic.</li>
+              <li><strong>Mesh coordination.</strong> The path of light stays continuous even if local connectivity drops, because each lamp only needs its neighbours.</li>
+              <li><strong>First responder support.</strong> Directional light helps responders find safe zones and areas with many people at a glance.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">LŪMEN — Thesis.key</span><span></span></div>
+            <img src="../assets/images/work/lumen/03.png" alt="Board: emergency navigation, with cyan evacuation paths leading people away from a red-lit hazard area in a foggy park" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 04 // EMERGENCY NAVIGATION ]</span><span>[ SCENES: MIDJOURNEY, ART-DIRECTED BY ME ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="lm-impact">
+            <p class="case-study__section-title">[ 05 // PROJECTED IMPACT ]</p>
+            <h2 id="lm-impact">Less light, used better</h2>
+            <p>Moving from static timers to adaptive sensing could cut municipal energy use for public lighting by approximately 80–85%. That figure comes from a simplified comparison with published adaptive-lighting studies, not from a deployment: the thesis lists full-scale prototyping and field measurement as future work. The console shows its own simulated figure for one busy path in a single scenario, so expect it to be lower.</p>
+          </section>
+        </div>
+
         <nav class="case-study__pager" aria-label="Adjacent case studies">
-        <a class="case-study__pager-link" href="nexus.html">
-          <span class="case-study__pager-label">[ ← PREVIOUS ]</span>
-          <span class="case-study__pager-title">Nexus</span>
-        </a>
-        <span></span>
+          <a class="case-study__pager-link" href="nexus.html">
+            <span class="case-study__pager-label">[ ← PREVIOUS ]</span>
+            <span class="case-study__pager-title">Nexus</span>
+          </a>
+          <span></span>
         </nav>
       </article>
     </main>
@@ -277,5 +389,34 @@
     </footer>
   </div>
   <script src="../js/site.js"></script>
+  <script>
+    // Thesis: show links only once the PDF is in place, and copy the citation.
+    (function () {
+      var links = document.querySelectorAll('[data-thesis-link]');
+      var href = links.length && links[0].getAttribute('href');
+      if (href && window.fetch) fetch(href, { method: 'HEAD' }).then(function (r) { if (!r.ok) throw 0; }).catch(function () {
+        links.forEach(function (a) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); if (a.classList.contains('btn')) a.textContent = '[ PDF COMING SOON ]'; });
+      });
+      var btn = document.querySelector('[data-copy-cite]');
+      if (btn) btn.addEventListener('click', function () {
+        var t = document.querySelector('[data-cite-text]').textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+          btn.textContent = '[ COPIED ✓ ]'; btn.setAttribute('data-copied', '');
+          setTimeout(function () { btn.textContent = '[ COPY CITATION ]'; btn.removeAttribute('data-copied'); }, 1800);
+        }).catch(function () { btn.textContent = '[ SELECT THE TEXT BELOW ]'; });
+      });
+    })();
+  </script>
+
+  <script>
+    // Fit the 1280×800 console into the laptop screen.
+    (function () {
+      var mac = document.querySelector('[data-mac-live]');
+      if (!mac || !('ResizeObserver' in window)) return;
+      var screen = mac.querySelector('.mac__screen');
+      new ResizeObserver(function () { mac.style.setProperty('--mac-scale', screen.clientWidth / 1280); }).observe(screen);
+    })();
+  </script>
+
 </body>
 </html>

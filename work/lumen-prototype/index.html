@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LŪMEN // District console</title>
+<meta name="theme-color" content="#05060D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05060D; --surface: #0B0D19; --surface-2: #12152A; --border: #1E2238; --border-2: #2B3050;
+  --text: #ECEEF8; --text-2: #B6BAD2; --muted: #9196B5;
+  --purple: #A78BFA; --pink: #F472B6; --amber: #FFB45C; --cyan: #5CE1FF; --red: #FF6B5F; --green: #4ADE80; --blue: #7AA7FF;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; }
+.app > * { min-width: 0; }
+.brand { flex-wrap: wrap; min-width: 0; }
+
+/* ---------- Header ---------- */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand b { font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.brand span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.seg button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 7px; color: var(--muted); font-weight: 500; white-space: nowrap; transition: background-color .15s, color .15s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed='true'] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
+.seg i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.seg button[data-scn='evening'] i { background: #FFD9A8; }
+.seg button[data-scn='midnight'] i { background: var(--amber); }
+.seg button[data-scn='fog'] i { background: #C9D3E6; }
+.seg button[data-scn='emergency'] i { background: var(--cyan); }
+.top__right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+.clock { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+.energy { display: grid; gap: 4px; min-width: 190px; }
+.energy__row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 11px; color: var(--muted); }
+.energy__row b { font-family: var(--mono); font-size: 16px; color: var(--green); font-weight: 500; }
+.energy__bar { position: relative; height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+.energy__bar span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, var(--amber), #FFE7C2); border-radius: 2px; transition: width .6s; }
+
+/* ---------- Map ---------- */
+.mid { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; position: relative; }
+.map { position: relative; min-height: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #0A0D1C, #04050B 70%); }
+.map svg { width: 100%; height: 100%; display: block; }
+.lamp { cursor: pointer; }
+.lamp .hit { fill: transparent; }
+.lamp .core { transition: fill .3s; }
+.lamp .ring { fill: none; stroke: var(--purple); stroke-width: 1.5; opacity: 0; transition: opacity .2s; }
+.lamp.is-sel .ring { opacity: 1; }
+.lamp:hover .ring { opacity: .6; }
+.lamp:focus-visible { outline: none; }
+.lamp:focus-visible .ring { opacity: 1; stroke: var(--pink); }
+.lamp .tag { font-family: var(--mono); font-size: 9px; fill: var(--muted); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.lamp.is-sel .tag, .lamp:hover .tag { opacity: 1; fill: var(--text); }
+.lamp.is-off .core { fill: #3A3F5C; }
+.lamp .x { stroke: var(--red); stroke-width: 1.6; opacity: 0; }
+.lamp.is-off .x { opacity: 1; }
+.glows { mix-blend-mode: screen; }
+.packet { fill: var(--purple); }
+.mesh-link { stroke: rgba(167, 139, 250, .18); stroke-width: 1; stroke-dasharray: 2 4; }
+.mesh-off .mesh-link, .mesh-off .packets { display: none; }
+.zone-label { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; }
+.fog { pointer-events: none; opacity: 0; transition: opacity .8s; }
+.is-fog .fog { opacity: 1; }
+.fog rect { animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(-60px); } }
+
+.map__hud { position: absolute; inset: 12px 14px; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; pointer-events: none; }
+.map__hud > * { pointer-events: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: var(--muted); background: rgba(5, 6, 13, .7); padding: 6px 10px; border-radius: 8px; backdrop-filter: blur(6px); }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.tools { display: flex; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-2); background: rgba(11, 13, 25, .85); backdrop-filter: blur(6px); font-size: 12px; font-weight: 500; color: var(--text-2); transition: border-color .15s, color .15s; }
+.btn:hover { color: var(--text); border-color: var(--purple); }
+.btn[aria-pressed='true'] { color: var(--text); border-color: var(--purple); background: rgba(167, 139, 250, .14); }
+.btn--danger[aria-pressed='true'] { border-color: var(--red); background: rgba(255, 107, 95, .14); }
+.hint { position: absolute; top: 12px; left: 14px; font-size: 12px; color: var(--muted); background: rgba(5, 6, 13, .7); padding: 6px 10px; border-radius: 8px; transition: opacity .4s; }
+.hint.is-gone { opacity: 0; pointer-events: none; }
+
+/* ---------- Workflow (Light as Intelligence) ---------- */
+.flow { border-top: 1px solid var(--border); background: var(--surface); padding: 12px 18px 14px; }
+.flow__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+.flow__head h2 { font-size: 14px; font-weight: 600; }
+.flow__head h2 em { font-style: normal; color: var(--cyan); }
+.flow__head .id { font-family: var(--mono); font-size: 12px; color: var(--purple); }
+.stepper { display: inline-flex; align-items: center; gap: 2px; }
+.stepper button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border-2); color: var(--text-2); font-size: 15px; line-height: 1; }
+.stepper button:hover { border-color: var(--purple); color: var(--text); }
+.stepper .id { padding: 0 6px; }
+.flow__status { font-size: 12px; color: var(--muted); }
+.flow__status b { font-weight: 500; }
+.flow__keys { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.flow__grid { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 26px; position: relative; }
+.col { display: grid; gap: 6px; align-content: start; position: relative; }
+.col__label { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; border-bottom: 1px solid var(--border-2); margin-bottom: 2px; }
+.col:not(:last-child)::after { content: ''; position: absolute; right: -20px; top: 50%; width: 14px; height: 2px; background: repeating-linear-gradient(90deg, var(--cyan) 0 4px, transparent 4px 7px); background-size: 7px 2px; animation: flow 0.7s linear infinite; }
+.col:not(:last-child)::before { content: ''; position: absolute; right: -22px; top: calc(50% - 3px); border: 4px solid transparent; border-left-color: var(--cyan); border-right: 0; }
+@keyframes flow { to { background-position: 7px 0; } }
+.proc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.proc .box--wide { grid-column: 1 / -1; }
+.box { position: relative; border: 1px solid var(--border-2); border-radius: 8px; background: var(--bg); padding: 7px 9px 8px; min-width: 0; transition: border-color .3s, box-shadow .3s; }
+.box::before { content: ''; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; border-radius: 8px 8px 0 0; background: var(--blue); }
+.box.is-live { border-color: rgba(92, 225, 255, .5); box-shadow: 0 0 0 1px rgba(92, 225, 255, .12), 0 6px 18px -8px rgba(92, 225, 255, .35); }
+.box.is-out::before { background: var(--amber); }
+.box__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.box__name { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.box__val { font-family: var(--mono); font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.box__val + .box__val { margin-top: 1px; }
+.box__val b { color: var(--text); font-weight: 500; }
+.chip { flex: none; font-family: var(--mono); font-size: 9.5px; padding: 1px 6px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+.chip--local { color: var(--green); border-color: rgba(74, 222, 128, .4); }
+.chip--mesh { color: var(--purple); border-color: rgba(167, 139, 250, .45); }
+.chip--city { color: var(--blue); border-color: rgba(122, 167, 255, .45); }
+.chip--light { color: var(--amber); border-color: rgba(255, 180, 92, .45); }
+.meter { height: 5px; border-radius: 3px; background: var(--surface-2); margin-top: 5px; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 3px; transition: width .3s, background-color .3s; }
+.reason { font-size: 12px; color: var(--text-2); margin-top: 2px; line-height: 1.35; }
+.boundary { font-family: var(--mono); font-size: 10px; color: var(--green); margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+.boundary::before { content: ''; flex: 0 0 18px; height: 0; border-top: 1px dashed var(--green); }
+
+@media (max-width: 980px) {
+  body { font-size: 12.5px; }
+  .app { height: auto; min-height: 100vh; grid-template-rows: auto auto auto; }
+  .map { height: auto; }
+  .map svg { height: auto; aspect-ratio: 900 / 470; }
+  .map__hud { position: static; inset: auto; flex-direction: column-reverse; align-items: stretch; padding: 8px 14px 12px; }
+  .legend { background: none; padding: 0; backdrop-filter: none; }
+  .hint { position: static; display: block; margin: 0; padding: 10px 14px 0; background: none; }
+  .hint.is-gone { display: none; }
+  .top__right { margin-left: 0; width: 100%; justify-content: space-between; }
+  .seg { overflow-x: auto; max-width: 100%; }
+  .flow__grid { grid-template-columns: 1fr; gap: 22px; }
+  .col:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -16px; width: 2px; height: 10px; background: repeating-linear-gradient(180deg, var(--cyan) 0 4px, transparent 4px 7px); animation: none; }
+  .col:not(:last-child)::before { right: auto; left: calc(50% - 3px); top: auto; bottom: -21px; border: 4px solid transparent; border-top-color: var(--cyan); border-bottom: 0; }
+  .flow__keys { margin-left: 0; }
+  .energy { min-width: 0; flex: 1; max-width: 240px; }
+  .seg button { padding: 0 9px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>LŪMEN</b><span>District console · Riverside Park, path B</span></div>
+    <div class="seg" role="group" aria-label="Scenario">
+      <button data-scn="evening" aria-pressed="true"><i></i>Evening</button>
+      <button data-scn="midnight" aria-pressed="false"><i></i>After midnight</button>
+      <button data-scn="fog" aria-pressed="false"><i></i>Fog</button>
+      <button data-scn="emergency" aria-pressed="false"><i></i>Emergency</button>
+    </div>
+    <div class="top__right">
+      <span class="clock" data-clock>21:40</span>
+      <div class="energy" title="Average light output of all 14 lamps in this scene, compared with lamps on static timers at full power">
+        <div class="energy__row"><span>Energy vs static timers</span><b data-save>−0%</b></div>
+        <div class="energy__bar"><span data-use style="width:100%"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mid">
+    <div class="map" id="map">
+      <svg id="svg" viewBox="0 0 900 470" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Park path with 14 luminaires. Select a luminaire to inspect it.">
+        <defs>
+          <radialGradient id="g-hazard"><stop offset="0" stop-color="#FF6B5F" stop-opacity=".55"/><stop offset="1" stop-color="#FF6B5F" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g-safe"><stop offset="0" stop-color="#5CE1FF" stop-opacity=".4"/><stop offset="1" stop-color="#5CE1FF" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+          <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="rgba(255,255,255,.035)"/></pattern>
+        </defs>
+        <!-- ground -->
+        <rect width="900" height="470" fill="url(#grain)"/>
+        <path d="M0 60 L900 -20 L900 40 L0 130Z" fill="#0B0E1C"/>
+        <g opacity=".5"><path d="M0 95 L900 10" stroke="#2A2F4A" stroke-dasharray="14 12"/></g>
+        <g id="cars"></g>
+        <path d="M60 210 C 120 160, 230 170, 260 230 S 220 330, 120 330 S 30 250, 60 210Z" fill="#0A1410" opacity=".9"/>
+        <path d="M520 150 C 600 120, 700 150, 690 210 S 590 270, 540 240 S 470 175, 520 150Z" fill="#0A1410" opacity=".9"/>
+        <path d="M640 330 C 720 300, 840 320, 850 390 S 720 460, 660 430 S 590 350, 640 330Z" fill="#0A1410" opacity=".9"/>
+        <g fill="#0E1C15" opacity=".95">
+          <circle cx="160" cy="250" r="26"/><circle cx="196" cy="226" r="18"/><circle cx="610" cy="190" r="24"/><circle cx="740" cy="380" r="28"/><circle cx="780" cy="352" r="16"/><circle cx="420" cy="140" r="20"/>
+        </g>
+        <!-- path -->
+        <path id="walk" d="M 30 420 C 170 430, 190 300, 320 300 S 470 410, 590 380 S 720 250, 880 230" fill="none" stroke="#151A2C" stroke-width="22" stroke-linecap="round"/>
+        <path d="M 30 420 C 170 430, 190 300, 320 300 S 470 410, 590 380 S 720 250, 880 230" fill="none" stroke="#1C2238" stroke-width="1" stroke-dasharray="3 7"/>
+        <g id="zones"></g>
+        <g class="glows" id="glows"></g>
+        <g id="links"></g>
+        <g class="packets" id="packets"></g>
+        <g id="peds"></g>
+        <g id="lamps"></g>
+        <g class="fog" aria-hidden="true">
+          <rect x="-80" y="0" width="1100" height="470" fill="#C9D3E6" opacity=".09" filter="url(#soft)"/>
+          <rect x="-40" y="140" width="1000" height="200" fill="#C9D3E6" opacity=".07" filter="url(#soft)"/>
+        </g>
+      </svg>
+      <p class="hint" data-hint>Click a lamp to see what it senses, decides and shares</p>
+      <div class="map__hud">
+        <div class="tools">
+          <button class="btn" data-mesh aria-pressed="true">Mesh messages</button>
+          <button class="btn btn--danger" data-fail aria-pressed="false">Take L-07 offline</button>
+        </div>
+        <div class="legend" data-legend></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="flow" aria-labelledby="flow-title" aria-live="off">
+    <div class="flow__head">
+      <h2 id="flow-title">Light as <em>Intelligence</em></h2>
+      <span class="stepper"><button data-step="-1" aria-label="Previous lamp">‹</button><span class="id" data-sel-id>L-07</span><button data-step="1" aria-label="Next lamp">›</button></span>
+      <span class="flow__status" data-sel-status>Online</span>
+      <div class="flow__keys">
+        <span class="chip chip--local">stays on lamp</span>
+        <span class="chip chip--mesh">anonymous · neighbours</span>
+        <span class="chip chip--city">aggregate · city</span>
+      </div>
+    </div>
+    <div class="flow__grid">
+      <div class="col">
+        <span class="col__label">Urban inputs</span>
+        <div class="box" data-box="sensors"><div class="box__top"><span class="box__name">Sensors</span><span class="chip chip--local">raw</span></div><div class="box__val" data-v="motion"></div><div class="box__val" data-v="ambient"></div></div>
+        <div class="box" data-box="phones"><div class="box__top"><span class="box__name">Phone signals</span><span class="chip chip--local">count only</span></div><div class="box__val" data-v="phones"></div></div>
+        <div class="box" data-box="camera"><div class="box__top"><span class="box__name">Camera</span><span class="chip chip--local">no frames kept</span></div><div class="box__val" data-v="camera"></div></div>
+      </div>
+      <div class="col">
+        <span class="col__label">Processing</span>
+        <div class="proc">
+          <div class="box box--wide" data-box="edge"><div class="box__top"><span class="box__name">Edge node · on-device AI</span><span class="chip chip--local">on lamp</span></div><p class="reason" data-v="reason"></p></div>
+          <div class="box" data-box="mesh"><div class="box__top"><span class="box__name">Mesh</span><span class="chip chip--mesh">neighbours</span></div><div class="box__val" data-v="meshout"></div><div class="box__val" data-v="meshin"></div></div>
+          <div class="box" data-box="predict"><div class="box__top"><span class="box__name">Predictive</span><span class="chip chip--local">on lamp</span></div><div class="box__val" data-v="predict"></div><div class="box__val" data-v="predict2"></div></div>
+        </div>
+        <p class="boundary">Raw sensor data never leaves the lamp</p>
+      </div>
+      <div class="col">
+        <span class="col__label">Result</span>
+        <div class="box is-out" data-box="output"><div class="box__top"><span class="box__name">Adaptive output</span><span class="chip chip--light">light</span></div><div class="box__val" data-v="output"></div><div class="meter"><span data-v="meter"></span></div></div>
+        <div class="box is-out" data-box="insights"><div class="box__top"><span class="box__name">Aggregated insights</span><span class="chip chip--city">hourly</span></div><div class="box__val" data-v="insights"></div></div>
+        <div class="box is-out" data-box="maint"><div class="box__top"><span class="box__name">Maintenance</span><span class="chip chip--city">health only</span></div><div class="box__val" data-v="maint"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  var walk = $('#walk'), L = walk.getTotalLength();
+  var N = 14, M_PER_UNIT = 0.25; // 4 SVG units ≈ 1 metre
+  var SCN = {
+    evening:   { time: [21, 40], base: .14, k: 3000, peds: 5, speed: 26, bubble: 70, peak: .85, ambient: 4, label: 'Evening' },
+    midnight:  { time: [1, 15],  base: .05, k: 2200, peds: 1, speed: 22, bubble: 60, peak: .6,  ambient: 1, label: 'After midnight' },
+    fog:       { time: [23, 5],  base: .22, k: 2700, peds: 3, speed: 18, bubble: 95, peak: .95, ambient: 6, label: 'Fog' },
+    emergency: { time: [22, 30], base: .2,  k: 0,    peds: 10, speed: 46, bubble: 70, peak: 1, ambient: 4, label: 'Emergency' }
+  };
+  var COLOR = { 3000: [255, 217, 168], 2700: [255, 200, 140], 2200: [255, 165, 79], cyan: [92, 225, 255], red: [255, 107, 95], off: [58, 63, 92] };
+  function rgb(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? 1 : a) + ')'; }
+
+  var state = { scn: 'evening', sel: 6, failed: {}, mesh: true, t0: performance.now() };
+  var lamps = [], peds = [], packets = [];
+
+  // ---------- Build lamps ----------
+  var gGlow = $('#glows'), gLamps = $('#lamps'), gLinks = $('#links'), gPk = $('#packets'), gPeds = $('#peds'), defs = $('#svg defs');
+  for (var i = 0; i < N; i++) {
+    var at = 20 + (L - 40) * i / (N - 1);
+    var p = walk.getPointAtLength(at);
+    var grad = el('radialGradient', { id: 'gl' + i }, defs);
+    var s0 = el('stop', { offset: '0', 'stop-color': '#FFD9A8', 'stop-opacity': '.9' }, grad);
+    el('stop', { offset: '.35', 'stop-color': '#FFD9A8', 'stop-opacity': '.25' }, grad);
+    var s2 = grad.lastChild; el('stop', { offset: '1', 'stop-color': '#FFD9A8', 'stop-opacity': '0' }, grad);
+    var glow = el('circle', { cx: p.x, cy: p.y, r: 60, fill: 'url(#gl' + i + ')' }, gGlow);
+    var g = el('g', { class: 'lamp', tabindex: '0', role: 'button', 'data-i': i }, gLamps);
+    el('circle', { class: 'hit', cx: p.x, cy: p.y, r: 16 }, g);
+    el('circle', { class: 'ring', cx: p.x, cy: p.y, r: 9 }, g);
+    var core = el('circle', { class: 'core', cx: p.x, cy: p.y, r: 4 }, g);
+    el('path', { class: 'x', d: 'M' + (p.x - 4) + ' ' + (p.y - 4) + 'l8 8m0-8l-8 8' }, g);
+    var tag = el('text', { class: 'tag', x: p.x, y: p.y - 14, 'text-anchor': 'middle' }, g); tag.textContent = name(i);
+    lamps.push({ i: i, at: at, x: p.x, y: p.y, b: .1, target: .1, col: COLOR[3000], glow: glow, core: core, stops: grad.querySelectorAll('stop'), g: g, why: 'idle', passes: 30 + ((i * 7) % 19), kwh: 0, near: 0, phones: 0, predicted: null, covering: null, inMsg: null, outMsg: null });
+    if (i > 0) el('line', { class: 'mesh-link', x1: lamps[i - 1].x, y1: lamps[i - 1].y, x2: p.x, y2: p.y }, gLinks);
+  }
+  function name(i) { return 'L-' + (i + 1 < 10 ? '0' : '') + (i + 1); }
+
+  // ---------- Pedestrians ----------
+  function spawnPeds() {
+    gPeds.innerHTML = ''; peds = [];
+    var c = SCN[state.scn];
+    for (var k = 0; k < c.peds; k++) {
+      var em = state.scn === 'emergency';
+      var pos = em ? 40 + k * 26 : (L * (k + .3) / c.peds);
+      var dir = em ? 1 : (k % 2 ? -1 : 1);
+      var dot = el('circle', { r: 3.2, fill: '#DDE2FF' }, gPeds);
+      var halo = el('circle', { r: 7, fill: 'rgba(221,226,255,.12)' }, gPeds);
+      peds.push({ s: pos, dir: dir, v: c.speed * (0.8 + ((k * 37) % 10) / 25), off: ((k * 5) % 7) - 3, dot: dot, halo: halo, wait: 0 });
+    }
+  }
+
+  // ---------- Zones for emergency ----------
+  function drawZones() {
+    var z = $('#zones'); z.innerHTML = '';
+    if (state.scn !== 'emergency') return;
+    var a = walk.getPointAtLength(0), b = walk.getPointAtLength(L);
+    el('circle', { cx: a.x + 20, cy: a.y - 10, r: 110, fill: 'url(#g-hazard)' }, z);
+    var t1 = el('text', { class: 'zone-label', x: a.x + 10, y: a.y - 70, fill: '#FF6B5F' }, z); t1.textContent = 'HAZARD · SMOKE';
+    el('circle', { cx: b.x - 10, cy: b.y, r: 70, fill: 'url(#g-safe)' }, z);
+    el('circle', { cx: b.x - 10, cy: b.y, r: 22, fill: 'none', stroke: '#5CE1FF', 'stroke-dasharray': '3 4' }, z);
+    var t2 = el('text', { class: 'zone-label', x: b.x - 40, y: b.y - 28, fill: '#5CE1FF', 'text-anchor': 'end' }, z); t2.textContent = 'ASSEMBLY POINT';
+  }
+
+  function legend() {
+    var c = SCN[state.scn], h;
+    if (state.scn === 'emergency') h = '<span><i style="background:#5CE1FF"></i>Evacuation corridor (pulse-beacon)</span><span><i style="background:#FF6B5F"></i>Do not enter</span>';
+    else h = '<span><i style="background:' + rgb(COLOR[c.k]) + '"></i>' + c.k + ' K' + (state.scn === 'midnight' ? ' amber, residential' : state.scn === 'fog' ? ', warmer to cut glare' : ' warm white') + '</span>';
+    h += '<span><i style="background:#DDE2FF"></i>Pedestrian</span><span><i style="background:var(--purple)"></i>Anonymous mesh message</span>';
+    $('[data-legend]').innerHTML = h;
+  }
+
+  // ---------- Simulation ----------
+  var last = performance.now(), phase = 0, energyHist = [], lastUi = 0, lastPacket = 0;
+  function step(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now; phase += dt;
+    var c = SCN[state.scn], em = state.scn === 'emergency';
+
+    // move people
+    peds.forEach(function (p) {
+      if (p.wait > 0) { p.wait -= dt; }
+      else {
+        p.s += p.dir * p.v * dt;
+        if (em) { if (p.s > L - 30) { p.s = L - 30 - Math.random() * 14; p.v = 0; } }
+        else if (p.s > L - 10 || p.s < 10) { p.dir *= -1; p.s = Math.max(10, Math.min(L - 10, p.s)); p.wait = 1 + Math.random() * 2; }
+      }
+      var q = walk.getPointAtLength(p.s);
+      var x = q.x + p.off, y = q.y + p.off * .6;
+      p.x = x; p.y = y;
+      p.dot.setAttribute('cx', x); p.dot.setAttribute('cy', y);
+      p.halo.setAttribute('cx', x); p.halo.setAttribute('cy', y);
+    });
+
+    // per-lamp decisions
+    lamps.forEach(function (l) { l.near = 0; l.phones = 0; l.predicted = null; l.covering = null; l.inMsg = null; l.outMsg = null; l.why = 'idle'; l.target = c.base; l.col = COLOR[c.k] || COLOR[3000]; });
+    peds.forEach(function (p) {
+      lamps.forEach(function (l) {
+        var d = Math.hypot(l.x - p.x, l.y - p.y);
+        if (d < 60) l.near++;
+        if (d < 120) l.phones++;
+        if (state.failed[l.i]) {
+          if (d < c.bubble * 1.3) [l.i - 1, l.i + 1].forEach(function (j) {
+            var n = lamps[j]; if (!n || state.failed[j]) return;
+            var v = c.peak * (1 - d / (c.bubble * 1.3)) + .15;
+            if (v > n.target) { n.target = v; n.why = 'covering'; n.covering = l.i; }
+          });
+          return;
+        }
+        if (!em && d < c.bubble) {
+          var v = c.base + (c.peak - c.base) * (1 - d / c.bubble);
+          if (v > l.target) { l.target = v; l.why = 'bubble'; }
+        }
+      });
+      // predictive: neighbours ahead pre-warm
+      if (!em && p.v > 0) {
+        var nearest = lamps.reduce(function (a, b) { return Math.abs(b.at - p.s) < Math.abs(a.at - p.s) ? b : a; });
+        [1, 2].forEach(function (k) {
+          var n = lamps[nearest.i + p.dir * k]; if (!n || state.failed[n.i]) return;
+          var v = c.base + (c.peak - c.base) * (k === 1 ? .55 : .3);
+          if (v > n.target) { n.target = v; n.why = 'predict'; }
+          if (!n.predicted || k === 1) n.predicted = { from: nearest.i, eta: Math.max(1, Math.round(Math.abs(n.at - p.s) / p.v)) };
+          if (!state.failed[nearest.i]) { nearest.outMsg = { to: nearest.i + p.dir, dir: p.dir }; if (k === 1) n.inMsg = { from: nearest.i }; }
+        });
+      }
+    });
+    if (em) {
+      lamps.forEach(function (l) {
+        if (state.failed[l.i]) return;
+        if (l.i < 2) { l.target = .35; l.col = COLOR.red; l.why = 'hazard'; }
+        else {
+          var w = reduce ? .6 : Math.max(0, Math.sin(phase * 3.2 - l.i * .7));
+          l.target = .55 + .45 * w; l.col = COLOR.cyan; l.why = 'corridor';
+          if (l.i < N - 1) { l.outMsg = { to: l.i + 1, dir: 1 }; }
+          if (l.i > 2) l.inMsg = { from: l.i - 1 };
+        }
+      });
+    }
+    lamps.forEach(function (l) {
+      if (state.failed[l.i]) { l.target = 0; l.why = 'off'; }
+      var rate = l.target > l.b ? 4 : 1.2; // brighten fast, dim gently
+      l.b += (l.target - l.b) * Math.min(1, rate * dt);
+      l.kwh += l.b * 0.06 * dt / 3600 * 60; // scaled so numbers move
+      var r = 22 + l.b * (state.scn === 'fog' ? 80 : 64);
+      l.glow.setAttribute('r', r.toFixed(1));
+      var cs = rgb(l.col);
+      l.stops[0].setAttribute('stop-color', cs); l.stops[1].setAttribute('stop-color', cs); l.stops[2].setAttribute('stop-color', cs);
+      l.stops[0].setAttribute('stop-opacity', (.25 + .7 * l.b).toFixed(2));
+      l.stops[1].setAttribute('stop-opacity', (.05 + .3 * l.b).toFixed(2));
+      l.core.setAttribute('fill', state.failed[l.i] ? rgb(COLOR.off) : rgb(l.col, .45 + .55 * l.b));
+    });
+
+    // mesh packets
+    if (state.mesh && now - lastPacket > (em ? 260 : 420)) {
+      lastPacket = now;
+      var senders = lamps.filter(function (l) { return l.outMsg && lamps[l.outMsg.to] && !state.failed[l.outMsg.to]; });
+      if (senders.length) {
+        var s = senders[Math.floor(Math.random() * senders.length)], t = lamps[s.outMsg.to];
+        packets.push({ a: s, b: t, p: 0, dot: el('circle', { r: 2.6, class: 'packet' }, gPk) });
+      }
+    }
+    packets = packets.filter(function (k) {
+      k.p += dt * 2.2;
+      if (k.p >= 1 || !state.mesh) { k.dot.remove(); return false; }
+      k.dot.setAttribute('cx', k.a.x + (k.b.x - k.a.x) * k.p);
+      k.dot.setAttribute('cy', k.a.y + (k.b.y - k.a.y) * k.p);
+      k.dot.setAttribute('opacity', Math.sin(k.p * Math.PI).toFixed(2));
+      return true;
+    });
+
+    // energy (rolling 8 s)
+    var avg = lamps.reduce(function (a, l) { return a + l.b; }, 0) / N;
+    energyHist.push(avg); if (energyHist.length > 400) energyHist.shift();
+
+    if (now - lastUi > 220) { lastUi = now; ui(); }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- UI ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function setV(k, h) { var e = $('[data-v="' + k + '"]'); if (e) e.innerHTML = h; }
+  function live(k, on) { var e = $('[data-box="' + k + '"]'); if (e) e.classList.toggle('is-live', !!on); }
+
+  function ui() {
+    var c = SCN[state.scn], l = lamps[state.sel], off = !!state.failed[l.i];
+    var el2 = Math.floor((performance.now() - state.t0) / 1000);
+    var mins = c.time[0] * 60 + c.time[1] + Math.floor(el2 / 4);
+    $('[data-clock]').textContent = pad(Math.floor(mins / 60) % 24) + ':' + pad(mins % 60);
+    var use = energyHist.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, energyHist.length);
+    $('[data-save]').textContent = '−' + Math.round((1 - use) * 100) + '%';
+    $('[data-use]').style.width = Math.max(2, use * 100).toFixed(1) + '%';
+
+    $$('.lamp').forEach(function (g, i) { g.classList.toggle('is-sel', i === state.sel); g.classList.toggle('is-off', !!state.failed[i]); g.setAttribute('aria-label', name(i) + (state.failed[i] ? ', offline' : ', ' + Math.round(lamps[i].b * 100) + '% brightness')); g.setAttribute('aria-pressed', String(i === state.sel)); });
+    $('[data-sel-id]').textContent = name(l.i);
+    var st = off ? '<b style="color:var(--red)">Offline</b> · neighbours covering its zone' : l.why === 'covering' ? '<b style="color:var(--amber)">Covering</b> for ' + name(l.covering) : '<b style="color:var(--green)">Online</b> · ' + c.label.toLowerCase();
+    $('[data-sel-status]').innerHTML = st;
+    var fb = $('[data-fail]'); fb.textContent = (off ? 'Bring ' : 'Take ') + name(l.i) + (off ? ' back online' : ' offline'); fb.setAttribute('aria-pressed', String(off));
+
+    var m = Math.round(l.near), lux = c.ambient + Math.round(l.b * 9);
+    if (off) {
+      ['motion', 'ambient', 'phones', 'camera', 'meshin', 'predict2'].forEach(function (k) { setV(k, ''); });
+      setV('motion', '<b>—</b> no power');
+      setV('phones', '—'); setV('camera', '—');
+      setV('reason', 'No decisions while offline. The two neighbours on either side extend their safety bubbles over this stretch of path.');
+      setV('meshout', '<b>silent</b>'); setV('meshin', '← neighbours <b>noticed in 2 s</b>');
+      setV('predict', '—');
+      setV('output', '<b>0%</b> · off'); var mt = $('[data-v="meter"]'); mt.style.width = '0%';
+      setV('insights', 'Passes kept by neighbours');
+      setV('maint', '<b style="color:var(--red)">Fault reported</b> · crew notified');
+      ['sensors', 'phones', 'camera', 'edge', 'mesh', 'predict', 'output'].forEach(function (k) { live(k, false); });
+      live('maint', true); live('insights', false);
+      return;
+    }
+    setV('motion', 'Motion <b>' + (m ? m + (m === 1 ? ' person' : ' people') + ' &lt;15 m' : 'none') + '</b>');
+    setV('ambient', 'Ambient <b>' + lux + ' lux</b> · ' + (state.scn === 'fog' ? '<b>fog, 40 m</b>' : 'clear'));
+    setV('phones', '<b>' + l.phones + '</b> nearby · IDs hashed, dropped in 2 s');
+    setV('camera', m > 1 || state.scn === 'emergency' ? 'Counting on device · <b>' + m + '</b>' : 'Idle · motion is clear');
+    live('sensors', m > 0); live('phones', l.phones > 0); live('camera', m > 1 || state.scn === 'emergency');
+
+    var reasons = {
+      bubble: 'Someone is within ' + Math.round(c.bubble * M_PER_UNIT) + ' m: open a safety bubble around them, then let the block fall back to dark.',
+      predict: name(l.predicted ? l.predicted.from : l.i) + ' says someone is heading this way. Pre-warming so they never walk into darkness.',
+      covering: name(l.covering) + ' is offline. Extending this bubble to cover its stretch of path.',
+      corridor: 'Evacuation: pulse in sequence toward the assembly point, calm and visible, never strobing.',
+      hazard: 'Inside the hazard zone: dim red, “do not enter”. Routing people away.',
+      idle: state.scn === 'midnight' ? 'After midnight, residential: hold warm amber at 5% so the street and the wildlife can rest.' : state.scn === 'fog' ? 'Fog: higher base light and warmer colour to cut glare for cyclists and drivers.' : 'Nobody nearby: hold low, warm light for orientation.'
+    };
+    setV('reason', '<b style="color:var(--text)">' + Math.round(l.b * 100) + '% · ' + (c.k ? c.k + ' K' : l.why === 'hazard' ? 'red' : 'cyan') + '</b> — ' + reasons[l.why]);
+    live('edge', l.why !== 'idle');
+
+    setV('meshout', l.outMsg ? '→ ' + name(l.outMsg.to) + ' <b>' + (state.scn === 'emergency' ? 'pulse' : 'presence') + '</b>' : '→ <b>nothing to share</b>');
+    setV('meshin', l.inMsg ? '← ' + name(l.inMsg.from) + ' <b>presence</b>' : l.covering !== null ? '← ' + name(l.covering) + ' <b>silent</b>' : '← quiet');
+    live('mesh', !!(l.outMsg || l.inMsg || l.covering !== null));
+
+    if (state.scn === 'emergency') { setV('predict', 'Flow <b>toward assembly</b>'); setV('predict2', 'ETA ' + (N - l.i) * 3 + ' s to safety'); }
+    else if (l.predicted) { setV('predict', 'Arrival in <b>~' + l.predicted.eta + ' s</b>'); setV('predict2', 'from ' + name(l.predicted.from)); }
+    else if (m) { setV('predict', '<b>Passing now</b>'); setV('predict2', 'Dim again in ~4 s'); }
+    else { setV('predict', state.scn === 'midnight' ? '<b>Quiet</b>, likely 10+ min' : '<b>No one expected</b>'); setV('predict2', 'Holding low'); }
+    live('predict', !!l.predicted || state.scn === 'emergency');
+
+    var mt2 = $('[data-v="meter"]');
+    mt2.style.width = Math.round(l.b * 100) + '%'; mt2.style.backgroundColor = rgb(l.col);
+    setV('output', '<b>' + Math.round(l.b * 100) + '%</b> · ' + (c.k ? c.k + ' K' : state.scn === 'emergency' && l.i < 2 ? 'red' : 'cyan pulse'));
+    live('output', l.b > c.base + .08);
+    setV('insights', '<b>' + (l.passes + Math.floor((performance.now() - state.t0) / 9000)) + '</b> passes · ' + (0.18 + l.kwh).toFixed(2) + ' kWh this hour');
+    setV('maint', '<b style="color:var(--green)">Healthy</b> · driver 41 °C');
+    live('insights', false); live('maint', false);
+  }
+
+  // ---------- Controls ----------
+  function select(i) { state.sel = Math.max(0, Math.min(N - 1, i)); $('[data-hint]').classList.add('is-gone'); ui(); }
+  gLamps.addEventListener('click', function (e) { var g = e.target.closest('.lamp'); if (g) select(+g.dataset.i); });
+  gLamps.addEventListener('keydown', function (e) {
+    var g = e.target.closest('.lamp'); if (!g) return;
+    var i = +g.dataset.i;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var j = i + (e.key === 'ArrowRight' ? 1 : -1); if (lamps[j]) { lamps[j].g.focus(); select(j); } }
+  });
+  $$('[data-step]').forEach(function (b) { b.addEventListener('click', function () { select(state.sel + +b.dataset.step); }); });
+  $$('[data-scn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.scn = b.dataset.scn; state.t0 = performance.now(); energyHist = [];
+      $$('[data-scn]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#map').classList.toggle('is-fog', state.scn === 'fog');
+      spawnPeds(); drawZones(); legend(); ui();
+    });
+  });
+  $('[data-mesh]').addEventListener('click', function (e) {
+    state.mesh = !state.mesh; e.currentTarget.setAttribute('aria-pressed', String(state.mesh));
+    $('#svg').classList.toggle('mesh-off', !state.mesh);
+  });
+  $('[data-fail]').addEventListener('click', function () {
+    if (state.failed[state.sel]) delete state.failed[state.sel]; else state.failed[state.sel] = true;
+    ui();
+  });
+
+  // Decorative traffic on the road
+  var cars = $('#cars'), carList = [];
+  for (var k = 0; k < 4; k++) { var cc = el('g', {}, cars); el('rect', { width: 16, height: 6, rx: 2, fill: '#1A1F33' }, cc); el('circle', { cx: 16, cy: 1.5, r: 1.6, fill: '#FFE7C2' }, cc); el('circle', { cx: 16, cy: 4.5, r: 1.6, fill: '#FFE7C2' }, cc); carList.push({ g: cc, x: k * 260, v: 70 + k * 15, lane: k % 2 }); }
+  (function drive(t) {
+    carList.forEach(function (c) { c.x = (c.x + c.v / 60) % 1000; var x = c.x - 50, y = (c.lane ? 92 : 70) - x * 0.09; c.g.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(-5)'); });
+    requestAnimationFrame(drive);
+  })();
+
+  spawnPeds(); drawZones(); legend();
+  try { var q = new URLSearchParams(location.search).get('scn'); if (q && SCN[q]) document.querySelector('[data-scn="' + q + '"]').click(); } catch (e) {}
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

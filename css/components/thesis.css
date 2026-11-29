@@ -1,0 +1,61 @@
+/* ==========================================================================
+   COMPONENT: THESIS BLOCK (cover, abstract, chapters, citation)
+   Framework: Antigravity Modular Component Architecture
+   ========================================================================== */
+
+.thesis {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding: clamp(20px, 4vw, 48px);
+  border: var(--border-cyber);
+  border-radius: 4px;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(167, 139, 250, 0.12), transparent 60%),
+    var(--color-bg-surface);
+}
+
+/* A4 cover rendered in CSS */
+.thesis__cover {
+  position: relative;
+  aspect-ratio: 210 / 297;
+  padding: 16% 12% 12%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #FFFFFF, #F1EEF8);
+  color: #18162A;
+  border-radius: 2px;
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8), 10px 10px 0 -2px rgba(167, 139, 250, 0.25);
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+.thesis__cover:hover, .thesis__cover:focus-visible { transform: rotate(0deg) translateY(-4px); }
+.thesis__cover-title { font-family: var(--font-sans, 'Inter', sans-serif); font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0.04em; text-align: center; }
+.thesis__cover-sub { margin-top: 6%; font-size: clamp(9px, 0.9vw, 11px); line-height: 1.35; text-align: center; color: #3B3852; }
+.thesis__cover-meta { margin-top: auto; font-size: clamp(7px, 0.7vw, 9px); line-height: 1.5; text-align: center; color: #5A5770; }
+.thesis__cover-glow { position: absolute; left: 50%; top: 52%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 180, 92, 0.55), rgba(255, 180, 92, 0) 70%); pointer-events: none; }
+
+.thesis__body { display: grid; gap: var(--space-md); min-width: 0; }
+.thesis__meta { font-family: var(--font-mono); font-size: var(--font-size-2xs); letter-spacing: var(--letter-spacing-mono); color: var(--color-text-muted); line-height: 1.8; }
+.thesis__meta b { color: var(--color-text-secondary); font-weight: 500; }
+.thesis__title { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; }
+.thesis__abstract { color: var(--color-text-secondary); line-height: var(--line-height-relaxed); max-width: 70ch; }
+.thesis__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.thesis__note { font-family: var(--font-mono); font-size: var(--font-size-2xs); color: var(--color-text-muted); }
+
+.thesis__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); margin-top: var(--space-sm); }
+.thesis__h { font-family: var(--font-mono); font-size: var(--font-size-2xs); letter-spacing: var(--letter-spacing-mono); color: var(--color-accent-purple); margin-bottom: var(--space-sm); }
+.thesis__list { list-style: none; padding: 0; display: grid; gap: 8px; counter-reset: ch; }
+.thesis__list li { position: relative; padding-left: 34px; color: var(--color-text-secondary); line-height: 1.5; font-size: 0.95em; }
+.thesis__list li::before { counter-increment: ch; content: counter(ch, decimal-leading-zero); position: absolute; left: 0; top: 1px; font-family: var(--font-mono); font-size: 0.85em; color: var(--color-accent-pink); }
+.thesis__list--q li::before { content: 'Q' counter(ch); }
+
+.thesis__cite { display: none; }
+.thesis [data-copied] { color: var(--color-accent-purple); }
+
+@media (max-width: 720px) {
+  .thesis { grid-template-columns: 1fr; }
+  .thesis__cover { width: min(220px, 60%); margin: 0 auto; }
+}
