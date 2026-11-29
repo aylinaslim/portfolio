@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data-Driven UX Redesign // Case Study // Aylin Aslı Altınkılıç</title>
-  <meta name="description" content="A comprehensive UX optimization and interface restructuring under 24 hours during First Design Marathon 2026 by Bending Spoons, involving live project submission during a high-intensity individual hackathon.">
+  <title>Productive: Data-Driven UX Redesign // Case Study // Aylin Aslı Altınkılıç</title>
+  <meta name="description" content="A solo 24-hour redesign of the Productive habit tracker for Bending Spoons’ First Design Marathon 2026, built around the brief’s retention data, with a working first-session prototype.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,12 @@
   <link rel="stylesheet" href="../css/components/nav.css?v=5">
   <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
   <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <link rel="stylesheet" href="../css/components/device-mockup.css?v=2">
+  <style>
+    .pd-embed .prototype-embed__frame { height: clamp(760px, 92vh, 920px); }
+    @media (max-width: 760px) { .pd-embed .prototype-embed__frame { height: 1400px; } }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
@@ -160,93 +166,167 @@
         </nav>
 
         <header class="case-study__hero">
-          <p class="case-study__kicker">[ PRJ_01 // DATA-DRIVEN UX ]</p>
-          <h1 class="case-study__title">Data-Driven UX Redesign for Productive Hackathon</h1>
-          <p class="case-study__lede">A comprehensive UX optimization and interface restructuring under 24 hours during First Design Marathon 2026 by Bending Spoons, involving live project submission during a high-intensity individual hackathon.</p>
+          <p class="case-study__kicker">[ PRJ_01 // DATA-DRIVEN UX // 24-HOUR SPRINT ]</p>
+          <h1 class="case-study__title">Productive: designing the first week around what the data says keeps people</h1>
+          <p class="case-study__lede">A solo, 24-hour redesign of Productive, a habit tracker, for Bending Spoons’ First Design Marathon 2026. The brief came with real usage numbers. I used them to rework onboarding, the navigation and the daily logging loop. Afterwards I came back to build the first session as a working prototype and to finish what the clock cut short.</p>
           <div class="case-study__tags">
             <span class="behance-tag">First Design Marathon 2026</span>
             <span class="behance-tag">Data-Driven UX</span>
-            <span class="behance-tag">User Research</span>
-            <span class="behance-tag">Interaction Design</span>
-            <span class="behance-tag">Figma Systems</span>
+            <span class="behance-tag">Retention</span>
+            <span class="behance-tag">Mobile App</span>
+            <span class="behance-tag">Live Prototype</span>
           </div>
           <div class="case-study__actions">
+            <a href="#pd-demo" class="btn btn--contact">[ TRY THE PROTOTYPE ↓ ]</a>
             <a href="../index.html#work" class="btn btn--ghost">[ ← BACK TO WORK ]</a>
           </div>
         </header>
 
         <div class="case-study__meta">
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Role</span>
-            <span class="case-study__meta-val">UX / UI Designer</span>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Role</span><span class="case-study__meta-val">Solo product designer</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Host</span><span class="case-study__meta-val">Bending Spoons</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Duration</span><span class="case-study__meta-val">24 hours, then a revisit</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Platform</span><span class="case-study__meta-val">iOS</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Tools</span><span class="case-study__meta-val">Figma, Photoshop, HTML/JS</span></div>
+          <div class="case-study__meta-item"><span class="case-study__meta-key">Focus</span><span class="case-study__meta-val">Onboarding, retention loop</span></div>
+        </div>
+
+        <section class="nx-live" id="pd-demo" aria-labelledby="pd-live">
+          <div class="case-study__body">
+            <div>
+              <p class="case-study__section-title">[ LIVE PROTOTYPE // TRY IT FIRST ]</p>
+              <h2 id="pd-live">The first session, start to finish</h2>
+              <p>Go from the welcome screen to your first logged habit: pick a habit, find your streak, join a challenge, invite a friend, then use the app. The notes beside the phone explain each decision and the number behind it. To see the 7-day moment without waiting a week, use “Skip ahead 6 days”.</p>
+            </div>
           </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Context</span>
-            <span class="case-study__meta-val">First Design Marathon 2026</span>
+          <figure class="prototype-embed pd-embed">
+            <iframe class="prototype-embed__frame" id="pd-frame" src="productive-prototype/index.html" title="Productive first-session prototype"></iframe>
+            <figcaption class="prototype-embed__bar">
+              <span>[ PROTOTYPE // SAMPLE DATA, NUMBERS FROM THE HACKATHON BRIEF ]</span>
+              <a href="productive-prototype/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ OPEN FULL SCREEN ↗ ]</a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+            <img src="../assets/images/work/hackathon/01.png" alt="Cover board: the redesigned Tracker and Stats screens on two iPhones, with the mission, project type, role and platform" loading="lazy">
           </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Host</span>
-            <span class="case-study__meta-val">Bending Spoons</span>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 01 // AS SUBMITTED AFTER 24 HOURS ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pd-brief">
+            <p class="case-study__section-title">[ 01 // THE BRIEF ]</p>
+            <h2 id="pd-brief">A good-looking app that people stop opening</h2>
+            <p>Productive is a colourful, well-made habit tracker. The trouble was retention: people found it hard to stay consistent, and many dropped off right after onboarding. The brief came with live usage analytics. The task was to find where the app was losing people and redesign around it, in 24 hours, alone.</p>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+            <img src="../assets/images/work/hackathon/02.png" alt="Board: the original Today, Challenges and Explore screens next to the problem statement and deliverables" loading="lazy">
           </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Duration</span>
-            <span class="case-study__meta-val">24 hours</span>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 02 // THE ORIGINAL APP AND THE BRIEF ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pd-data">
+            <p class="case-study__section-title">[ 02 // THE DATA ]</p>
+            <h2 id="pd-data">Three numbers that set the direction</h2>
+            <ul class="case-study__list">
+              <li><strong>23% left during onboarding.</strong> The flow started with a long questionnaire of vague questions, then put paywalls in front of the first useful moment.</li>
+              <li><strong>Explore got 4% of interactions,</strong> while taking up one of the four slots in the bottom navigation.</li>
+              <li><strong>14% vs 79%.</strong> Only 14% of people building a habit alone reached a 7-day streak. Among people in a challenge it was 79%, and 68% went on to 21 days. That gap is where most of the redesign went.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+            <img src="../assets/images/work/hackathon/03.png" alt="Board: three data cards. 23% onboarding drop-off, 4% Explore tab interaction, 14% solo habit success against 79% in challenges" loading="lazy">
           </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Tools</span>
-            <span class="case-study__meta-val">Figma, Photoshop</span>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 03 // WHERE THE APP WAS LOSING PEOPLE ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pd-onb">
+            <p class="case-study__section-title">[ 03 // ONBOARDING ]</p>
+            <h2 id="pd-onb">Get to the first habit faster, and make it yours</h2>
+            <p>I removed the questionnaire. Sign-in can be skipped, and the trial offer has a clear “Not now”. Next, people pick their first habits, and they can write one of their own for free. Custom habits used to be premium-only. Letting people make one gives the app personal relevance from the first minute, while extra custom habits remain something to pay for.</p>
+            <p>After that, the flow points out where the streak lives, then offers a first challenge and the option to bring a friend. People who join a challenge with a friend are 2.4× more likely to finish it.</p>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+            <img src="../assets/images/work/hackathon/04.png" alt="Board: the current onboarding flow against the updated one, with notes on each step" loading="lazy">
           </div>
-          <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Fields</span>
-            <span class="case-study__meta-val">Interaction Design, Mobile App</span>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 04 // CURRENT VS UPDATED ONBOARDING ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pd-arch">
+            <p class="case-study__section-title">[ 04 // NAVIGATION ]</p>
+            <h2 id="pd-arch">Explore’s slot went to Challenges and Social</h2>
+            <p>With Explore at 4% of interactions, I gave its place in the bottom navigation to a Challenges hub and a Social feed, the two places the data pointed to. The streak moved from the Stats page to the header of every screen, because people who reach a 7-day streak are twice as likely to come back. A menu holds profile, settings and friends.</p>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+            <img src="../assets/images/work/hackathon/05.png" alt="Board: the new Tracker with today’s tasks and challenges, the streak in the header, and the new bottom navigation" loading="lazy">
           </div>
+          <figcaption class="mock-stage__cap"><span>[ BOARD 05 // THE NEW STRUCTURE ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="pd-hub">
+            <p class="case-study__section-title">[ 05 // CHALLENGES, STATS, SOCIAL ]</p>
+            <h2 id="pd-hub">Feedback people can act on</h2>
+            <p>The Challenges hub has two tabs: one to browse what’s starting soon, and one to create your own challenge and invite friends. Stats swapped its static gauges for weekly progress, the challenge comparison, and a chart per habit. Social shows friends’ milestones so progress is visible to someone. Quick Log, the yellow button available from every tab, lets you tick off everything you did in one go.</p>
+          </section>
+        </div>
+
+        <div class="mock-pair">
+          <figure class="mock-stage">
+            <div class="win">
+              <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+              <img src="../assets/images/work/hackathon/06.png" alt="Board: the Challenges hub with ongoing and popular challenges, and the new Stats screen" loading="lazy">
+            </div>
+            <figcaption class="mock-stage__cap"><span>[ BOARD 06 // CHALLENGES HUB AND STATS ]</span></figcaption>
+          </figure>
+          <figure class="mock-stage">
+            <div class="win">
+              <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Productive — hackathon submission</span><span></span></div>
+              <img src="../assets/images/work/hackathon/07.png" alt="Board: the Quick Log bottom sheet and the Social feed" loading="lazy">
+            </div>
+            <figcaption class="mock-stage__cap"><span>[ BOARD 07 // QUICK LOG AND SOCIAL ]</span></figcaption>
+          </figure>
         </div>
 
         <div class="case-study__body">
-          <section aria-labelledby="overview-title">
-            <p class="case-study__section-title">[ 01 // OVERVIEW ]</p>
-            <h2 id="overview-title">Project framing</h2>
-            <p>Productive is a focus and productivity product that needed a data-driven UX pass under extreme time pressure. The brief asked for a redesigned mobile experience that could be submitted live during the marathon.</p>
-            <p>The case boards document the research-to-interface arc: problem framing, interaction restructuring, and the high-fidelity screens delivered before the 24-hour cutoff.</p>
+          <section aria-labelledby="pd-after">
+            <p class="case-study__section-title">[ 06 // AFTER THE 24 HOURS ]</p>
+            <h2 id="pd-after">What I fixed when I came back to it</h2>
+            <p>The boards above are exactly what I submitted. Rebuilding the flow as a prototype showed me what the deadline had cut short:</p>
+            <ul class="case-study__list">
+              <li><strong>The headline stat was worded wrong.</strong> The Stats screen said people in a challenge are “79% more likely” to reach a 7-day streak. The data actually says 79% of them get there, against 14% of people going solo. That’s a far bigger gap than “79% more likely” suggests. The prototype shows the two numbers side by side.</li>
+              <li><strong>Unfinished states.</strong> The habit chart was cut off and never designed. Quick Log had no “all done” state, and there was nothing for day one, empty lists or searches with no results. All of these now exist, along with a locked state for a second custom habit and the 7-day milestone.</li>
+              <li><strong>The streak needed explaining.</strong> Moving the streak to the header wasn’t enough on its own. A one-time pointer during onboarding now shows where it lives.</li>
+            </ul>
           </section>
-          <section aria-labelledby="approach-title">
-            <p class="case-study__section-title">[ 02 // APPROACH ]</p>
-            <h2 id="approach-title">How the system was built</h2>
-            <p>The work compressed user research, information architecture, and UI systems into a single sprint. Decisions were grounded in productive-task data rather than decorative redesign.</p>
-            <p>Figma carried the interface system; Photoshop supported presentation boards. The resulting boards keep the original project narrative intact as a dedicated local case study.</p>
+          <section aria-labelledby="pd-next">
+            <p class="case-study__section-title">[ 07 // NEXT ]</p>
+            <h2 id="pd-next">What I would test first</h2>
+            <p>I kept the trial offer early, because that’s where the business converts. Before shipping, the first thing I would test is showing it before the first habit versus after the first logged day, and measuring both trial starts and day-7 retention. After that, I’d track how often the challenge offered during onboarding is taken up, compared with challenges found later in the hub.</p>
           </section>
         </div>
-
-        <section class="case-study__gallery" aria-label="Project boards">
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/01.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 1 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 01 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/02.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 2 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 02 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/03.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 3 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 03 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/04.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 4 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 04 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/05.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 5 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 05 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/06.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 6 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 06 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/hackathon/07.png" alt="Data-Driven UX Redesign for Productive Hackathon — board 7 of 7" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 07 // DATA-DRIVEN UX ]</figcaption>
-          </figure>
-        </section>
 
         <nav class="case-study__pager" aria-label="Adjacent case studies">
         <a class="case-study__pager-link" href="primo-conto.html">
@@ -291,5 +371,14 @@
     </footer>
   </div>
   <script src="../js/site.js"></script>
+  <script>
+    // On phones the prototype stacks the explainer under the app, so it reports its height
+    window.addEventListener('message', (e) => {
+      if (!e.data || e.data.type !== 'productive-proto') return;
+      const f = document.getElementById('pd-frame');
+      if (f && e.data.height && window.innerWidth <= 760) f.style.height = e.data.height + 'px';
+      else if (f) f.style.height = '';
+    });
+  </script>
 </body>
 </html>
