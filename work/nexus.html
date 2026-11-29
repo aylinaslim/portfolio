@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus // Case Study // Aylin Aslı Altınkılıç</title>
-  <meta name="description" content="A comprehensive UX redesign of enterprise People Metrics Reporting (PMR), moving from passive high-density data tables to an active AI co-pilot model and a multi-layered spatial information architecture.">
+  <meta name="description" content="Nexus: a shipped redesign of a finance platform’s people-metrics reports and month-end close, with readable dense tables and an AI copilot that points at the exact cells it means. Includes a live prototype.">
   <meta name="theme-color" content="#09090B">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../css/components/nav.css?v=5">
   <link rel="stylesheet" href="../css/components/behance-grid.css?v=5">
   <link rel="stylesheet" href="../css/components/case-study.css?v=5">
+  <link rel="stylesheet" href="../css/components/prototype-embed.css?v=1">
+  <link rel="stylesheet" href="../css/components/device-mockup.css?v=1">
 </head>
 <body>
   <a href="#main-content" class="sr-only sr-only-focusable">[ SKIP TO MAIN CONTENT ]</a>
@@ -156,82 +158,224 @@
           <span aria-hidden="true">/</span>
           <a href="../index.html#work">[ 01 // WORK ]</a>
           <span aria-hidden="true">/</span>
-          <span>[ PRJ_03 // B2B SAAS & ASSISTED INTELLIGENCE ]</span>
+          <span>[ PRJ_03 // B2B SAAS &amp; AI COPILOT ]</span>
         </nav>
 
         <header class="case-study__hero">
-          <p class="case-study__kicker">[ PRJ_03 // B2B SAAS & ASSISTED INTELLIGENCE ]</p>
-          <h1 class="case-study__title">Nexus: Humanizing Enterprise Intelligence</h1>
-          <p class="case-study__lede">A comprehensive UX redesign of enterprise People Metrics Reporting (PMR), moving from passive high-density data tables to an active AI co-pilot model and a multi-layered spatial information architecture.</p>
+          <p class="case-study__kicker">[ PRJ_03 // B2B SAAS &amp; AI COPILOT ]</p>
+          <h1 class="case-study__title">Nexus: making finance data readable, and the AI accountable</h1>
+          <p class="case-study__lede">A redesign of the people-metrics and month-end close workspace in a finance platform used by CFO teams. I designed dense tables that a controller can scan in seconds, and an AI copilot that points at the exact cells it is talking about. The redesign shipped to customers.</p>
           <div class="case-study__tags">
             <span class="behance-tag">B2B SaaS</span>
-            <span class="behance-tag">AI Co-pilot</span>
+            <span class="behance-tag">AI Copilot</span>
+            <span class="behance-tag">Data Tables</span>
             <span class="behance-tag">Data Visualization</span>
-            <span class="behance-tag">Design Systems</span>
-            <span class="behance-tag">Information Architecture</span>
+            <span class="behance-tag">Live Prototype</span>
           </div>
           <div class="case-study__actions">
+            <a href="#nx-prototype" class="btn btn--contact">[ TRY THE LIVE PROTOTYPE ↓ ]</a>
             <a href="../index.html#work" class="btn btn--ghost">[ ← BACK TO WORK ]</a>
-            <a href="https://www.behance.net/gallery/246087081/Nexus" class="btn btn--linkedin" target="_blank" rel="noopener noreferrer">[ SOURCE ON BEHANCE ↗ ]</a>
           </div>
         </header>
 
         <div class="case-study__meta">
           <div class="case-study__meta-item">
             <span class="case-study__meta-key">Role</span>
-            <span class="case-study__meta-val">UX / UI Designer</span>
+            <span class="case-study__meta-val">Product Designer</span>
           </div>
           <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Domain</span>
-            <span class="case-study__meta-val">B2B SaaS</span>
+            <span class="case-study__meta-key">Team</span>
+            <span class="case-study__meta-val">2 designers, PMs, engineers</span>
           </div>
           <div class="case-study__meta-item">
-            <span class="case-study__meta-key">System</span>
-            <span class="case-study__meta-val">People Metrics Reporting</span>
+            <span class="case-study__meta-key">Client</span>
+            <span class="case-study__meta-val">US finance startup (NDA)</span>
           </div>
           <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Focus</span>
-            <span class="case-study__meta-val">AI Co-pilot</span>
+            <span class="case-study__meta-key">Users</span>
+            <span class="case-study__meta-val">CFOs, controllers, FP&amp;A</span>
           </div>
           <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Fields</span>
-            <span class="case-study__meta-val">UI/UX, Web Design</span>
+            <span class="case-study__meta-key">Setup</span>
+            <span class="case-study__meta-val">Remote, via EOR</span>
           </div>
           <div class="case-study__meta-item">
-            <span class="case-study__meta-key">Output</span>
-            <span class="case-study__meta-val">Interface architecture</span>
+            <span class="case-study__meta-key">Status</span>
+            <span class="case-study__meta-val">Shipped to customers</span>
           </div>
+        </div>
+
+        <section class="nx-live" id="nx-prototype" aria-labelledby="nx-live">
+          <div class="case-study__body">
+            <div>
+              <p class="case-study__section-title">[ LIVE PROTOTYPE // TRY IT FIRST ]</p>
+              <h2 id="nx-live">Find, check and sign off the agent’s findings</h2>
+              <p>This is the core of the workspace rebuilt in code, with invented data. Click a purple cell or a numbered badge, mark a finding reviewed, ask the agent a question, or open Close Management from the left rail.</p>
+            </div>
+          </div>
+          <figure class="mock-stage">
+            <div class="mac mac--live" data-mac-live>
+              <div class="mac__lid"><div class="mac__screen"><iframe src="nexus-prototype/index.html" title="Nexus live prototype" loading="lazy"></iframe></div></div>
+              <div class="mac__base" aria-hidden="true"></div>
+            </div>
+            <figcaption class="mock-stage__cap">
+              <span>[ “DEMO STATES” SHOWS LOADING, ERROR AND ALL-CLEAR // MOON ICON FOR DARK MODE ]</span>
+              <a href="nexus-prototype/index.html" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">[ OPEN FULL SCREEN ↗ ]</a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <div class="case-study__body">
+          <section aria-labelledby="nx-context">
+            <p class="case-study__section-title">[ 01 // CONTEXT ]</p>
+            <h2 id="nx-context">A finance platform where every number has to be defended</h2>
+            <p>The platform helps finance teams at growing companies close their books and report on people costs. It pulls HRIS and Payroll data into one workspace, and an AI agent checks the data before anyone signs off. “Nexus” is a stand-in name: the product is under NDA, so this page shows no logo and every figure is invented.</p>
+            <p>I worked there as a junior product designer alongside Mattia, our senior designer. Michelle, a part-time service designer, mapped how CFOs actually move through the month. The rest of the team were PMs and engineers, and we all worked remotely across time zones.</p>
+          </section>
+
+          <section aria-labelledby="nx-problem">
+            <p class="case-study__section-title">[ 02 // THE PROBLEM ]</p>
+            <h2 id="nx-problem">Two kinds of overload</h2>
+            <ul class="case-study__list">
+              <li><strong>Tables too dense to trust.</strong> A People Metrics Report is twelve months by a dozen departments, plus subtotals, for several metrics. Without clear structure, a real $0, a missing value and a subtotal all look alike, and people fall back to exporting to Excel.</li>
+              <li><strong>An AI that talked past the data.</strong> The agent found real problems, such as geography mismatches between HRIS and Payroll, but reported them as paragraphs. The reader had to find the cells it meant on their own.</li>
+              <li><strong>Hard data constraints.</strong> Some departments only exist for part of the year, some extracts arrive with blanks, and the CFO view needs subtotals that other roles don’t. The design had to work with that data as it was.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Nexus — Challenge.fig</span><span></span></div>
+            <img src="../assets/images/work/nexus/01.png" alt="Original challenge board: the People Metrics Report with the anomaly copilot beside it" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ THE STARTING POINT // REPORT AND AGENT AS TWO SEPARATE THINGS ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="nx-tables">
+            <p class="case-study__section-title">[ 03 // TABLES ]</p>
+            <h2 id="nx-tables">Tables you can read without exporting</h2>
+            <p>I treated the table as the product, not as a fallback for the chart. Each rule answers one way a dense table gets misread.</p>
+            <ul class="case-study__list">
+              <li><strong>Subtotals look different from data.</strong> CFO Total is bold and set off by a stronger divider, and its header says what it sums. Nobody adds it to the department next to it.</li>
+              <li><strong>Missing is not zero.</strong> A blank cell shows a dashed mark, and a real $0 that the agent flagged is tinted red. These are two problems with two fixes, so they look different.</li>
+              <li><strong>Colour only where action is needed.</strong> Purple means “the agent found something here”, red means “a value is missing”, green means “a person reviewed it”. Everything else stays neutral.</li>
+              <li><strong>Numbers that line up.</strong> Tabular figures, right-aligned, one unit stated in the subtitle instead of repeated in every cell.</li>
+              <li><strong>Keep your place.</strong> Months stay pinned on the left, headers stay pinned on top, and hovering a cell lights up its row and column.</li>
+              <li><strong>Header icons with one job each.</strong> A filter icon shows the column is filtered, an info icon explains what a department includes, and a menu holds column actions.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="mac mac--scroll" tabindex="0" aria-label="People Metrics Report table view: Monthly Comparison, CFO Total and XLT Spend tables with subtotal rows and tinted cells. Hover or focus to scroll the screen.">
+            <div class="mac__lid"><div class="mac__screen"><img src="../assets/images/work/nexus/04.jpg" alt="People Metrics Report table view: Monthly Comparison, CFO Total and XLT Spend tables with subtotal rows and tinted cells" loading="lazy"><img class="mac__pin" src="../assets/images/work/nexus/04-rail.png" alt="" aria-hidden="true" style="--pin-w:3.334%"></div></div>
+            <div class="mac__base" aria-hidden="true"></div>
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ TABLE VIEW // SUBTOTALS, FLAGGED CELLS AND A TABLE-OR-CHART TOGGLE ]</span><span class="mock-stage__hint">[ HOVER OR TAP TO SCROLL THE SCREEN ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="nx-charts">
+            <p class="case-study__section-title">[ 04 // CHARTS ]</p>
+            <h2 id="nx-charts">Charts that earn their place</h2>
+            <p>Every table has a chart view, but a chart had to answer a question the table couldn’t. I iterated on each one against the real shape of the data and dropped the ones that looked good but misled.</p>
+            <ul class="case-study__list">
+              <li><strong>Dual-axis charts were cut.</strong> The two-axis version of director count against cost looked cluttered and invites false correlations. Bars with a single trend line read more honestly.</li>
+              <li><strong>Spend by function became a ribbon.</strong> A ribbon shows how functions change rank month to month, which stacked bars hide.</li>
+              <li><strong>Data limits shaped the design.</strong> Showing spend as a share of revenue or budget needed columns the extract didn’t have, so I documented the gap for engineering instead of designing around fake data.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="mock-pair">
+        <figure class="mock-stage">
+          <div class="win win--narrow">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Nexus — Chart iterations.fig</span><span></span></div>
+            <img src="../assets/images/work/nexus/07.jpg" alt="Chart iteration board with notes on data constraints and rejected options" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ ITERATIONS // WHAT EACH CHART HAD TO PROVE ]</span></figcaption>
+        </figure>
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Nexus — PMR visualisations.fig</span><span></span></div>
+            <img src="../assets/images/work/nexus/06.jpg" alt="Final visualisations: high versus low cost locations, director count, spend by function ribbon and total fully loaded cost" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ FINAL SET // LOCATIONS, SENIORITY, SPEND BY FUNCTION, TOTAL FLC ]</span></figcaption>
+        </figure>
         </div>
 
         <div class="case-study__body">
-          <section aria-labelledby="overview-title">
-            <p class="case-study__section-title">[ 01 // OVERVIEW ]</p>
-            <h2 id="overview-title">Project framing</h2>
-            <p>Nexus re-frames enterprise people-metrics reporting as assisted intelligence. Instead of dumping operators into dense tables, the product proposes an active co-pilot that surfaces meaning across layers of the information architecture.</p>
-            <p>The Behance boards document spatial layout, visualization language, and the co-pilot overlay that turns reporting from a static dump into a conversation with the data.</p>
-          </section>
-          <section aria-labelledby="approach-title">
-            <p class="case-study__section-title">[ 02 // APPROACH ]</p>
-            <h2 id="approach-title">How the system was built</h2>
-            <p>The interface system privileges hierarchy and scanability: overview, spatial modules, then drill-down. Visualizations are designed as working surfaces, not dashboard wallpaper.</p>
-            <p>Assisted intelligence is treated as a UX layer — prompts, provenance, and next actions — so the AI remains accountable inside the reporting workflow.</p>
+          <section aria-labelledby="nx-copilot">
+            <p class="case-study__section-title">[ 05 // AI COPILOT ]</p>
+            <h2 id="nx-copilot">An agent that points at the data</h2>
+            <p>The agent’s findings were right but hard to act on. I moved it next to the table and gave every finding an address in the data.</p>
+            <ul class="case-study__list">
+              <li><strong>Numbered findings, numbered cells.</strong> Each finding card has a number. The same number appears as a badge on the first affected cell or chart bar, so the summary and the data are visibly linked.</li>
+              <li><strong>Two-way links.</strong> Clicking a badge opens its card; “Show in table” scrolls to the cells and outlines them. Users never have to search for what the agent means.</li>
+              <li><strong>Provenance first.</strong> Each card leads with the source and the record count, such as “Geography, 111 affected records”, before any interpretation. Answers in the chat carry citation chips back to the findings.</li>
+              <li><strong>A person closes the loop.</strong> “Mark reviewed” turns the cells green and keeps them that way for the audit trail. When every finding is reviewed, the agent says the extract is ready.</li>
+              <li><strong>Honest states.</strong> While it works, the agent shows what it is checking. If it fails, it says nothing was changed. If you ask something it can’t answer from the extract, it says so instead of guessing.</li>
+            </ul>
+            <p>Behind the panel, I mapped each step of the n8n pipeline with the engineers, so the interface describes what the system really does.</p>
           </section>
         </div>
 
-        <section class="case-study__gallery" aria-label="Project boards from Behance">
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/nexus/01.png" alt="Nexus: Humanizing Enterprise Intelligence — board 1 of 3" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 01 // B2B SAAS & ASSISTED INTELLIGENCE ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/nexus/02.png" alt="Nexus: Humanizing Enterprise Intelligence — board 2 of 3" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 02 // B2B SAAS & ASSISTED INTELLIGENCE ]</figcaption>
-          </figure>
-          <figure class="case-study__figure">
-            <img src="../assets/images/work/nexus/03.png" alt="Nexus: Humanizing Enterprise Intelligence — board 3 of 3" loading="lazy">
-            <figcaption class="case-study__caption">[ BOARD 03 // B2B SAAS & ASSISTED INTELLIGENCE ]</figcaption>
-          </figure>
-        </section>
+        <div class="mock-pair">
+        <figure class="mock-stage">
+          <div class="mac">
+            <div class="mac__lid"><div class="mac__screen"><img src="../assets/images/work/nexus/05.jpg" alt="Analytic Agent panel with an anomaly detection summary and three numbered finding cards linked to chart badges" loading="lazy"></div></div>
+            <div class="mac__base" aria-hidden="true"></div>
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ ANALYTIC AGENT // NUMBERED FINDINGS LINKED TO THE CHART ]</span></figcaption>
+        </figure>
+        <figure class="mock-stage">
+          <div class="win">
+            <div class="win__bar" aria-hidden="true"><span class="win__dots"><i></i><i></i><i></i></span><span class="win__title">Nexus — Intelligence pipeline.fig</span><span></span></div>
+            <img src="../assets/images/work/nexus/02.png" alt="Intelligence pipeline diagram mapping the n8n workflow to interface states" loading="lazy">
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ PIPELINE // MAPPING THE N8N WORKFLOW TO WHAT THE USER SEES ]</span></figcaption>
+        </figure>
+        </div>
+
+        <div class="case-study__body">
+          <section aria-labelledby="nx-close">
+            <p class="case-study__section-title">[ 06 // CLOSE MANAGEMENT ]</p>
+            <h2 id="nx-close">A daily brief the controller signs</h2>
+            <p>Month-end close is a list of milestones with deadlines measured in working days. With Michelle’s service map of the CFO’s month, we turned the agent into a daily brief instead of a chat.</p>
+            <ul class="case-study__list">
+              <li><strong>Target against actual.</strong> Each milestone shows its target and actual working day, with a small +1 or −1 chip. Lateness is visible without reading notes.</li>
+              <li><strong>Late means explain.</strong> A late milestone asks its owner for context in the notes cell, and that note feeds the next brief.</li>
+              <li><strong>Draft, then validate.</strong> The brief is written by the agent but stays purple and marked “Needs validation” until the controller edits or approves it. Only then is it sent to the CFO.</li>
+            </ul>
+          </section>
+        </div>
+
+        <figure class="mock-stage">
+          <div class="mac">
+            <div class="mac__lid"><div class="mac__screen"><img src="../assets/images/work/nexus/08.jpg" alt="Close Management screen: milestones table with target and actual working days, daily brief awaiting validation and action items" loading="lazy"></div></div>
+            <div class="mac__base" aria-hidden="true"></div>
+          </div>
+          <figcaption class="mock-stage__cap"><span>[ CLOSE MANAGEMENT // MILESTONES, DAILY BRIEF, ACTION ITEMS ]</span></figcaption>
+        </figure>
+
+        <div class="case-study__body">
+          <section aria-labelledby="nx-outcome">
+            <p class="case-study__section-title">[ 07 // OUTCOME ]</p>
+            <h2 id="nx-outcome">What happened next</h2>
+            <p>The redesigned report, agent panel and close workspace shipped to customers. The design team was let go while we were still testing with users and talking to stakeholders, so I don’t have post-launch metrics to share. The platform is now live with several clients.</p>
+          </section>
+          <section aria-labelledby="nx-learned">
+            <p class="case-study__section-title">[ 08 // WHAT I LEARNED ]</p>
+            <h2 id="nx-learned">Reflection</h2>
+            <ul class="case-study__list">
+              <li><strong>AI features are mostly interface work.</strong> An agent’s findings are only useful if each claim links to the data and a person can sign it off.</li>
+              <li><strong>Design with the real data shape.</strong> Blanks, partial-year departments and missing columns decided more of the design than any style choice.</li>
+              <li><strong>Plan for leaving.</strong> The team ended suddenly, and the work had to go on without us there to explain it. I now write specs and handoff notes as if I won’t be around to answer questions.</li>
+            </ul>
+          </section>
+        </div>
 
         <nav class="case-study__pager" aria-label="Adjacent case studies">
         <a class="case-study__pager-link" href="post-utopian-light.html">
@@ -276,5 +420,15 @@
     </footer>
   </div>
   <script src="../js/site.js"></script>
+  <script>
+    // Fit the 1280×800 prototype into the laptop screen.
+    (function () {
+      var mac = document.querySelector('[data-mac-live]');
+      if (!mac || !('ResizeObserver' in window)) return;
+      var screen = mac.querySelector('.mac__screen');
+      new ResizeObserver(function () { mac.style.setProperty('--mac-scale', screen.clientWidth / 1280); }).observe(screen);
+    })();
+  </script>
+
 </body>
 </html>

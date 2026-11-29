@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus // Live prototype</title>
+<meta name="theme-color" content="#F7F8FC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F8FC; --surface: #FFFFFF; --surface-2: #F1F2F8; --border: #E4E6EF; --border-strong: #CDD0DE;
+  --text: #111327; --text-2: #4B5068; --muted: #6B7089;
+  --agent: #7C2BD9; --agent-text: #6A1FC2; --agent-bg: #F3EAFE; --agent-border: #C9A6F5;
+  --red-bg: #FDECEC; --red-text: #B42318; --green-bg: #E8F7EE; --green-text: #1B7340;
+  --amber-bg: #FEF3E2; --amber-text: #A15C07; --blue: #2563EB;
+  --cross: #F4F5FA; --cross-cell: #E9EAF4;
+  --bar-1: #F9933B; --bar-2: #E8590C; --chart-grid: #ECEDF3;
+  --focus: #7C2BD9; --shadow: 0 8px 24px -12px rgba(17, 19, 39, 0.25);
+  --rail: #FFFFFF;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #07071A; --surface: #0C0C23; --surface-2: #14142E; --border: #23243F; --border-strong: #34365A;
+  --text: #F2F3F8; --text-2: #B9BBD0; --muted: #9093AD;
+  --agent: #A855F7; --agent-text: #D3A8FF; --agent-bg: rgba(168, 85, 247, 0.16); --agent-border: rgba(196, 140, 255, 0.55);
+  --red-bg: rgba(239, 68, 68, 0.16); --red-text: #FCA5A5; --green-bg: rgba(34, 197, 94, 0.15); --green-text: #86EFAC;
+  --amber-bg: rgba(234, 141, 26, 0.2); --amber-text: #FBBF6A; --blue: #60A5FA;
+  --cross: rgba(255, 255, 255, 0.03); --cross-cell: rgba(255, 255, 255, 0.08);
+  --bar-1: #F59E42; --bar-2: #E0457B; --chart-grid: #1C1D38;
+  --focus: #C084FC; --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --rail: #07071A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Shell ---------- */
+.app { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; height: 100vh; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; border-right: 1px solid var(--border); background: var(--rail); }
+.rail__avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F9933B, #7C2BD9); margin-bottom: 10px; }
+.rail__btn { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; color: var(--text-2); transition: background-color .15s, color .15s; }
+.rail__btn:hover { background: var(--surface-2); color: var(--text); }
+.rail__btn[aria-current='page'] { background: var(--agent-bg); color: var(--agent-text); }
+.rail__btn svg.i { width: 18px; height: 18px; }
+.rail__dot::after { content: ''; position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--agent); }
+.rail__spacer { flex: 1; }
+.rail__btn[data-tip]:hover::before { content: attr(data-tip); position: absolute; left: 44px; white-space: nowrap; background: var(--text); color: var(--bg); font-size: 12px; padding: 4px 8px; border-radius: 6px; z-index: 30; pointer-events: none; }
+
+.main { overflow: auto; padding: 22px clamp(14px, 2.4vw, 32px) 80px; min-width: 0; }
+.crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.crumb b { font-weight: 500; color: var(--text); }
+.crumb svg.i { width: 14px; height: 14px; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.tabs { display: flex; gap: 2px; padding: 3px; background: var(--surface-2); border-radius: 8px; overflow-x: auto; max-width: 100%; }
+.tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 13px; color: var(--muted); border-radius: 6px; white-space: nowrap; }
+.tab[aria-selected='true'] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.tab[aria-disabled='true'] { cursor: not-allowed; }
+.toolbar__right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filter-sum { font-size: 12px; color: var(--muted); max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); transition: background-color .15s, border-color .15s; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn--icon { width: 34px; padding: 0; justify-content: center; }
+.btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn--primary:hover { background: var(--text-2); }
+.btn--agent { background: var(--agent); border-color: var(--agent); color: #fff; }
+.btn--agent:hover { filter: brightness(1.08); background: var(--agent); }
+.seg { display: inline-flex; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+.seg button { height: 28px; padding: 0 8px; border-radius: 6px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.seg button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+
+/* Popover */
+.pop-wrap { position: relative; }
+.pop { position: absolute; top: 40px; right: 0; z-index: 20; width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 12px; display: grid; gap: 8px; }
+.pop[hidden] { display: none; }
+.pop__title { font-size: 12px; font-weight: 600; color: var(--muted); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--agent); }
+
+/* ---------- Card + table ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; }
+.card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; }
+.card__title { font-size: 16px; font-weight: 600; }
+.card__sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.card__ctrls { display: flex; align-items: center; gap: 8px; }
+.select { height: 34px; padding: 0 30px 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px; background-size: 5px 5px; background-repeat: no-repeat; }
+.chev { transition: transform .2s; }
+.card[data-collapsed='true'] .chev { transform: rotate(180deg); }
+.card[data-collapsed='true'] .card__body { display: none; }
+
+.tablewrap { overflow: auto; max-height: 520px; margin: 0 6px 8px; border-radius: 0 0 10px 10px; }
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 860px; font-variant-numeric: tabular-nums; font-size: 13px; }
+.grid th, .grid td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; position: relative; transition: background-color .12s; }
+.grid thead th { position: sticky; top: 0; z-index: 3; background: var(--surface); font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.grid thead th .hcell { display: inline-flex; align-items: center; gap: 4px; }
+.grid thead th svg.i { width: 13px; height: 13px; }
+.grid th[scope='row'] { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; font-weight: 400; color: var(--text-2); min-width: 104px; }
+.grid thead th:first-child { left: 0; z-index: 4; }
+.grid .is-total { font-weight: 600; color: var(--text); }
+.grid .sep { border-right: 1px solid var(--border-strong); }
+.grid tbody tr:last-child > * { border-bottom: 0; }
+.grid td.is-blank::after { content: ''; position: absolute; right: 12px; top: 50%; width: 10px; border-top: 1px dashed var(--border-strong); }
+.grid .x-row, .grid .x-col { background-color: var(--cross); }
+.grid th.x-row, .grid thead th.x-col { color: var(--text); }
+.grid td.x-cell { background-color: var(--cross-cell); }
+.grid td.flag { background: var(--agent-bg); color: var(--agent-text); cursor: pointer; }
+.grid td.flag.is-zero, .grid td.flag.is-blank { background: var(--red-bg); color: var(--red-text); }
+.grid td.flag.is-active { box-shadow: inset 0 0 0 1.5px var(--agent); }
+.grid td.flag.is-zero.is-active, .grid td.flag.is-blank.is-active { box-shadow: inset 0 0 0 1.5px var(--red-text); }
+.grid td.flag.is-reviewed { background: var(--green-bg); color: var(--green-text); box-shadow: none; }
+.grid td.flag.is-reviewed::before { content: '✓'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; }
+.grid td.flag.is-blank.is-reviewed::after { border-color: var(--green-text); }
+.ghost { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 600; background: var(--surface); line-height: 1; }
+td.is-reviewed .ghost { display: none; }
+.grid td.has-ghost { padding-left: 36px; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--agent-border); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.grid td.flag.is-active .ghost { animation: pulse 1.2s ease-out 2; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 4px 18px 16px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Chart */
+.chart { padding: 6px 18px 4px; position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.bar { transition: opacity .15s; cursor: pointer; }
+.chart svg:hover .bar { opacity: .55; }
+.chart svg .bar:hover { opacity: 1; }
+.cbadge { cursor: pointer; }
+.cbadge circle { fill: var(--surface); stroke: var(--agent); stroke-width: 1.5; }
+.cbadge.is-active circle { fill: var(--agent); }
+.cbadge text { fill: var(--agent-text); font-weight: 600; font-size: 11px; }
+.cbadge.is-active text { fill: #fff; }
+.cbadge.is-reviewed circle { stroke: var(--green-text); }
+.cbadge.is-reviewed text { fill: var(--green-text); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text); white-space: nowrap; transform: translate(-50%, -110%); z-index: 5; }
+.tip.is-agent { color: var(--agent-text); border-color: var(--agent-border); white-space: normal; width: 220px; }
+.tip[hidden] { display: none; }
+
+/* ---------- Agent panel ---------- */
+.agent { width: 372px; border-left: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; min-height: 0; transition: width .25s cubic-bezier(.2,.8,.2,1); }
+.agent[data-open='false'] { width: 52px; }
+.agent__head { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 12px; border-bottom: 1px solid var(--border); flex: none; }
+.agent__name { flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: var(--agent-text); white-space: nowrap; }
+.agent[data-open='false'] .agent__name, .agent[data-open='false'] .agent__rerun, .agent[data-open='false'] .agent__body, .agent[data-open='false'] .agent__foot { display: none; }
+.agent[data-open='false'] .agent__toggle svg { transform: rotate(180deg); }
+.agent__collapsed { display: none; writing-mode: vertical-rl; transform: rotate(180deg); margin: 16px auto; font-size: 12px; font-weight: 500; color: var(--agent-text); gap: 8px; align-items: center; }
+.agent[data-open='false'] .agent__collapsed { display: inline-flex; }
+.agent__count { writing-mode: horizontal-tb; transform: rotate(180deg); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--agent); color: #fff; display: grid; place-items: center; font-size: 11px; }
+.agent__body { flex: 1; overflow: auto; padding: 18px 16px 12px; min-height: 0; }
+.agent h2 { font-size: 18px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
+.agent__lede { color: var(--text-2); font-size: 13px; margin-bottom: 14px; }
+.progress { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin: 6px 0 12px; }
+.progress span { display: block; height: 100%; width: 0; background: var(--agent); transition: width .5s ease; }
+
+.acard { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; transition: border-color .15s, box-shadow .15s, opacity .2s; }
+.acard:hover { border-color: var(--agent-border); }
+.acard.is-active { border-color: var(--agent); box-shadow: 0 0 0 1px var(--agent); }
+.acard__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 14px; text-align: left; font-size: 13px; font-weight: 600; color: var(--agent-text); }
+.acard__num { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--agent); display: grid; place-items: center; font-size: 11px; }
+.acard.is-active .acard__num { background: var(--agent); color: #fff; }
+.acard__body { padding: 0 14px 12px; font-size: 13px; color: var(--text-2); display: grid; gap: 8px; }
+.acard__body b { color: var(--text); font-weight: 600; }
+.acard__actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.acard__actions .btn { height: 30px; font-size: 12px; }
+.acard.is-reviewed { opacity: .85; }
+.acard.is-reviewed .acard__head { color: var(--green-text); font-weight: 500; }
+.acard.is-reviewed .acard__num { border-color: var(--green-text); background: transparent; color: var(--green-text); }
+.acard.is-reviewed .acard__body { display: none; }
+.undo { font-size: 12px; font-weight: 500; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+.skel { height: 12px; border-radius: 4px; background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; margin-bottom: 8px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.steps { list-style: none; display: grid; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.steps li { display: flex; gap: 8px; align-items: center; }
+.steps li.is-done { color: var(--text-2); }
+.steps li.is-now { color: var(--agent-text); }
+.steps .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; display: grid; place-items: center; }
+.steps .dot svg.i { width: 10px; height: 10px; stroke-width: 3; }
+.steps li.is-done .dot { background: var(--agent); border-color: var(--agent); color: #fff; }
+.steps li.is-now .dot { border-right-color: transparent; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state { text-align: left; display: grid; gap: 10px; justify-items: start; padding: 8px 0; }
+.state__icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--green-bg); color: var(--green-text); }
+.state__icon.is-err { background: var(--red-bg); color: var(--red-text); }
+.state__icon svg.i { width: 20px; height: 20px; }
+
+.msgs { display: grid; gap: 10px; margin-top: 14px; }
+.msg { font-size: 13px; padding: 10px 12px; border-radius: 10px; max-width: 92%; }
+.msg--user { justify-self: end; background: var(--surface-2); color: var(--text); }
+.msg--agent { background: var(--agent-bg); color: var(--text); border: 1px solid transparent; }
+.msg--agent p + p { margin-top: 6px; }
+.cite { display: inline-flex; align-items: center; gap: 4px; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--agent-border); color: var(--agent-text); font-size: 12px; font-weight: 500; }
+.cite:hover { background: var(--surface); }
+.typing { display: inline-flex; gap: 4px; padding: 12px; }
+.typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--agent); animation: blink 1s infinite; }
+.typing span:nth-child(2) { animation-delay: .15s; } .typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+.agent__foot { border-top: 1px solid var(--border); padding: 10px 12px 12px; flex: none; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+.chip { flex: none; font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; }
+.chip:hover { border-color: var(--agent-border); color: var(--agent-text); }
+.composer { border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: grid; gap: 6px; transition: border-color .15s; }
+.composer:focus-within { border-color: var(--agent-border); }
+.composer input { border: 0; background: transparent; font: inherit; font-size: 13px; color: var(--text); padding: 4px 4px; outline: none; }
+.composer__row { display: flex; align-items: center; gap: 4px; }
+.composer__row .grow { flex: 1; }
+.send { width: 32px; height: 32px; border-radius: 8px; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; transition: background-color .15s, color .15s; }
+.send:not(:disabled) { background: var(--agent); color: #fff; }
+.send:disabled { cursor: not-allowed; }
+
+/* ---------- Close management ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill--amber { background: var(--amber-bg); color: var(--amber-text); }
+.pill--red { background: var(--red-bg); color: var(--red-text); }
+.pill--green { background: var(--green-bg); color: var(--green-text); }
+.month-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 24px; font-weight: 500; color: var(--text-2); }
+.late { font-size: 13px; color: var(--text-2); text-decoration: underline dotted; text-underline-offset: 3px; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.status[data-s='progress'] i { background: #F59E0B; }
+.status[data-s='none'] i { background: var(--muted); }
+table.ms { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 680px; font-size: 13px; }
+.ms th, .ms td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.ms thead th { font-size: 12.5px; font-weight: 500; color: var(--muted); background: var(--surface); position: sticky; top: 0; z-index: 1; }
+.ms td.day { width: 64px; text-align: center; font-variant-numeric: tabular-nums; border-left: 1px solid var(--border); position: relative; }
+.ms td.day.t { color: var(--muted); }
+.ms .delta { position: absolute; top: 4px; right: 4px; font-size: 10px; font-weight: 600; padding: 0 4px; border-radius: 3px; background: var(--red-bg); color: var(--red-text); }
+.ms .delta.is-early { background: var(--green-bg); color: var(--green-text); }
+.ms td.notes { color: var(--text-2); max-width: 320px; }
+.note-warn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; color: var(--text-2); }
+.note-warn:hover { color: var(--text); }
+.note-warn svg.i { color: var(--amber-text); }
+.note-input { width: 100%; font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid var(--agent-border); border-radius: 6px; background: var(--surface); color: var(--text); }
+.start-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12.5px; font-weight: 500; }
+.start-btn:hover { border-color: var(--agent-border); }
+
+.brief { border: 1.5px solid var(--agent-border); border-radius: 12px; background: var(--surface); padding: 16px; margin-bottom: 16px; transition: border-color .2s; }
+.brief.is-valid { border-color: var(--border); }
+.brief__head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.brief__head h3 { font-size: 16px; font-weight: 600; }
+.brief__body { font-size: 13px; color: var(--agent-text); display: grid; gap: 10px; border-radius: 6px; }
+.brief.is-valid .brief__body { color: var(--text-2); }
+.brief__body[contenteditable='true'] { outline: 1.5px dashed var(--agent-border); outline-offset: 4px; }
+.brief__body strong { font-weight: 600; }
+.brief__body h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.brief__body ul { padding-left: 16px; }
+.brief__tools { display: flex; align-items: center; gap: 2px; margin-top: 14px; }
+.brief__tools .tool { width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; color: var(--text-2); }
+.brief__tools .tool:hover, .brief__tools .tool[aria-pressed='true'] { background: var(--surface-2); color: var(--text); }
+.brief__tools .grow { flex: 1; }
+.brief__due { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.actions-card { padding: 14px 16px; }
+.actions-card h3 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.count { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--surface-2); font-size: 12px; display: grid; place-items: center; color: var(--text-2); }
+.todo { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+.todo:last-child { border-bottom: 0; }
+.todo input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--agent); flex: none; }
+.todo small { display: block; color: var(--muted); font-size: 12px; }
+.todo:has(input:checked) span { text-decoration: line-through; color: var(--muted); }
+
+/* ---------- Demo chip ---------- */
+.demo { position: fixed; left: 70px; bottom: 14px; z-index: 40; }
+.demo__btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 600; box-shadow: var(--shadow); }
+.demo__menu { position: absolute; bottom: 40px; left: 0; width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 6px; display: grid; }
+.demo__menu[hidden] { display: none; }
+.demo__menu button { text-align: left; padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+.demo__menu button:hover { background: var(--surface-2); }
+.demo__menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 50; transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+[hidden] { display: none !important; }
+
+/* ---------- Responsive ---------- */
+.agent-fab { display: none; }
+.scrim { display: none; }
+@media (max-width: 1100px) { .close-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 52px minmax(0, 1fr); }
+  .agent { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 92vw); z-index: 45; box-shadow: var(--shadow); transform: translateX(0); transition: transform .25s; }
+  .agent[data-open='false'] { width: min(380px, 92vw); transform: translateX(105%); }
+  .agent[data-open='false'] .agent__collapsed { display: none; }
+  .agent-fab { display: inline-flex; }
+  .scrim { display: block; position: fixed; inset: 0; background: rgba(7,7,26,.4); z-index: 44; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .agent[data-open='true']:not([hidden]) ~ .scrim { opacity: 1; pointer-events: auto; }
+  .filter-sum { display: none; }
+}
+@media (max-width: 560px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: fixed; bottom: 0; left: 0; right: 0; flex-direction: row; justify-content: space-around; padding: 6px; border-right: 0; border-top: 1px solid var(--border); z-index: 35; }
+  .rail__avatar, .rail__spacer, .rail__hide-sm { display: none; }
+  .main { padding-bottom: 120px; }
+  .demo { left: 12px; bottom: 64px; }
+  h1 { font-size: 20px; }
+  .toolbar__right { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Product navigation">
+    <span class="rail__avatar" aria-hidden="true"></span>
+    <button class="rail__btn rail__dot rail__hide-sm" data-tip="Inbox" aria-label="Inbox" data-i="inbox"></button>
+    <button class="rail__btn rail__hide-sm" data-tip="Calendar" aria-label="Calendar" data-i="cal"></button>
+    <button class="rail__btn" data-view="close" data-tip="Close Management" aria-label="Close Management" data-i="flag"></button>
+    <button class="rail__btn" data-view="pmr" data-tip="People Analytics" aria-label="People Analytics" aria-current="page" data-i="target"></button>
+    <button class="rail__btn agent-fab" data-agent-open aria-label="Open Analytic Agent" data-i="spark"></button>
+    <span class="rail__spacer"></span>
+    <button class="rail__btn" data-theme-toggle data-tip="Light / dark" aria-label="Switch light or dark theme" data-i="moon"></button>
+  </nav>
+
+  <main class="main" id="main">
+    <!-- ================= PEOPLE METRICS ================= -->
+    <section data-screen="pmr" aria-label="People Metrics Report">
+      <div class="crumb">Activities <span data-i="chev-r"></span> People Analytics <span data-i="chev-r"></span> <b>HRIS extract output</b></div>
+      <div class="title-row"><h1>HRIS extract output</h1></div>
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Extract views">
+          <button class="tab" role="tab" aria-selected="false" aria-disabled="true" data-soon><span data-i="broom"></span>Clean up</button>
+          <button class="tab" role="tab" aria-selected="true"><span data-i="table"></span>People Metrics Report</button>
+          <button class="tab" role="tab" aria-selected="false" aria-disabled="true" data-soon><span data-i="wave"></span>People Flows</button>
+          <button class="tab" role="tab" aria-selected="false" aria-disabled="true" data-soon><span data-i="table"></span>HRIS Data</button>
+        </div>
+        <div class="toolbar__right">
+          <span class="filter-sum" data-filter-sum>Include contractors, employees, directors+</span>
+          <div class="pop-wrap">
+            <button class="btn" data-pop="filters" aria-expanded="false" aria-controls="pop-filters"><span data-i="filter"></span>Filters</button>
+            <div class="pop" id="pop-filters" hidden>
+              <span class="pop__title">Include</span>
+              <label class="check"><input type="checkbox" data-filter="contractors" checked> Contractors</label>
+              <label class="check"><input type="checkbox" data-filter="employees" checked> Employees</label>
+              <label class="check"><input type="checkbox" data-filter="directors" checked> Directors and above</label>
+            </div>
+          </div>
+          <button class="btn" data-toast="Period picker isn’t part of this demo"><span data-i="cal"></span>Jan – Dec 2025</button>
+          <div class="seg" role="group" aria-label="View as">
+            <button aria-pressed="false" data-viewmode="chart" aria-label="Chart view"><span data-i="chart"></span></button>
+            <button aria-pressed="true" data-viewmode="table" aria-label="Table view"><span data-i="table"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <article class="card" id="cmp-card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">Monthly Comparison</h2>
+            <p class="card__sub" data-metric-sub>Fully loaded cost by department, month over month ($M)</p>
+          </div>
+          <div class="card__ctrls">
+            <label class="sr-only" for="metric">Metric</label>
+            <select class="select" id="metric">
+              <option value="flc">FLC</option>
+              <option value="hc">Headcount</option>
+            </select>
+            <button class="btn btn--icon" data-collapse aria-expanded="true" aria-label="Collapse section"><span class="chev" data-i="chev-u"></span></button>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="tablewrap" data-tableview>
+            <table class="grid" id="grid" aria-describedby="grid-legend"></table>
+          </div>
+          <div class="chart" data-chartview hidden>
+            <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Headcount by department in low and high cost locations"></svg>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="legend" id="grid-legend">
+            <span data-legend-table><i style="background:var(--agent-bg);outline:1.5px solid var(--agent-border)"></i>Agent finding</span>
+            <span data-legend-table><i style="background:var(--red-bg)"></i>Missing value</span>
+            <span data-legend-table><i style="background:var(--green-bg)"></i>Reviewed</span>
+            <span data-legend-table><i style="border-top:1px dashed var(--border-strong);border-radius:0;height:0;width:12px;vertical-align:3px"></i>No data (not $0)</span>
+            <span data-legend-chart hidden><i style="background:var(--bar-1)"></i>Low cost location</span>
+            <span data-legend-chart hidden><i style="background:var(--bar-2)"></i>High cost location</span>
+            <span data-legend-chart hidden><i style="background:var(--agent)"></i>Agent insight</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= CLOSE MANAGEMENT ================= -->
+    <section data-screen="close" aria-label="Close Management" hidden>
+      <div class="crumb">Activities <span data-i="chev-r"></span> <b>Active Close Management</b></div>
+      <div class="title-row">
+        <h1>Close Management</h1>
+        <button class="month-btn" data-toast="Only September is in this demo">Sep 2025 <span data-i="chev-d"></span></button>
+        <span class="pill pill--amber">Ongoing</span>
+        <span class="pill pill--red">+5</span><span class="late">wd late</span>
+      </div>
+      <div class="close-grid">
+        <article class="card">
+          <div class="card__head" style="align-items:center">
+            <h2 class="card__title">Milestones</h2>
+            <div class="card__ctrls">
+              <div class="seg" role="group" aria-label="Show days as">
+                <button aria-pressed="true" data-days="wd">Working days</button>
+                <button aria-pressed="false" data-days="dates">Dates</button>
+              </div>
+            </div>
+          </div>
+          <div class="tablewrap" style="max-height:none">
+            <table class="ms" id="ms"></table>
+          </div>
+        </article>
+        <div>
+          <article class="brief" id="brief" aria-live="polite">
+            <div class="brief__head">
+              <h3>Daily brief</h3>
+              <span class="pill pill--amber" data-brief-tag>Needs validation</span>
+            </div>
+            <div class="brief__body" data-brief-body></div>
+            <div class="brief__tools">
+              <button class="tool" aria-pressed="false" data-thumb="up" aria-label="Helpful"><span data-i="up"></span></button>
+              <button class="tool" aria-pressed="false" data-thumb="down" aria-label="Not helpful"><span data-i="down"></span></button>
+              <button class="tool" data-regen aria-label="Regenerate brief"><span data-i="refresh"></span></button>
+              <button class="tool" data-edit aria-pressed="false" aria-label="Edit brief"><span data-i="pen"></span></button>
+              <span class="grow"></span>
+              <button class="btn" data-validate><span data-i="check"></span>Validate</button>
+            </div>
+            <p class="brief__due" data-brief-due>Please validate by 17:59</p>
+          </article>
+          <article class="card actions-card">
+            <h3>Action items <span class="count" data-todo-count>3</span></h3>
+            <div id="todos"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= AGENT ================= -->
+  <aside class="agent" id="agent" data-open="true" aria-label="Analytic Agent">
+    <div class="agent__head">
+      <button class="btn btn--icon agent__toggle" data-agent-toggle aria-label="Collapse agent panel" aria-expanded="true"><span data-i="dchev"></span></button>
+      <span class="agent__name">Analytic Agent</span>
+      <button class="btn btn--icon agent__rerun" data-rerun aria-label="Re-run analysis"><span data-i="refresh"></span></button>
+    </div>
+    <button class="agent__collapsed" data-agent-toggle>Analytic Agent <span class="agent__count" data-open-count>3</span></button>
+    <div class="agent__body" id="agent-body" aria-live="polite"></div>
+    <div class="agent__foot">
+      <div class="chips" data-chips>
+        <button class="chip" data-ask="dept">Which departments are affected?</button>
+        <button class="chip" data-ask="ciso">Why does CISO start in October?</button>
+        <button class="chip" data-ask="note">Draft a note for Payroll</button>
+      </div>
+      <form class="composer" data-composer>
+        <label class="sr-only" for="ask">Ask the agent</label>
+        <input id="ask" autocomplete="off" placeholder="Ask about this extract…">
+        <div class="composer__row">
+          <button type="button" class="btn btn--icon" style="border:0;height:28px;width:28px" data-toast="Attachments aren’t part of this demo" aria-label="Attach"><span data-i="plus"></span></button>
+          <span class="grow"></span>
+          <button type="submit" class="send" disabled aria-label="Send"><span data-i="up-arrow"></span></button>
+        </div>
+      </form>
+    </div>
+  </aside>
+  <div class="scrim" data-scrim aria-hidden="true"></div>
+</div>
+
+<div class="demo">
+  <div class="demo__menu" id="demo-menu" hidden>
+    <button data-demo="rerun">Re-run analysis (loading)</button>
+    <button data-demo="error">Simulate agent error</button>
+    <button data-demo="clear">Mark all reviewed (empty)</button>
+    <hr>
+    <button data-demo="theme">Switch light / dark</button>
+    <button data-demo="reset">Reset demo</button>
+  </div>
+  <button class="demo__btn" data-demo-toggle aria-expanded="false" aria-controls="demo-menu">◆ Demo states</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  // ---------- Icons ----------
+  var P = {
+    inbox: '<path d="M3 13h5l1 3h6l1-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    'chev-r': '<path d="M9 6l6 6-6 6"/>', 'chev-d': '<path d="M6 9l6 6 6-6"/>', 'chev-u': '<path d="M6 15l6-6 6 6"/>',
+    dchev: '<path d="M6 7l5 5-5 5M13 7l5 5-5 5"/>',
+    broom: '<path d="M14 4l6 6M4 20l6-6M9 9l6 6-4 5-7-7z"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+    wave: '<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>',
+    filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    dots: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    funnel: '<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    'up-arrow': '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    up: '<path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.7 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
+    down: '<path d="M7 13V4H4v9zM7 13l4 7c1.5 0 2.5-1 2.2-2.6L12.7 14H19a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+    play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/>'
+  };
+  function icon(n) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || '') + '</svg>'; }
+  function paintIcons(root) { (root || document).querySelectorAll('[data-i]').forEach(function (el) { if (!el.querySelector('svg')) el.insertAdjacentHTML('afterbegin', icon(el.getAttribute('data-i'))); }); }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var toastTimer;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 1900); }
+
+  // ---------- Data (fictional) ----------
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var COLS = [
+    { k: 'acc', name: 'Accounting' },
+    { k: 'fin', name: 'Finance', icon: 'funnel', iconLabel: 'Filtered' },
+    { k: 'ops', name: 'Corp Ops', icon: 'info', iconLabel: 'Facilities, Legal and Admin' },
+    { k: 'cfo', name: 'CFO Total', total: true, sep: true, icon: 'dots', iconLabel: 'Subtotal of Accounting, Finance, Corp Ops' },
+    { k: 'data', name: 'Data' },
+    { k: 'it', name: 'IT' },
+    { k: 'rev', name: 'Rev Ops' },
+    { k: 'ciso', name: 'CISO' },
+    { k: 'finops', name: 'Fin Ops' }
+  ];
+  var N = null;
+  var FLC = {
+    acc:    [1.75, 2.00, 1.90, 0.95, 1.85, 1.60, 2.10, 1.45, 0.80, 2.30, 1.25, 2.50],
+    fin:    [0.60, 0.62, 0.58, 0.61, 0.63, 0.60, 0.00, 0.64, 0.66, 0.65, 0.67, 0.70],
+    ops:    [4.50, 3.50, 2.10, 2.95, 3.60, 4.85, 1.90, 3.25, 3.15, 2.40, 4.20, 2.75],
+    data:   [1.20, N,    1.60, 0.90, 1.90, 1.85, 2.30, 0.50, 1.50, 0.80, 1.75, 2.00],
+    it:     [22.50, 17.25, 13.60, 20.10, 21.00, 19.30, 18.90, 15.80, 14.75, 12.45, 11.90, 16.55],
+    rev:    [2.90, N,    3.00, 1.45, 2.30, 3.10, 2.85, 1.60, 1.75, 2.20, 1.95, 2.50],
+    ciso:   [N, N, N, N, N, N, N, N, N, 1.00, 1.00, 1.00],
+    finops: [4.50, 3.75, 4.90, 5.10, 3.60, 4.15, 5.60, 4.25, 3.85, 5.30, 6.00, 5.00]
+  };
+  // Findings: which cells each agent card points at (row index, column key)
+  var FINDINGS = [
+    { id: 1, title: 'Geography', records: 111, cells: [[2, 'ops'], [4, 'ops']], chart: 'Corp Ops',
+      body: '<p><b>Consolidation:</b> 89 geography mismatches between Payroll and HRIS.</p><p><b>Data mismatch:</b> 2 records show conflicting tax jurisdictions.</p><p><b>Risk:</b> possible compliance error in regional tax reporting.</p>' },
+    { id: 2, title: 'Department', records: 232, cells: [[1, 'data'], [1, 'rev'], [6, 'fin']], chart: 'Finance',
+      body: '<p><b>Structural mismatch:</b> 23 records don’t match the current cost-centre structure.</p><p><b>Blank values:</b> 40 records are missing a primary department, so Finance shows $0 in July and two February cells are empty.</p>' },
+    { id: 3, title: 'Employee ID', records: 122, cells: [[9, 'ciso'], [10, 'ciso'], [11, 'ciso']], chart: 'CISO',
+      body: '<p><b>Placeholder IDs:</b> 122 records use temporary IDs created when CISO moved under the CFO org.</p><p><b>Effect:</b> a flat $1.0M per month from October with no matching people in Payroll.</p>' }
+  ];
+  var CHART = [
+    ['Accounting', 420, 610], ['Finance', 230, 140], ['Corp Ops', 520, 690], ['Data', 260, 380], ['IT', 880, 760],
+    ['Rev Ops', 300, 450], ['CISO', 60, 120], ['Fin Ops', 640, 520], ['Legal', 180, 330]
+  ];
+
+  var state = { metric: 'flc', view: 'table', active: null, reviewed: {}, agent: 'idle', filters: { contractors: true, employees: true, directors: true } };
+
+  function cellKey(r, k) { return r + ':' + k; }
+  var flagMap = {};
+  FINDINGS.forEach(function (f) { f.cells.forEach(function (c, i) { flagMap[cellKey(c[0], c[1])] = { id: f.id, first: i === 0 }; }); });
+
+  function value(k, r) {
+    if (k === 'cfo') {
+      var parts = ['acc', 'fin', 'ops'].map(function (x) { return value(x, r); });
+      if (parts.every(function (v) { return v === null; })) return null;
+      return parts.reduce(function (a, b) { return a + (b || 0); }, 0);
+    }
+    var v = FLC[k][r];
+    if (v === null) return null;
+    var f = (state.filters.contractors ? 1 : 0.86) * (state.filters.employees ? 1 : 0.22) * (state.filters.directors ? 1 : 0.93);
+    if (state.metric === 'hc') return Math.round(v * 38 * f);
+    return v * f;
+  }
+  function fmt(v) {
+    if (v === null) return '';
+    return state.metric === 'hc' ? v.toLocaleString('en-US') : '$' + v.toFixed(2);
+  }
+
+  // ---------- Table ----------
+  function renderTable() {
+    var h = '<caption class="sr-only">Monthly comparison by department</caption><thead><tr><th scope="col"><span class="sr-only">Month</span></th>';
+    COLS.forEach(function (c) {
+      h += '<th scope="col" data-col="' + c.k + '" class="' + (c.total ? 'is-total ' : '') + (c.sep ? 'sep' : '') + '"><span class="hcell">' + c.name +
+        (c.icon ? '<span title="' + c.iconLabel + '" aria-label="' + c.iconLabel + '">' + icon(c.icon) + '</span>' : '') + '</span></th>';
+    });
+    h += '</tr></thead><tbody>';
+    MONTHS.forEach(function (m, r) {
+      h += '<tr data-row="' + r + '"><th scope="row">' + m + '</th>';
+      COLS.forEach(function (c) {
+        var v = value(c.k, r);
+        var fl = flagMap[cellKey(r, c.k)];
+        var cls = [];
+        if (c.total) cls.push('is-total');
+        if (c.sep) cls.push('sep');
+        if (v === null) cls.push('is-blank');
+        if (fl) {
+          cls.push('flag');
+          if (v === 0) cls.push('is-zero');
+          if (state.reviewed[fl.id]) cls.push('is-reviewed');
+          if (state.active === fl.id) cls.push('is-active');
+          if (fl.first && !state.reviewed[fl.id] && state.agent === 'ready') cls.push('has-ghost');
+        }
+        var label = m + ', ' + c.name + ': ' + (v === null ? 'no data' : fmt(v)) + (fl ? ', agent finding ' + fl.id + (state.reviewed[fl.id] ? ', reviewed' : '') : '');
+        h += '<td data-col="' + c.k + '"' + (fl ? ' data-finding="' + fl.id + '" tabindex="0" role="button"' : '') + ' class="' + cls.join(' ') + '" aria-label="' + label + '">' +
+          (fl && fl.first && !state.reviewed[fl.id] && state.agent === 'ready' ? '<span class="ghost" aria-hidden="true">' + fl.id + '</span>' : '') + fmt(v) + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('#grid').innerHTML = h + '</tbody>';
+  }
+
+  // Crosshair: highlight the row and column of the hovered cell
+  var grid = $('#grid');
+  function clearCross() { $$('.x-row, .x-col, .x-cell', grid).forEach(function (el) { el.classList.remove('x-row', 'x-col', 'x-cell'); }); }
+  grid.addEventListener('mouseover', function (e) {
+    var td = e.target.closest('td'); if (!td) return;
+    clearCross();
+    var tr = td.parentElement, col = td.getAttribute('data-col');
+    $$('th, td', tr).forEach(function (c) { c.classList.add('x-row'); });
+    $$('[data-col="' + col + '"]', grid).forEach(function (c) { c.classList.add('x-col'); });
+    td.classList.add('x-cell');
+  });
+  grid.addEventListener('mouseleave', clearCross);
+  grid.addEventListener('click', function (e) { var td = e.target.closest('td[data-finding]'); if (td) focusFinding(+td.dataset.finding, 'agent'); });
+  grid.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('td[data-finding]')) { e.preventDefault(); focusFinding(+e.target.dataset.finding, 'agent'); } });
+
+  // ---------- Chart ----------
+  function renderChart() {
+    var svg = $('#chart'), W = 900, H = 300, L = 40, B = 250, T = 30, max = 1000;
+    var g = '';
+    [0, 250, 500, 750, 1000].forEach(function (t) { var y = B - (t / max) * (B - T); g += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="var(--chart-grid)"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + (t >= 1000 ? '1K' : t) + '</text>'; });
+    var slot = (W - L) / CHART.length, bw = Math.min(30, slot / 3.2);
+    var mult = (state.filters.contractors ? 1 : 0.86) * (state.filters.employees ? 1 : 0.22) * (state.filters.directors ? 1 : 0.93);
+    CHART.forEach(function (d, i) {
+      var cx = L + slot * i + slot / 2;
+      var f = FINDINGS.filter(function (x) { return x.chart === d[0]; })[0];
+      [1, 2].forEach(function (s) {
+        var v = Math.round(d[s] * mult), h = (v / max) * (B - T), x = s === 1 ? cx - bw - 2 : cx + 2;
+        var isAgent = f && s === 2 && !state.reviewed[f.id] && state.agent === 'ready';
+        var fill = isAgent ? 'var(--agent)' : s === 1 ? 'var(--bar-1)' : 'var(--bar-2)';
+        g += '<rect class="bar" x="' + x + '" y="' + (B - h) + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + fill + '" data-tip="' + d[0] + ' · ' + (s === 1 ? 'Low' : 'High') + ' cost: ' + v + ' people"' + (isAgent ? ' data-finding="' + f.id + '"' : '') + '/>';
+      });
+      g += '<text x="' + cx + '" y="' + (B + 18) + '" text-anchor="middle">' + d[0] + '</text>';
+      if (f && state.agent === 'ready') {
+        var top = B - (Math.round(d[2] * mult) / max) * (B - T) - 18;
+        var cls = 'cbadge' + (state.active === f.id ? ' is-active' : '') + (state.reviewed[f.id] ? ' is-reviewed' : '');
+        g += '<g class="' + cls + '" data-finding="' + f.id + '" tabindex="0" role="button" aria-label="Agent finding ' + f.id + ': ' + f.title + '"><circle cx="' + (cx + 2 + bw / 2) + '" cy="' + top + '" r="11"/><text x="' + (cx + 2 + bw / 2) + '" y="' + (top + 4) + '" text-anchor="middle">' + (state.reviewed[f.id] ? '✓' : f.id) + '</text></g>';
+      }
+    });
+    svg.innerHTML = g;
+  }
+  var tip = $('#tip');
+  $('#chart').addEventListener('mousemove', function (e) {
+    var t = e.target.closest('[data-tip], .cbadge');
+    if (!t) { tip.hidden = true; return; }
+    var box = $('.chart').getBoundingClientRect();
+    tip.hidden = false;
+    tip.style.left = (e.clientX - box.left) + 'px';
+    tip.style.top = (e.clientY - box.top) + 'px';
+    if (t.classList.contains('cbadge')) {
+      var f = FINDINGS[+t.dataset.finding - 1];
+      tip.className = 'tip is-agent';
+      tip.textContent = f.title + ': ' + f.records + ' affected records. Click to open in the agent.';
+    } else { tip.className = 'tip'; tip.textContent = t.getAttribute('data-tip'); }
+  });
+  $('#chart').addEventListener('mouseleave', function () { tip.hidden = true; });
+  $('#chart').addEventListener('click', function (e) { var b = e.target.closest('[data-finding]'); if (b) focusFinding(+b.dataset.finding, 'agent'); });
+  $('#chart').addEventListener('keydown', function (e) { var b = e.target.closest('.cbadge'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); focusFinding(+b.dataset.finding, 'agent'); } });
+
+  function renderData() { renderTable(); renderChart(); }
+
+  // ---------- Agent ----------
+  var body = $('#agent-body');
+  var agent = $('#agent');
+  var msgs = [];
+  var runTimers = [];
+
+  function openCount() { return FINDINGS.filter(function (f) { return !state.reviewed[f.id]; }).length; }
+
+  function renderAgent() {
+    var h = '';
+    if (state.agent === 'loading') {
+      h = '<h2>Analysing extract…</h2><p class="agent__lede">Cross-checking HRIS against Payroll before financial finalisation.</p>' +
+        '<div class="progress"><span style="width:' + state.progress + '%"></span></div><ol class="steps">' +
+        ['Reading HRIS extract (2,340 records)', 'Matching against Payroll', 'Summarising findings'].map(function (s, i) {
+          var c = i < state.step ? 'is-done' : i === state.step ? 'is-now' : '';
+          return '<li class="' + c + '"><span class="dot">' + (i < state.step ? icon('check') : '') + '</span>' + s + '</li>';
+        }).join('') + '</ol><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div><div class="skel" style="height:90px"></div>';
+    } else if (state.agent === 'error') {
+      h = '<div class="state"><span class="state__icon is-err">' + icon('alert') + '</span><h2>Couldn’t reach the HRIS extract</h2>' +
+        '<p class="agent__lede">The analysis stopped before it finished. Your table is unaffected, and nothing was changed.</p>' +
+        '<button class="btn btn--agent" data-rerun>' + icon('refresh') + 'Try again</button></div>';
+    } else if (state.agent === 'ready') {
+      var open = openCount();
+      if (open === 0) {
+        h = '<div class="state"><span class="state__icon">' + icon('check') + '</span><h2>All discrepancies reviewed</h2>' +
+          '<p class="agent__lede">The extract is ready for financial finalisation. Reviewed cells stay marked in green for the audit trail.</p>' +
+          '<button class="btn btn--primary" data-toast="Finalisation isn’t part of this demo">Finalise extract</button></div>';
+      } else {
+        h = '<h2>Intelligence Summary: Anomaly Detection</h2><p class="agent__lede">Found ' + open + ' critical discrepanc' + (open === 1 ? 'y' : 'ies') + ' in the current extract that need auditing before financial finalisation.</p>';
+      }
+      FINDINGS.forEach(function (f) {
+        var rev = !!state.reviewed[f.id], act = state.active === f.id;
+        h += '<article class="acard' + (act ? ' is-active' : '') + (rev ? ' is-reviewed' : '') + '" data-card="' + f.id + '">' +
+          '<button class="acard__head" data-focus="' + f.id + '" aria-expanded="' + (!rev) + '">' + (rev ? '✓ ' + f.title + ' reviewed' : f.title + ' (' + f.records + ' affected records)') +
+          '<span class="acard__num">' + f.id + '</span></button>' +
+          (rev ? '<div style="padding:0 14px 10px"><button class="undo" data-undo="' + f.id + '">Undo</button></div>' :
+          '<div class="acard__body">' + f.body + '<div class="acard__actions"><button class="btn" data-show="' + f.id + '">' + icon('target') + 'Show in ' + (state.view === 'chart' ? 'chart' : 'table') + '</button><button class="btn" data-review="' + f.id + '">' + icon('check') + 'Mark reviewed</button></div></div>') +
+          '</article>';
+      });
+      if (msgs.length) h += '<div class="msgs">' + msgs.join('') + '</div>';
+    }
+    body.innerHTML = h;
+    $('[data-open-count]').textContent = state.agent === 'ready' ? openCount() : '…';
+  }
+
+  function runAnalysis() {
+    runTimers.forEach(clearTimeout); runTimers = [];
+    state.agent = 'loading'; state.step = 0; state.progress = 8; state.active = null;
+    renderAgent(); renderData();
+    [[700, 1, 45], [1400, 2, 80], [2100, 3, 100]].forEach(function (s) {
+      runTimers.push(setTimeout(function () { state.step = s[1]; state.progress = s[2]; renderAgent(); }, s[0]));
+    });
+    runTimers.push(setTimeout(function () { state.agent = 'ready'; renderAgent(); renderData(); }, 2500));
+  }
+
+  function setAgentOpen(open) {
+    agent.dataset.open = String(open);
+    $$('[data-agent-toggle]').forEach(function (b) { b.setAttribute('aria-expanded', String(open)); });
+  }
+
+  function focusFinding(id, from) {
+    if (state.agent !== 'ready') return;
+    state.active = state.active === id && from === 'card' ? null : id;
+    if (from === 'agent') setAgentOpen(true);
+    renderData(); renderAgent();
+    var card = $('[data-card="' + id + '"]');
+    if (card && from !== 'card') card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function showInData(id) {
+    state.active = id; renderData(); renderAgent();
+    if (state.view === 'table') {
+      var cell = $('td[data-finding="' + id + '"]');
+      if (cell) cell.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    }
+    if (window.matchMedia('(max-width: 860px)').matches) setAgentOpen(false);
+  }
+
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.focus) focusFinding(+b.dataset.focus, 'card');
+    else if (b.dataset.show) showInData(+b.dataset.show);
+    else if (b.dataset.review) { state.reviewed[+b.dataset.review] = true; if (state.active === +b.dataset.review) state.active = null; renderData(); renderAgent(); toast('Marked reviewed. Cells now show green in the table.'); }
+    else if (b.dataset.undo) { delete state.reviewed[+b.dataset.undo]; renderData(); renderAgent(); }
+    else if (b.hasAttribute('data-rerun')) runAnalysis();
+    else if (b.dataset.cite) showInData(+b.dataset.cite);
+  });
+  body.addEventListener('mouseover', function (e) {
+    var c = e.target.closest('[data-card]'); if (!c || state.view !== 'table') return;
+    var id = c.dataset.card;
+    $$('td[data-finding]').forEach(function (td) { td.classList.toggle('x-cell', td.dataset.finding === id); });
+  });
+  body.addEventListener('mouseleave', function () { $$('td.x-cell').forEach(function (td) { td.classList.remove('x-cell'); }); });
+
+  // Conversation (answers only from the extract)
+  var ANSWERS = {
+    dept: { q: 'Which departments are affected?', a: '<p>Four departments, eight cells: Corp Ops in March and May (geography), Finance in July plus Data and Rev Ops in February (department mapping), and CISO from October to December (employee IDs).</p>', cites: [1, 2, 3] },
+    ciso: { q: 'Why does CISO start in October?', a: '<p>CISO appears in October at a flat $1.0M a month. The 122 records behind it use temporary employee IDs created when the team moved under the CFO org, and Payroll has no matching people.</p><p>It’s most likely a mapping artefact, not new spend.</p>', cites: [3] },
+    note: { q: 'Draft a note for Payroll', a: '<p><b>Draft:</b> Hi Payroll team, the October HRIS extract shows 89 geography mismatches and 2 conflicting tax jurisdictions against your records. Could you confirm the work location for the affected Corp Ops employees before we finalise? The list is attached from Nexus.</p>', cites: [1], copy: true }
+  };
+  function ask(key, text) {
+    var item = ANSWERS[key];
+    var q = item ? item.q : text;
+    if (state.agent !== 'ready') { toast('Wait for the analysis to finish'); return; }
+    msgs.push('<div class="msg msg--user">' + q.replace(/</g, '&lt;') + '</div>');
+    msgs.push('<div class="msg msg--agent typing" aria-label="Agent is typing"><span></span><span></span><span></span></div>');
+    renderAgent(); body.scrollTop = body.scrollHeight;
+    setTimeout(function () {
+      msgs.pop();
+      var a = item ? item.a : '<p>I can only answer from this extract and its three findings. Try asking which departments are affected, or about the CISO costs.</p>';
+      var cites = (item ? item.cites : []).map(function (id) { var f = FINDINGS[id - 1]; return '<button class="cite" data-cite="' + id + '">' + id + ' · ' + f.title + '</button>'; }).join('');
+      msgs.push('<div class="msg msg--agent">' + a + (cites ? '<div>' + cites + '</div>' : '') + '</div>');
+      renderAgent(); body.scrollTop = body.scrollHeight;
+    }, 1100);
+  }
+  $('[data-chips]').addEventListener('click', function (e) { var c = e.target.closest('[data-ask]'); if (c) ask(c.dataset.ask); });
+  var input = $('#ask'), send = $('.send');
+  input.addEventListener('input', function () { send.disabled = !input.value.trim(); });
+  $('[data-composer]').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = input.value.trim(); if (!v) return;
+    var key = /depart/i.test(v) ? 'dept' : /ciso|october/i.test(v) ? 'ciso' : /note|payroll|draft/i.test(v) ? 'note' : null;
+    ask(key, v); input.value = ''; send.disabled = true;
+  });
+
+  // ---------- Toolbar ----------
+  $('#metric').addEventListener('change', function (e) {
+    state.metric = e.target.value;
+    $('[data-metric-sub]').textContent = state.metric === 'hc' ? 'Headcount by department, month over month' : 'Fully loaded cost by department, month over month ($M)';
+    renderTable();
+  });
+  $$('[data-viewmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.view = b.dataset.viewmode;
+      $$('[data-viewmode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('[data-tableview]').hidden = state.view !== 'table';
+      $('[data-chartview]').hidden = state.view !== 'chart';
+      $('#metric').disabled = state.view === 'chart';
+      $$('[data-legend-table]').forEach(function (x) { x.hidden = state.view !== 'table'; });
+      $$('[data-legend-chart]').forEach(function (x) { x.hidden = state.view !== 'chart'; });
+      $('#cmp-card .card__title').textContent = state.view === 'chart' ? 'Headcount by location' : 'Monthly Comparison';
+      $('[data-metric-sub]').textContent = state.view === 'chart' ? 'Employees in low and high cost locations, by department' : (state.metric === 'hc' ? 'Headcount by department, month over month' : 'Fully loaded cost by department, month over month ($M)');
+      renderData(); renderAgent();
+    });
+  });
+  $('[data-collapse]').addEventListener('click', function (e) {
+    var card = $('#cmp-card'), c = card.dataset.collapsed === 'true';
+    card.dataset.collapsed = String(!c); e.currentTarget.setAttribute('aria-expanded', String(c));
+  });
+  $('[data-pop="filters"]').addEventListener('click', function (e) {
+    var p = $('#pop-filters'); p.hidden = !p.hidden; e.currentTarget.setAttribute('aria-expanded', String(!p.hidden));
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.pop-wrap')) { $('#pop-filters').hidden = true; $('[data-pop="filters"]').setAttribute('aria-expanded', 'false'); }
+    if (!e.target.closest('.demo')) { $('#demo-menu').hidden = true; $('[data-demo-toggle]').setAttribute('aria-expanded', 'false'); }
+    var t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+    var s = e.target.closest('[data-soon]'); if (s) toast('Only People Metrics Report is in this demo');
+  });
+  $$('[data-filter]').forEach(function (c) {
+    c.addEventListener('change', function () {
+      state.filters[c.dataset.filter] = c.checked;
+      var on = ['contractors', 'employees', 'directors'].filter(function (k) { return state.filters[k]; }).map(function (k) { return k === 'directors' ? 'directors+' : k; });
+      $('[data-filter-sum]').textContent = on.length ? 'Include ' + on.join(', ') : 'Nothing included';
+      renderData();
+    });
+  });
+
+  // ---------- Views + agent shell ----------
+  function setView(v) {
+    $$('[data-screen]').forEach(function (s) { s.hidden = s.dataset.screen !== v; });
+    $$('[data-view]').forEach(function (b) { if (b.dataset.view === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    agent.hidden = v !== 'pmr';
+    $('[data-agent-open]').hidden = v !== 'pmr';
+    $('#main').scrollTop = 0;
+  }
+  $$('[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+  $$('[data-agent-toggle]').forEach(function (b) { b.addEventListener('click', function () { setAgentOpen(agent.dataset.open !== 'true'); }); });
+  $('[data-agent-open]').addEventListener('click', function () { setAgentOpen(true); });
+  $('[data-scrim]').addEventListener('click', function () { setAgentOpen(false); });
+  $('.agent__head [data-rerun]').addEventListener('click', runAnalysis);
+
+  function toggleTheme() {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    $('meta[name="theme-color"]').setAttribute('content', d ? '#F7F8FC' : '#07071A');
+  }
+  $('[data-theme-toggle]').addEventListener('click', toggleTheme);
+
+  // Demo states
+  $('[data-demo-toggle]').addEventListener('click', function (e) {
+    var m = $('#demo-menu'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', String(!m.hidden));
+  });
+  $('#demo-menu').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-demo]'); if (!d) return;
+    var k = d.dataset.demo;
+    setView('pmr');
+    if (k === 'rerun') runAnalysis();
+    if (k === 'error') { runTimers.forEach(clearTimeout); state.agent = 'error'; state.active = null; renderAgent(); renderData(); setAgentOpen(true); }
+    if (k === 'clear') { if (state.agent !== 'ready') { runTimers.forEach(clearTimeout); state.agent = 'ready'; } FINDINGS.forEach(function (f) { state.reviewed[f.id] = true; }); state.active = null; renderAgent(); renderData(); setAgentOpen(true); }
+    if (k === 'theme') toggleTheme();
+    if (k === 'reset') { state.reviewed = {}; msgs = []; state.active = null; resetClose(); runAnalysis(); }
+    $('#demo-menu').hidden = true;
+  });
+
+  // ---------- Close management ----------
+  var MS = [
+    { n: 'Cash & Cash Equivalent', s: 'done', t: 1, a: 2, note: 'Bank reconciliations complete. FX revaluation posted a day late after the rate update.' },
+    { n: 'Accounts Receivable', s: 'progress', t: 1, a: 2, warn: 'Milestone is late, provide info' },
+    { n: 'Accounts Payable Close', s: 'done', t: 3, a: 2 },
+    { n: 'Inventory Close', s: 'none', t: 5, a: null, late: 2, warn: 'Milestone not started, provide info' },
+    { n: 'Accruals Close', s: 'done', t: 5, a: 6 },
+    { n: 'Prepaid Expenses Close', s: 'progress', t: 6, a: 6, warn: 'Milestone is late, provide info' },
+    { n: 'Fixed Assets Close', s: 'progress', t: 6, a: 6, note: 'Due today' },
+    { n: 'Capitalized Software Close', s: 'progress', t: 6, a: 7 },
+    { n: 'Payroll Close', s: 'progress', t: 7, a: 7 }
+  ];
+  var MS0 = JSON.parse(JSON.stringify(MS));
+  var daysMode = 'wd';
+  var STATUS = { done: 'Completed', progress: 'In progress', none: 'Not started' };
+  function wdDate(n) { // working day n of September 2025 (Sep 1 is a Monday)
+    var d = new Date(2025, 8, 1), c = 0;
+    while (true) { var w = d.getDay(); if (w !== 0 && w !== 6) { c++; if (c === n) break; } d.setDate(d.getDate() + 1); }
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+  function dayCell(v) { return v === null ? '–' : daysMode === 'wd' ? v : wdDate(v); }
+  function renderMS() {
+    var h = '<thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" style="text-align:center" title="Target">T</th><th scope="col" style="text-align:center" title="Actual">A</th><th scope="col">Notes</th></tr></thead><tbody>';
+    MS.forEach(function (m, i) {
+      var delta = m.a !== null ? m.a - m.t : (m.late || 0);
+      var dl = delta ? '<span class="delta' + (delta < 0 ? ' is-early' : '') + '">' + (delta > 0 ? '+' : '') + delta + '</span>' : '';
+      var status = m.s === 'none'
+        ? '<button class="start-btn" data-start="' + i + '">' + icon('play') + 'Start</button>'
+        : '<span class="status" data-s="' + m.s + '"><i></i>' + STATUS[m.s] + '</span>';
+      var note = m.editing
+        ? '<input class="note-input" data-note="' + i + '" placeholder="Why is it late? What’s the plan?" aria-label="Note for ' + m.n + '">'
+        : m.warn ? '<button class="note-warn" data-addnote="' + i + '">' + m.warn + icon('warn') + '</button>' : (m.note || '');
+      h += '<tr><td>' + m.n + '</td><td>' + status + '</td><td class="day t">' + dayCell(m.t) + '</td><td class="day">' + dayCell(m.a) + dl + '</td><td class="notes">' + note + '</td></tr>';
+    });
+    $('#ms').innerHTML = h + '</tbody>';
+  }
+  $('#ms').addEventListener('click', function (e) {
+    var s = e.target.closest('[data-start]'), n = e.target.closest('[data-addnote]');
+    if (s) { var m = MS[+s.dataset.start]; m.s = 'progress'; m.a = m.t + m.late; m.warn = 'Started late, provide info'; renderMS(); toast(m.n + ' started'); }
+    if (n) { MS[+n.dataset.addnote].editing = true; renderMS(); $('[data-note="' + n.dataset.addnote + '"]').focus(); }
+  });
+  $('#ms').addEventListener('keydown', function (e) {
+    var inp = e.target.closest('[data-note]'); if (!inp) return;
+    if (e.key === 'Enter' && inp.value.trim()) { var m = MS[+inp.dataset.note]; m.editing = false; m.warn = null; m.note = inp.value.trim(); renderMS(); toast('Note added. The next brief will include it.'); }
+    if (e.key === 'Escape') { MS[+inp.dataset.note].editing = false; renderMS(); }
+  });
+  $$('[data-days]').forEach(function (b) { b.addEventListener('click', function () { daysMode = b.dataset.days; $$('[data-days]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderMS(); }); });
+
+  var BRIEF = '<p><strong>The Accounts Receivable milestone is a working day late, and its note field has no context or mitigation plan.</strong></p>' +
+    '<div><h4>Risks</h4><ul><li>Inventory Close hasn’t started and is now 2 working days behind target.</li><li>Payroll Close deadline was extended twice in the last 24 hours.</li></ul></div>' +
+    '<div><h4>Next steps</h4><ul><li>Ask the AR owner for a reason and a new date.</li><li>Balance Sheet and Post Mortem documents need final review.</li></ul></div>' +
+    '<div><h4>Achievements</h4><ul><li>Accounts Payable closed a day ahead of target.</li></ul></div>';
+  var brief = $('#brief'), bBody = $('[data-brief-body]');
+  function resetBrief() {
+    bBody.innerHTML = BRIEF; bBody.contentEditable = 'false';
+    brief.classList.remove('is-valid');
+    $('[data-brief-tag]').className = 'pill pill--amber'; $('[data-brief-tag]').textContent = 'Needs validation';
+    $('[data-brief-due]').textContent = 'Please validate by 17:59';
+    $('[data-validate]').disabled = false; $('[data-validate]').innerHTML = icon('check') + 'Validate';
+    $$('[data-thumb], [data-edit]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+  }
+  $('[data-validate]').addEventListener('click', function (e) {
+    bBody.contentEditable = 'false'; $('[data-edit]').setAttribute('aria-pressed', 'false');
+    brief.classList.add('is-valid');
+    $('[data-brief-tag]').className = 'pill pill--green'; $('[data-brief-tag]').textContent = 'Validated';
+    $('[data-brief-due]').textContent = 'Validated by you at ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' · sent to the CFO';
+    e.currentTarget.disabled = true; e.currentTarget.innerHTML = icon('check') + 'Sent';
+  });
+  $$('[data-thumb]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      $$('[data-thumb]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', String(on));
+      if (on) toast(b.dataset.thumb === 'up' ? 'Thanks, noted for tomorrow’s brief' : 'Noted. Tell the agent what was wrong by editing the brief.');
+    });
+  });
+  $('[data-regen]').addEventListener('click', function () {
+    resetBrief();
+    bBody.innerHTML = '<div class="skel" style="width:95%"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%;margin-top:14px"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:70%"></div>';
+    setTimeout(function () { bBody.innerHTML = BRIEF; }, 1300);
+  });
+  $('[data-edit]').addEventListener('click', function (e) {
+    if (brief.classList.contains('is-valid')) { toast('This brief has already been sent'); return; }
+    var on = bBody.contentEditable !== 'true';
+    bBody.contentEditable = String(on); e.currentTarget.setAttribute('aria-pressed', String(on));
+    if (on) { bBody.focus(); toast('Editing. Validate when it reads right.'); }
+  });
+
+  var TODOS = [
+    ['Reduce close time to day 11', 'Accounting and FP&A pre-close meeting', false],
+    ['Ask AR owner for a new date', 'From today’s brief', false],
+    ['Review Balance Sheet document', 'Due before Post Mortem', true],
+    ['Find an owner for Inventory Close', 'Not started, 2 wd late', false]
+  ];
+  function renderTodos() {
+    $('#todos').innerHTML = TODOS.map(function (t, i) {
+      return '<label class="todo"><input type="checkbox" data-todo="' + i + '"' + (t[2] ? ' checked' : '') + '><span>' + t[0] + '<small>' + t[1] + '</small></span></label>';
+    }).join('');
+    $('[data-todo-count]').textContent = TODOS.filter(function (t) { return !t[2]; }).length;
+  }
+  $('#todos').addEventListener('change', function (e) { var c = e.target.closest('[data-todo]'); if (c) { TODOS[+c.dataset.todo][2] = c.checked; $('[data-todo-count]').textContent = TODOS.filter(function (t) { return !t[2]; }).length; } });
+
+  function resetClose() { MS = JSON.parse(JSON.stringify(MS0)); renderMS(); resetBrief(); TODOS.forEach(function (t, i) { t[2] = i === 2; }); renderTodos(); }
+
+  // ---------- Boot ----------
+  paintIcons();
+  renderData();
+  renderMS(); resetBrief(); renderTodos();
+  if (window.matchMedia('(max-width: 860px)').matches) setAgentOpen(false);
+  try { if (new URLSearchParams(location.search).get('theme') === 'dark') toggleTheme(); } catch (e) {}
+  runAnalysis();
+})();
+</script>
+</body>
+</html>
